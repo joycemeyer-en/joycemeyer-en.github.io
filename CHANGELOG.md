@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-26
 
+- `15929b9` – fix(mobile): scope display:contents to .share-actions-row so Official Channels stays horizontal
 - `62cb50e` – style(shortlink): increase shortlink URL font-size for better readability
 - `1d00b68` – style(mobile): enlarge and evenly span share buttons full-width
 - `b67d095` – fix(mobile): reset min-height so copy and share buttons are exact circles

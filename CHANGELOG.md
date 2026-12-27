@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-27
 
+- `547cae9` – Merge pull request #7 from joycemeyer-en/fix/youtube-exact-dates
+- `b840d55` – fix(sync): fetch exact YouTube publishDate instead of placeholder dates
 - `80027d3` – Merge pull request #6 from joycemeyer-en/docs/update-tap-highlight-md
 - `4e727d2` – docs(.agent): document tap-highlight removal and deduplicated source buttons
 - `aa57c3a` – Merge pull request #5 from joycemeyer-en/fix/mobile-tap-highlight

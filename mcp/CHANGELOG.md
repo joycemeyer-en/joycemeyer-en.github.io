@@ -4,6 +4,7 @@
 
 ## 2026-12-27
 
+- docs: document 3-tier Bible.com scraping, shared 00:00 fallback, and MCP timezone (`733b39c`)
 - fix(mcp): use Europe/Berlin date instead of UTC in get_daily_verse_and_inspiration (`72adf00`)
 
 ## 2026-12-26

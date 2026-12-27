@@ -1891,10 +1891,10 @@ export function buildStaticSite(options = {}) {
         bodyHtml: `
           <section class="section">
             <div class="container prose-container">
-              <div class="empty-state">
-                <h1 style="margin:0 0 0.6rem;font-size:2rem;">404 - Page Not Found</h1>
-                <p style="margin:0 0 1.25rem;">The requested address may have moved or no longer exists.</p>
-                <div style="display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap;">
+              <div class="empty-state error-404-state">
+                <h1 class="error-404-title">404 - Page Not Found</h1>
+                <p class="error-404-desc">The requested address may have moved or no longer exists.</p>
+                <div class="error-404-actions">
                   <a class="btn btn-primary" href="${withBase(basePath, '/')}">Back to Home</a>
                   <a class="btn btn-secondary" href="${withBase(basePath, '/search/')}">Search Website</a>
                 </div>

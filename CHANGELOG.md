@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-27
 
+- `35a0651` – docs(.agent): document 3-tier VOTD scraping, 00:00 fallback parity, and MCP timezone
 - `643ffcc` – fix(votd): prefer date near Verse of the Day in full HTML parsing
 - `733b39c` – docs: document 3-tier Bible.com scraping, shared 00:00 fallback, and MCP timezone
 - `72adf00` – fix(mcp): use Europe/Berlin date instead of UTC in get_daily_verse_and_inspiration

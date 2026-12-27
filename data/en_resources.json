@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-26T21:49:34.724Z",
+  "syncedAt": "2026-12-27T05:43:55.519Z",
   "studyLibrary": [
     {
       "title": "Behold! Love has come",
@@ -3735,6 +3735,16 @@
       "subtitle": ""
     },
     {
+      "title": "Battlefield of the Mind Bible",
+      "url": "https://joycemeyer.org/shop/Bibles/009604",
+      "subtitle": ""
+    },
+    {
+      "title": "NIV, Journal the Word Bible",
+      "url": "https://joycemeyer.org/shop/Bibles/014730",
+      "subtitle": ""
+    },
+    {
       "title": "La Biblia de la vida diaria: El poder de la Palabra de Dios",
       "url": "https://joycemeyer.org/shop/Bibles/013324",
       "subtitle": ""
@@ -3742,31 +3752,6 @@
     {
       "title": "NIV, Beautiful Word Bible, Updated Edition",
       "url": "https://joycemeyer.org/shop/Bibles/015360",
-      "subtitle": ""
-    },
-    {
-      "title": "Battlefield of the Mind Psalms and Proverbs",
-      "url": "https://joycemeyer.org/shop/Bibles/010275",
-      "subtitle": ""
-    },
-    {
-      "title": "The Everyday Life Bible (AMP) – Black, Large Print",
-      "url": "https://joycemeyer.org/shop/Bibles/014477",
-      "subtitle": ""
-    },
-    {
-      "title": "The Everyday Life Bible – Large Print",
-      "url": "https://joycemeyer.org/shop/Bibles/014478",
-      "subtitle": ""
-    },
-    {
-      "title": "The Everyday Life Psalms and Proverbs",
-      "url": "https://joycemeyer.org/shop/Bibles/013467",
-      "subtitle": ""
-    },
-    {
-      "title": "NIV, Journal the Word Bible",
-      "url": "https://joycemeyer.org/shop/Bibles/014730",
       "subtitle": ""
     },
     {
@@ -3785,8 +3770,23 @@
       "subtitle": ""
     },
     {
-      "title": "Battlefield of the Mind Bible",
-      "url": "https://joycemeyer.org/shop/Bibles/009604",
+      "title": "The Everyday Life Bible (AMP) – Black, Large Print",
+      "url": "https://joycemeyer.org/shop/Bibles/014477",
+      "subtitle": ""
+    },
+    {
+      "title": "The Everyday Life Bible – Large Print",
+      "url": "https://joycemeyer.org/shop/Bibles/014478",
+      "subtitle": ""
+    },
+    {
+      "title": "The Everyday Life Psalms and Proverbs",
+      "url": "https://joycemeyer.org/shop/Bibles/013467",
+      "subtitle": ""
+    },
+    {
+      "title": "Battlefield of the Mind Psalms and Proverbs",
+      "url": "https://joycemeyer.org/shop/Bibles/010275",
       "subtitle": ""
     },
     {
@@ -3872,56 +3872,6 @@
       "subtitle": ""
     },
     {
-      "title": "Healing the Wounds of Rejection: A Guided Journal",
-      "url": "https://joycemeyer.org/shop/Books/A015125",
-      "subtitle": ""
-    },
-    {
-      "title": "2026 Enjoying Everyday Life Shirt – Espresso",
-      "url": "https://joycemeyer.org/shop/Conference/A015763",
-      "subtitle": ""
-    },
-    {
-      "title": "2026 Enjoying Everyday Life Shirt – Denim",
-      "url": "https://joycemeyer.org/shop/Conference/A015754",
-      "subtitle": ""
-    },
-    {
-      "title": "Love Life Tote",
-      "url": "https://joycemeyer.org/shop/Conference/A016209",
-      "subtitle": ""
-    },
-    {
-      "title": "2026 Love Life Event Shirt - Black",
-      "url": "https://joycemeyer.org/shop/Conference/A016311",
-      "subtitle": ""
-    },
-    {
-      "title": "2026 Jesus Is Everything Shirt – Moss",
-      "url": "https://joycemeyer.org/shop/Conference/A016299",
-      "subtitle": ""
-    },
-    {
-      "title": "Enjoying Everyday Life Gift Set",
-      "url": "https://joycemeyer.org/shop/Conference/A016186",
-      "subtitle": ""
-    },
-    {
-      "title": "Overcoming Every Problem",
-      "url": "https://joycemeyer.org/shop/Books/015133",
-      "subtitle": ""
-    },
-    {
-      "title": "He Is…My Joy and Peace Mug",
-      "url": "https://joycemeyer.org/shop/Conference/A015511",
-      "subtitle": ""
-    },
-    {
-      "title": "My Battlefield: A Life Broken and Made Whole – Large Print",
-      "url": "https://joycemeyer.org/shop/Books/A015453",
-      "subtitle": ""
-    },
-    {
       "title": "Don’t Give Up – God’s Got You! Audio Magnet",
       "url": "https://joycemeyer.org/shop/Audio/A015581",
       "subtitle": ""
@@ -3957,8 +3907,73 @@
       "subtitle": ""
     },
     {
-      "title": "Kids Power Pack",
-      "url": "https://joycemeyer.org/shop/Conference/A016372",
+      "title": "Daily Devotions from Psalms: 365 Devotions – Leather",
+      "url": "https://joycemeyer.org/shop/Books/014688",
+      "subtitle": ""
+    },
+    {
+      "title": "Finding God’s Will for Your Life",
+      "url": "https://joycemeyer.org/shop/Books/015724",
+      "subtitle": ""
+    },
+    {
+      "title": "The Everyday Life Bible (AMP) – Black, Large Print",
+      "url": "https://joycemeyer.org/shop/Bibles/014477",
+      "subtitle": ""
+    },
+    {
+      "title": "Building Healthy Relationships – Bible Study Guide",
+      "url": "https://joycemeyer.org/shop/Books/A015994",
+      "subtitle": ""
+    },
+    {
+      "title": "Enjoying Everyday Life Gift Set",
+      "url": "https://joycemeyer.org/shop/Conference/A016186",
+      "subtitle": ""
+    },
+    {
+      "title": "2026 Enjoying Everyday Life Shirt – Espresso",
+      "url": "https://joycemeyer.org/shop/Conference/A015763",
+      "subtitle": ""
+    },
+    {
+      "title": "2026 Enjoying Everyday Life Shirt – Denim",
+      "url": "https://joycemeyer.org/shop/Conference/A015754",
+      "subtitle": ""
+    },
+    {
+      "title": "Love Life Tote",
+      "url": "https://joycemeyer.org/shop/Conference/A016209",
+      "subtitle": ""
+    },
+    {
+      "title": "2026 Love Life Event Shirt - Black",
+      "url": "https://joycemeyer.org/shop/Conference/A016311",
+      "subtitle": ""
+    },
+    {
+      "title": "2026 Jesus Is Everything Shirt – Moss",
+      "url": "https://joycemeyer.org/shop/Conference/A016299",
+      "subtitle": ""
+    },
+    {
+      "title": "Overcoming Every Problem",
+      "url": "https://joycemeyer.org/shop/Books/015133",
+      "subtitle": ""
+    },
+    {
+      "title": "He Is…My Joy and Peace Mug",
+      "url": "https://joycemeyer.org/shop/Conference/A015511",
+      "subtitle": ""
+    },
+    {
+      "title": "My Battlefield: A Life Broken and Made Whole – Large Print",
+      "url": "https://joycemeyer.org/shop/Books/A015453",
+      "subtitle": ""
+    },
+    {
+      "title": "Words of Wisdom: A Proverbs Scripture Journal",
+      "url": "https://joycemeyer.org/shop/Books/A016159",
       "subtitle": ""
     },
     {
@@ -3969,6 +3984,11 @@
     {
       "title": "Daily Wisdom Package",
       "url": "https://joycemeyer.org/shop/Conference/A016373",
+      "subtitle": ""
+    },
+    {
+      "title": "Kids Power Pack",
+      "url": "https://joycemeyer.org/shop/Conference/A016372",
       "subtitle": ""
     },
     {
@@ -3997,28 +4017,13 @@
       "subtitle": ""
     },
     {
-      "title": "Words of Wisdom: A Proverbs Scripture Journal",
-      "url": "https://joycemeyer.org/shop/Books/A016159",
+      "title": "Healing the Wounds of Rejection: A Guided Journal",
+      "url": "https://joycemeyer.org/shop/Books/A015125",
       "subtitle": ""
     },
     {
       "title": "My Battlefield Journal",
       "url": "https://joycemeyer.org/shop/Catalog/A015873",
-      "subtitle": ""
-    },
-    {
-      "title": "The Everyday Life Bible (AMP) – Black, Large Print",
-      "url": "https://joycemeyer.org/shop/Bibles/014477",
-      "subtitle": ""
-    },
-    {
-      "title": "Building Healthy Relationships – Bible Study Guide",
-      "url": "https://joycemeyer.org/shop/Books/A015994",
-      "subtitle": ""
-    },
-    {
-      "title": "Finding God’s Will for Your Life",
-      "url": "https://joycemeyer.org/shop/Books/015724",
       "subtitle": ""
     },
     {
@@ -4042,8 +4047,8 @@
       "subtitle": ""
     },
     {
-      "title": "Daily Devotions from Psalms: 365 Devotions – Leather",
-      "url": "https://joycemeyer.org/shop/Books/014688",
+      "title": "The Incredible Power of God’s Word",
+      "url": "https://joycemeyer.org/shop/Books/013905",
       "subtitle": ""
     },
     {
@@ -4052,33 +4057,18 @@
       "subtitle": ""
     },
     {
-      "title": "Praying God’s Promises Package",
-      "url": "https://joycemeyer.org/shop/TodaysOffers/A016346",
-      "subtitle": ""
-    },
-    {
-      "title": "The Incredible Power of God’s Word",
-      "url": "https://joycemeyer.org/shop/Books/013905",
-      "subtitle": ""
-    },
-    {
       "title": "I Am With You",
       "url": "https://joycemeyer.org/shop/Books/A015509",
       "subtitle": ""
     },
     {
+      "title": "Praying God’s Promises Package",
+      "url": "https://joycemeyer.org/shop/TodaysOffers/A016346",
+      "subtitle": ""
+    },
+    {
       "title": "The Confident Woman Devotional Revised and Expanded",
       "url": "https://joycemeyer.org/shop/Books/011605",
-      "subtitle": ""
-    },
-    {
-      "title": "Tell Them I Love Them - Paperback",
-      "url": "https://joycemeyer.org/shop/Books/000108",
-      "subtitle": ""
-    },
-    {
-      "title": "Hope Mountain Ranch Hoodie - Plum",
-      "url": "https://joycemeyer.org/shop/Apparel/A015988",
       "subtitle": ""
     },
     {
@@ -4092,13 +4082,13 @@
       "subtitle": ""
     },
     {
-      "title": "Finally Free",
-      "url": "https://joycemeyer.org/shop/Books/A016191",
+      "title": "Tell Them I Love Them - Paperback",
+      "url": "https://joycemeyer.org/shop/Books/000108",
       "subtitle": ""
     },
     {
-      "title": "Starting Your Day Right Devotional - Updated",
-      "url": "https://joycemeyer.org/shop/Catalog/A016378",
+      "title": "Hope Mountain Ranch Hoodie - Plum",
+      "url": "https://joycemeyer.org/shop/Apparel/A015988",
       "subtitle": ""
     },
     {
@@ -4107,13 +4097,18 @@
       "subtitle": ""
     },
     {
+      "title": "Finally Free",
+      "url": "https://joycemeyer.org/shop/Books/A016191",
+      "subtitle": ""
+    },
+    {
       "title": "A New Way of Living",
       "url": "https://joycemeyer.org/shop/FUR/000167",
       "subtitle": ""
     },
     {
-      "title": "A New Way of Living - eBook",
-      "url": "https://joycemeyer.org/shop/Books/008651",
+      "title": "Starting Your Day Right Devotional - Updated",
+      "url": "https://joycemeyer.org/shop/Catalog/A016378",
       "subtitle": ""
     },
     {
@@ -4122,8 +4117,8 @@
       "subtitle": ""
     },
     {
-      "title": "Battlefield of the Mind Special Bundle",
-      "url": "https://joycemeyer.org/shop/OffersFreeShipping/A016477",
+      "title": "A New Way of Living - eBook",
+      "url": "https://joycemeyer.org/shop/Books/008651",
       "subtitle": ""
     },
     {
@@ -4139,6 +4134,11 @@
     {
       "title": "What Are You Thinking?",
       "url": "https://joycemeyer.org/shop/FUR/010625",
+      "subtitle": ""
+    },
+    {
+      "title": "Battlefield of the Mind Special Bundle",
+      "url": "https://joycemeyer.org/shop/OffersFreeShipping/A016477",
       "subtitle": ""
     },
     {
@@ -4318,8 +4318,8 @@
   ],
   "sale": [
     {
-      "title": "Kids Power Pack",
-      "url": "https://joycemeyer.org/shop/Conference/A016372",
+      "title": "The America Conference Special",
+      "url": "https://joycemeyer.org/shop/America/014782",
       "subtitle": ""
     },
     {
@@ -4333,8 +4333,18 @@
       "subtitle": ""
     },
     {
+      "title": "Kids Power Pack",
+      "url": "https://joycemeyer.org/shop/Conference/A016372",
+      "subtitle": ""
+    },
+    {
       "title": "Chasing Wonder",
       "url": "https://joycemeyer.org/shop/Books/015083",
+      "subtitle": ""
+    },
+    {
+      "title": "The Everyday Life Bible (AMP) - Gray",
+      "url": "https://joycemeyer.org/shop/Bibles/011019",
       "subtitle": ""
     },
     {
@@ -4358,11 +4368,6 @@
       "subtitle": ""
     },
     {
-      "title": "The Everyday Life Bible (AMP) - Gray",
-      "url": "https://joycemeyer.org/shop/Bibles/011019",
-      "subtitle": ""
-    },
-    {
       "title": "Safe Water Saves Lives Tumbler",
       "url": "https://joycemeyer.org/shop/Gifts/016098",
       "subtitle": ""
@@ -4380,11 +4385,6 @@
     {
       "title": "Colossians: A Biblical Study",
       "url": "https://joycemeyer.org/shop/Books/013064",
-      "subtitle": ""
-    },
-    {
-      "title": "The America Conference Special",
-      "url": "https://joycemeyer.org/shop/America/014782",
       "subtitle": ""
     },
     {

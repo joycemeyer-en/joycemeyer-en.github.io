@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-27
 
+- `80027d3` – Merge pull request #6 from joycemeyer-en/docs/update-tap-highlight-md
+- `4e727d2` – docs(.agent): document tap-highlight removal and deduplicated source buttons
 - `aa57c3a` – Merge pull request #5 from joycemeyer-en/fix/mobile-tap-highlight
 - `4784a4e` – style(mobile): disable rectangular webkit tap highlight on buttons and links
 - `c8168f0` – Merge pull request #4 from joycemeyer-en/fix/dedupe-source-buttons

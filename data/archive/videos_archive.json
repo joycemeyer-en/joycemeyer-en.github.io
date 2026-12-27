@@ -52,6 +52,18 @@
     "url": "https://www.youtube.com/watch?v=2zPzVEM05oI"
   },
   {
+    "videoId": "Znyo5xdp_mM",
+    "kind": "Short",
+    "title": "Why Nothing You Gain Can Truly Satisfy You #shorts",
+    "publishDate": "2026-12-27",
+    "lengthSeconds": 59,
+    "lengthText": "0:59",
+    "viewCount": 0,
+    "playlists": [],
+    "shortDescription": "Chasing one thing after another can leave a lasting emptiness. The deeper message: no material possession can replace the peace and contentment found in God's presence. #Faith #ChristianLiving #Contentment #SpiritualGrowth",
+    "url": "https://www.youtube.com/watch?v=Znyo5xdp_mM"
+  },
+  {
     "videoId": "mG4G7BKnG5A",
     "kind": "Video",
     "title": "Unshakeable Trust - Pt 5 | 15 Minutes in the Word with Joyce Meyer",
@@ -1530,34 +1542,6 @@
     "url": "https://www.youtube.com/watch?v=EMWPf2eGeZk"
   },
   {
-    "videoId": "gBkAdVE-yzc",
-    "kind": "Video",
-    "title": "The Upside Down Kingdom | 15 Minutes in the Word with Joyce Meyer",
-    "publishDate": "2026-12-01",
-    "lengthSeconds": 885,
-    "lengthText": "14:45",
-    "viewCount": 0,
-    "playlists": [
-      "15 Minutes In The Word with Joyce Meyer | Radio Podcast"
-    ],
-    "shortDescription": "Das verkehrte Königreich | 15 Minuten im Wort mit Joyce Meyer",
-    "url": "https://www.youtube.com/watch?v=gBkAdVE-yzc"
-  },
-  {
-    "videoId": "ct7xEQF7tAM",
-    "kind": "Video",
-    "title": "Wisdom Encourages Patience | Daily Devotion from Joyce Meyer",
-    "publishDate": "2026-12-01",
-    "lengthSeconds": 63,
-    "lengthText": "1:03",
-    "viewCount": 0,
-    "playlists": [
-      "Daily Devotion from Joyce Meyer"
-    ],
-    "shortDescription": "| Joyce Meyer",
-    "url": "https://www.youtube.com/watch?v=ct7xEQF7tAM"
-  },
-  {
     "videoId": "W-mOtXrtTTY",
     "kind": "Video",
     "title": "The Trap of Familiarity  | Daily Devotion from Joyce Meyer",
@@ -2018,6 +2002,34 @@
     ],
     "shortDescription": "Einfaches Gebet und einfaches Leben – Teil 1 | 15 Minuten im Wort mit Joyce Meyer",
     "url": "https://www.youtube.com/watch?v=ery01Craq6Y"
+  },
+  {
+    "videoId": "gBkAdVE-yzc",
+    "kind": "Video",
+    "title": "The Upside Down Kingdom | 15 Minutes in the Word with Joyce Meyer",
+    "publishDate": "2026-11-15",
+    "lengthSeconds": 885,
+    "lengthText": "14:45",
+    "viewCount": 0,
+    "playlists": [
+      "15 Minutes In The Word with Joyce Meyer | Radio Podcast"
+    ],
+    "shortDescription": "Das verkehrte Königreich | 15 Minuten im Wort mit Joyce Meyer",
+    "url": "https://www.youtube.com/watch?v=gBkAdVE-yzc"
+  },
+  {
+    "videoId": "ct7xEQF7tAM",
+    "kind": "Video",
+    "title": "Wisdom Encourages Patience | Daily Devotion from Joyce Meyer",
+    "publishDate": "2026-11-15",
+    "lengthSeconds": 63,
+    "lengthText": "1:03",
+    "viewCount": 0,
+    "playlists": [
+      "Daily Devotion from Joyce Meyer"
+    ],
+    "shortDescription": "| Joyce Meyer",
+    "url": "https://www.youtube.com/watch?v=ct7xEQF7tAM"
   },
   {
     "videoId": "mv3BHUv6lVA",

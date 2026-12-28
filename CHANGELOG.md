@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-28
 
+- `621133f` – Merge pull request #20 from joycemeyer-en/fix/security-and-code-hardening
+- `1d9f93b` – security: harden URL sanitization, MCP auth/error handling, previewServer, and zod
 - `cb6d480` – Merge pull request #18 from joycemeyer-en/fix/en-remaining-german-desc
 - `fe24b11` – fix(sync): expand isLikelyGermanText to clean remaining 4 German video descriptions
 - `7dfc593` – Merge pull request #16 from joycemeyer-en/docs/add-locale-autocorrect-rule

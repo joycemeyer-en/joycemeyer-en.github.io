@@ -5,6 +5,239 @@ All notable changes to `joycemeyer-en.github.io` are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 <!-- AUTO-CHANGELOG-ABOVE -->
+## [Commits] - 2026-12-28
+
+- `8b04fde` – Merge pull request #10 from joycemeyer-en/fix/votd-date-and-peer-sync
+- `a974deb` – fix(votd): reject stale Bible.com dates, add peer fallback, and sync 2026-12-28 VOTD
+
+## [Commits] - 2026-12-27
+
+- `20e7e8b` – Merge pull request #9 from joycemeyer-en/fix/responsive-404
+- `83195fb` – fix(ui): make 404 page responsive across mobile, tablet, and desktop
+- `747daff` – Merge pull request #8 from joycemeyer-en/fix/en-youtube-exact-dates
+- `a26e730` – fix(sync): resolve exact YouTube publishDate via player JSON API
+- `547cae9` – Merge pull request #7 from joycemeyer-en/fix/youtube-exact-dates
+- `b840d55` – fix(sync): fetch exact YouTube publishDate instead of placeholder dates
+- `80027d3` – Merge pull request #6 from joycemeyer-en/docs/update-tap-highlight-md
+- `4e727d2` – docs(.agent): document tap-highlight removal and deduplicated source buttons
+- `aa57c3a` – Merge pull request #5 from joycemeyer-en/fix/mobile-tap-highlight
+- `4784a4e` – style(mobile): disable rectangular webkit tap highlight on buttons and links
+- `c8168f0` – Merge pull request #4 from joycemeyer-en/fix/dedupe-source-buttons
+- `e4db116` – fix(ui): deduplicate source action button when devotional and external URLs match
+- `dbc9e2b` – Merge pull request #3 from joycemeyer-en/docs/update-agent-md
+- `4886f6e` – docs(.agent): document CI db:migrate/sync step and mobile pagination rule
+- `ab2d424` – Merge pull request #2 from joycemeyer-en/fix/ci-db-migrate
+- `8ac6246` – fix(ci): run db:migrate and sync before build in pull_request CI
+- `8a9e92d` – Merge pull request #1 from joycemeyer-en/fix/mobile-pagination-wrap
+- `e7a0348` – fix(mobile): keep pagination buttons in one row on mobile
+- `183d94b` – docs(.agent): add English Desktop/Tablet/Mobile responsive CSS rules
+- `d39e400` – style(tablet): widen toast max-width and compact padding for landscape tablets
+- `25c57b0` – style(pagination): inherit font-family and pointer cursor on .page-link buttons
+- `72abfb5` – feat(search): match static pagination with sliding window and prev/next buttons
+- `35a0651` – docs(.agent): document 3-tier VOTD scraping, 00:00 fallback parity, and MCP timezone
+- `643ffcc` – fix(votd): prefer date near Verse of the Day in full HTML parsing
+- `733b39c` – docs: document 3-tier Bible.com scraping, shared 00:00 fallback, and MCP timezone
+- `72adf00` – fix(mcp): use Europe/Berlin date instead of UTC in get_daily_verse_and_inspiration
+- `d6c6129` – feat(votd): add full HTML web-scraping layer before markdown fallback
+- `ec72ab2` – fix(votd): bypass Jina cache, verify Bible.com date, and unify fallback pool across FA/DE/EN
+- `0be8619` – style(mobile,tablet): refine toast text size and safe-area bottom spacing
+
+## [Commits] - 2026-12-26
+
+- `0e1a30a` – style(tablet): adapt toast notification text and spacing for tablet viewports
+- `15929b9` – fix(mobile): scope display:contents to .share-actions-row so Official Channels stays horizontal
+- `62cb50e` – style(shortlink): increase shortlink URL font-size for better readability
+- `1d00b68` – style(mobile): enlarge and evenly span share buttons full-width
+- `b67d095` – fix(mobile): reset min-height so copy and share buttons are exact circles
+- `68af7ec` – fix(mobile): move share @media(max-width:640px) after base rules so all 9 buttons stay in one row
+- `46dcfde` – style(mobile): make copy and share buttons icon-only beside social icons
+- `02e01d5` – style(tablet): keep share actions and social icons in single row on iPad mini
+- `bb22a54` – style(share): place social icons beside action buttons on desktop
+- `bdbd19f` – style(ui): shrink shortlink URL font-size and keep card action buttons single-line
+- `cedf342` – style(share): use stacked Share & ShortLink card layout across all viewports
+- `2926973` – style(share): split ShortLink and Share into two separate cards
+- `80946f0` – chore(ui): shorten official channels label to Official Channels
+- `ca3bdf3` – style(share): restore 2.35rem/0.5rem icon sizing and only compact below 420px
+- `f4bd0c0` – style(mobile,tablet): keep share icons single-row, full-width source buttons, normalize em-dash
+- `ce41c42` – style(tablet): stack hero action buttons vertically like mobile
+- `5807365` – style(mobile): keep shortlink URL on one line and reduce tag font size globally
+- `1e0b1aa` – feat(search): make category tags clickable links to /categories/&lt;slug&gt;/
+- `9141241` – style(video): render yellow series badge on dedicated row below category tags
+- `1c4e7f6` – style(search): place search input full-width above filter dropdowns on desktop
+- `29c2a72` – style(ui): stack tablet card/verse buttons, place yellow series tag below categories, tighten dropdown font
+- `5f7748f` – style(cards): place category badge-neutral consistently on second row in card-meta
+- `40d100a` – fix: replace em-dash (—) with hyphen (-) in UI and English auto-correction
+- `a070bbe` – fix(api): sync custom select on quick endpoint click
+- `753fb6e` – style(search): move category tag to card-meta and make View button full-width
+- `e307caa` – feat(ui): style all select dropdowns with themed custom select and inner scroll
+- `0581b48` – style(search): move live-search scrollbar into inner wrapper like modals
+- `6979241` – style(mobile): widen mobile drawer to 352px and tighten live-search meta
+- `9ff3e94` – docs: sync Directory Structure in ARCHITECTURE.md with actual files
+- `9efe159` – style(mobile): prevent badge/date wrapping inside live-search dropdown
+- `3f104c9` – ci: add 7-day automatic workflow run cleanup and update retention/docs
+- `3ec50d3` – fix(sync): normalize glued em-dashes, &hellip; entities, and double periods in EN
+- `9e5a87e` – style(mobile): stack .card-actions and .verse-actions full-width with equal height
+- `83a174b` – docs: polish PLAN.md, ARCHITECTURE.md, and PUBLIC_API.md formatting and MCP/docs refs
+- `cb22989` – docs: remove duplicate bullet point below README documentation table
+- `a1deba2` – docs: polish README and mcp/README layout, tables, and quick navigation
+- `2426e99` – docs: update TESTING.md, DEPLOYMENT.md, and TASKS.md for Phase 16 and 4/4 MCP tests
+- `c9c09ac` – docs: link mcp/README.md and MCP_INTEGRATION.md in README
+- `11d3309` – fix(mcp): use stateless StreamableHTTP in httpHandler and test initialize flow
+- `ff809c5` – docs(mcp): add cloud platform table with official URLs to mcp/README
+- `ae227ac` – feat(mcp): add Cloudflare Workers WebStandard adapter, wrangler.toml, and docs
+- `d0c65e0` – docs: add Vercel and Cloud PaaS badges to README and mcp/README
+- `029b027` – feat(mcp): add Vercel serverless handler and PaaS HTTP deployment support
+- `df7777b` – chore(resources): omit subtitles from resource cards
+- `23d1a55` – chore(resources): remove repeated boilerplate subtitles from resource cards
+- `ec33ef1` – fix(ui,mobile): span full width for single-button .card-actions and prevent button text overflow
+- `15fdfb1` – feat(seo): add noindex, nofollow to 404.html and document in SEO spec
+- `038a53b` – feat(seo): shorten EN meta description for Google snippets and label hero badge as independent archive
+- `2ef2473` – fix(i18n,sync): unify EN timezone to Europe/Berlin for consistent daily VOTD
+
+## [Commits] - 2026-12-25
+
+- `12f5474` – fix(ui,mobile): polish .cookie-toast spacing and font-size on mobile
+- `199bb79` – fix(ui,cookie): isolate cookie-banner scroll inside .cookie-banner-inner
+- `0366862` – docs(agent): update TASKS, PUBLIC_API, and TESTING for Phase 15 (/docs/, 9 MCP tools, mobile polish)
+- `53c69fb` – fix(api,mobile): icon-only quick-test button on mobile
+- `276790f` – fix(ui,mobile): hide modal-footer caption text on mobile
+- `14bdf5b` – fix(ui,modal): restore mobile modal-body touch scrolling and polish modal-footer layout
+- `875e0d7` – fix(ui): contain modal and cookie-banner scroll within viewport across desktop/tablet/mobile
+- `b2c40bd` – feat(i18n): include weekday name in English shortDate everywhere
+- `ab7f608` – fix(ui): enforce 2-col grid and equal button widths across cards, verse, and share bar
+- `eba83f7` – fix(ui,mobile): polish .badge-accent and .card-meta .badge wrapping
+- `692c07e` – fix(ui): equalize paired button widths in cards, verse box, and share bar
+- `001a43d` – ui(docs): simplify Swift, Kotlin, Dart, and C# language labels
+- `1a90c6f` – fix(ui,mobile): pin YouTube iframe to full 16:9 .yt-embed-box on mobile/tablet
+- `23e916b` – fix(mobile): bust CSS/JS cache, prevent li/code overflow, polish badge wrapping
+- `0241f46` – fix(ui,mobile): remove duplicate JSON copy btn, move code copy btn, fix mobile/RTL polish
+- `e3fcd01` – feat(docs,mcp): match QR PNG parameters to site style (512x512, qzone=2, #0b1324)
+- `6b30082` – feat(ui,docs): use layers icon for API & MCP & DOC pill and sync *.md docs
+- `2a9c985` – feat(ui): use official T3 Code SVG icon from pingdotgg/t3code
+- `9dd66e4` – feat(ui): use official OpenCode SVG icon
+- `aa4b092` – feat(ui): use Windows icon for Windows PowerShell block on /mcp/
+- `79d0359` – feat(mcp,docs): add OpenCode and T3 Code icons and MCP configurations
+- `44fd7db` – fix(ui): unify .btn/.btn-sm heights and keep hero buttons aligned
+- `12f3412` – fix(ui): restore original .cards-grid sizing on content/home/listing pages
+- `7de4f47` – docs: format REST JSON API quickstart with URL bar and endpoint cards
+- `81218b8` – feat(ui): add dedicated MCP plug icon across footer, /api/, and /docs/
+- `0bc4967` – docs(api,docs,mcp): use clean bullet lists in all feature cards
+- `5265a92` – docs(mcp): improve OS compatibility cards and add PowerShell code block
+- `de2e939` – feat(mcp,docs): add get_archive_stats, list_categories_and_filter, and get_share_and_qr_links tools
+- `047d4b1` – docs(mcp): add macOS, Linux, and Windows setup notes on /mcp/
+- `36a8228` – feat(docs,api,mcp): add English comment headers to Batch and Quickstart bash blocks
+- `9335c82` – feat(docs): add English comment header to multi-endpoint cURL examples
+- `d80038a` – fix(docs): actually return mapped cases with English comment headers
+- `8e16ed1` – feat(docs,mcp): add English comments to 14-language examples and upgrade /mcp/ page
+- `a853487` – style(docs,api): make card grids full-width and wrap AI sample prompt in notice-box
+- `a450b81` – fix(docs): strip bash comments on copy
+- `9f3d668` – fix(syntax): highlight unquoted URLs cleanly and add client Best Practices cards
+- `0a59f5b` – docs: add ready-to-copy MCP client setup configs on /docs/
+- `c6671db` – feat(docs,api): add 14-language Batch & Parallel reference table to /api/ and /docs/
+- `2706d2d` – feat(api): upgrade Batch & Parallel section on /api/ to match /docs/ cards and code block
+- `42882a6` – feat(docs): redesign /docs/ with quick-nav, cards, schema tables, and code blocks
+- `f971b44` – fix(ui): keep Docs modal badge on a single line
+- `455f3ff` – feat(footer): add /docs/ link under Information & Legal
+- `5e8103c` – docs: add data schemas, caching, status codes, MCP tools, and test commands to /docs/
+- `88065f9` – feat(ui,docs): update footer pill to API & MCP & DOC and improve Docs tags for 14 languages
+- `c333491` – feat(docs,api): add multi-item and batch request examples across 14 languages
+- `4f5bf12` – feat(docs): include all share channels in share code examples
+- `2cf5ef0` – fix(css): scope fixed 460px height to #api-response-output only
+- `9224ec8` – test(docs): validate all 14 languages across all 8 API scenarios
+- `184bc6c` – fix(api): prevent layout shift and scroll jump in API live tester
+- `7a09a7e` – docs: keep Developer Notes exclusively on /docs/
+- `2faa1c9` – docs/test: add Share scenario, fix QR cURL, and add docsExamples unit tests
+- `a39580a` – docs/api: match case dropdown to .filter-bar select and bust app.js cache
+- `c3653d7` – docs/api: add ShortLinks, Resources, and QR scenarios across all 14 languages
+- `ba97367` – docs/api: add 4 selectable API scenarios across all 14 languages
+- `b2b67e5` – api/docs: align meta.json with FA and fix EN jq/Python examples
+- `66fe1ac` – api/docs: add multi-endpoint cURL examples and copy cURL without comments
+- `7aa55f2` – api/docs: fix C++ tab bdi and add VS Code JSON highlighting + 14-lang explorer to /api/
+- `0633356` – docs: fix daily.json fields, code-tabs dir=ltr, and cache-bust CSS/JS
+- `9b7ea4b` – docs: add VS Code syntax highlighting and 14-language code explorer (Web/Mobile/Desktop)
+- `8ba022a` – docs: add /docs/ page for API v1 & MCP usage and examples
+- `175dc4e` – docs: update .agent/ docs for standalone mcp/ folder
+- `c2d7600` – docs: remove sibling repo badges from README and fix CSS icon
+- `52fc65b` – docs: expand tech/language badges and remove status badge
+- `167902f` – docs: add for-the-badge Shields.io badges to README and mcp/README
+- `43c5d80` – ci/mcp: add mcp/CHANGELOG.md auto-update workflow and MCP CI tests
+- `766e96a` – mcp: add standalone per-project mcp/ server, developer notes, and README
+- `1576906` – docs: update TASKS.md Phase 14 UI details
+- `e9d50d9` – ui: remove redundant footer buttons from API & MCP modal
+- `3e383cd` – icons: render Antigravity SVG in currentColor to match other icons
+- `3848341` – ui: add API & MCP selector modal in footer and multi-icon MCP config header
+- `764d3c0` – api/mcp: use official Antigravity SVG and add inline JSON copy button with toast
+- `68e8b3d` – ui: use contextual toast icons and MCP config copy message
+- `1c6b01b` – mcp: label manifest button as MCP Manifest JSON
+- `fd181dd` – icons: sharpen Antigravity arch SVG path
+- `72bb05b` – api/mcp: add MCP button on /api/ and scope search_content description to EN
+- `dabe753` – mcp: use original brand SVG icons for AI platform cards
+- `662c2c1` – style(mcp): upgrade /mcp/ page with platform icon cards, .api-console blocks, and copy buttons
+- `13e81b7` – docs(mcp): mark MCP integration implemented in PLAN, PUBLIC_API, and MCP_INTEGRATION
+- `09ae703` – feat(mcp): add static /mcp/ setup hub and /mcp/manifest.json
+- `4262934` – docs(mcp): add MCP_INTEGRATION.md plan and Phase 14 tasks
+- `cc55b55` – docs(tasks): document parenthesis and punctuation normalization
+- `67f13ea` – fix(text): normalize parentheses, guillemets, and punctuation spacing
+- `ff4e137` – docs: document QR code, VOTD history, staggered cron, and content cleanup
+- `b890287` – feat(votd): persist daily Bible.com verses in data/archive/votd_history.json
+- `6e0fdf9` – fix(votd): remove custom User-Agent header on r.jina.ai to avoid Cloudflare 403
+- `3322cbf` – fix(ui,votd): wrap RTL URLs in bdi, stagger VOTD cron with retry, and use live EN books count
+
+## [Commits] - 2026-12-24
+
+- `c882c14` – fix(qr): render PNG directly on canvas to avoid CSP blob block
+- `11de6e6` – fix(share): move icon-only QR button next to email and cache-bust app.js
+- `ccaedde` – feat(share): add offline SVG QR code button, modal, and PNG download to share bar
+- `456ec67` – fix(videos): replace repeated/short YouTube descriptions with contextual summaries
+- `bcf7363` – docs(agent): update test counts, page counts, and resource routes
+- `a9ba523` – docs(automation): document full r.jina.ai Bible.com VOTD fallback URL
+- `2f05926` – docs: update cron schedule (15 0,6,12,18 * * *) and Bible.com VOTD fallback
+- `624aa4d` – fix(votd): add Jina reader fallback for Bible.com 403 and shift cron to 00:15/06:15 UTC
+
+## [Commits] - 2026-12-23
+
+- `19a89b2` – docs(agent): update PLAN, PUBLIC_API, and TASKS for 9 Shop categories, /study, and icons
+- `e258212` – fix(ui): give every /resources/ category card a distinct icon
+- `3505491` – fix(resources): sync studyLibrary from joycemeyer.org/study instead of articles
+- `63de1c2` – feat(resources): sync all 9 joycemeyer.org/Shop categories into separate pages
+- `9590c59` – fix(resources,footer): separate Books and Study Guides from /Shop and update EN footer labels
+- `8410a3f` – feat(resources): separate Books, Study Guides/Alltagsratgeber, Podcasts, and Zeugnisse
+- `45f9b78` – fix(resources): use geo-safe curated book links so non-US visitors never hit /404
+- `c90d97d` – fix(resources): fix FA PDF URLs, DE podcast/ratgeber links, and EN 404 resource links
+- `6ba42f7` – docs(agent): document short_links table, Google verification, and 48x48 favicon in DATABASE.md & SEO_AND_PERFORMANCE.md
+- `bc7f3de` – docs(architecture): document playlist-aware categorizer, series chips, and chapter-only Bible parsing
+- `e1cf7fd` – docs(agent): record SEO favicon, chapter-only Bible parser, and playlist tagging updates
+- `6e00297` – feat(tags): improve multi-tag consistency via playlistTitle, deduplicated scoring, and series chips
+- `c0ccb39` – fix(bible): extract chapter-only Bible references across videos, devotionals, and posts
+- `e205b5e` – chore(assets): update editorial image (1152x864) and matching favicons
+- `4f41dcd` – feat(seo): add root /favicon.ico and 48x48 PNG icon for Google Search Console
+- `5d4982c` – chore(seo): add Google Search Console verification file
+- `0dcc53b` – docs: update scheduled sync cron to 30 1,7,13,19 * * *
+- `0aa56d7` – fix(sync,ui): shift cron to :30 UTC after Bible.com rollover and prevent horizontal overflow
+
+## [Commits] - 2026-12-22
+
+- `b8b78ad` – fix(sync): bypass Bible.com CDN cache on VOTD fetch and shift cron to 01:10/07:10/13:10/19:10 UTC
+
+## [Commits] - 2026-12-21
+
+- `9c76166` – style(ui): wrap official channels in share-bar card matching share bar design
+- `885fb05` – style(ui): render official channel and inline source links as icon-only circular buttons
+- `a1d5df6` – chore(share): remove Instagram button from share bar
+- `50ebd86` – fix(og): move meta refresh inside noscript so WhatsApp/social crawlers render preview
+- `e16865d` – fix(og): optimize preview image under 300KB and add image dimensions/refresh delay for WhatsApp
+- `3cb0bd9` – feat(share): add Instagram icon button to social share bar
+- `848990d` – style(share): switch social share buttons to icon-only circles
+- `dde3645` – fix(changelog): escape HTML angle brackets in commit subjects
+- `ee8e98b` – feat: add automatic ShortLinks (/s/&lt;code&gt;/), Open Graph/Twitter Cards, and social share bar
+- `8735f91` – feat(i18n): add automatic orthography normalization in sync pipeline
+- `998e128` – feat(changelog): add English Auto-Sync entries to CHANGELOG.md
+- `bbe6bdc` – docs(agent): document 6h cron, rebase autostash, daily filter, and progress bar fix
+- `abf0483` – ci: use git pull --rebase --autostash and stage farsi_resources.json
+- `b9d5a4d` – fix(ui): snap reading progress bar to 100% at bottom across all viewports
+- `2384ec3` – fix(build): exclude future-dated devotionals from Featured Devotional
+- `96c5853` – ci(sync): switch scheduled sync to every 6 hours and bypass daily JSON cache
+
 <!-- AUTO-SYNC-START -->
 ## [Auto-Sync 2026-12-28] - 2026-12-28
 

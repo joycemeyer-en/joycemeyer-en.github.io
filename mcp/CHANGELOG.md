@@ -4,6 +4,7 @@
 
 ## 2026-12-28
 
+- docs(mcp): update Zod badge to 4.6.7 (`0c1d263`)
 - security: harden URL sanitization, MCP auth/error handling, previewServer, and zod (`1d9f93b`)
 
 ## 2026-12-27

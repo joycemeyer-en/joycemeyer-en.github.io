@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 <!-- AUTO-CHANGELOG-ABOVE -->
 <!-- AUTO-SYNC-START -->
+## [Auto-Sync 2026-12-28] - 2026-12-28
+
+### Automatically Updated (`github-actions[bot]`)
+- Static site rebuilt (**1250** HTML pages, **537** search index entries).
+- Content snapshot: **19** devotionals, **80** study articles, **438** videos & Shorts (**389** videos + **49** Shorts).
+- `README.md` snapshot metrics and cached archives updated to `2026-12-28`.
+
 ## [Auto-Sync 2026-12-27] - 2026-12-27
 
 ### Automatically Updated (`github-actions[bot]`)

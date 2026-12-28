@@ -411,37 +411,51 @@ export async function fetchLiveEnglishSources(archiveDir) {
 
   const LEGACY_PLACEHOLDER_DATES = new Set(['2026-11-15', '2026-12-01', '2026-01-01', '']);
 
-  const fetchYouTubePublishDate = async (videoId) => {
+  const isLikelyGermanText = (text) => {
+    if (!text) return false;
+    const str = String(text);
+    if (/[äöüßÄÖÜ]/.test(str)) return true;
+    const hits = str.match(
+      /\b(und|der|die|das|nicht|auf|für|mit|über|dein|deine|deinem|deiner|Gott|Jesus|Vertrauen|Warum|Wenn|wie|einen|einem|einer|dich|sich|auch|noch|mehr|Leben|Freude|Hoffnung|Frieden)\b/g
+    );
+    return Array.isArray(hits) && hits.length >= 2;
+  };
+
+  const fetchYouTubeDetails = async (videoId) => {
     try {
       const res = await fetch('https://www.youtube.com/youtubei/v1/player?prettyPrint=false', {
         method: 'POST',
         signal: AbortSignal.timeout(10000),
         headers: {
           'Content-Type': 'application/json',
+          'Accept-Language': 'en-US,en;q=0.9',
           'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
         },
         body: JSON.stringify({
-          context: { client: { clientName: 'WEB', clientVersion: '2.20241201.00.00' } },
+          context: { client: { clientName: 'WEB', clientVersion: '2.20241201.00.00', hl: 'en', gl: 'US' } },
           videoId,
         }),
       });
       if (res.ok) {
         const json = await res.json();
         const pd = json?.microformat?.playerMicroformatRenderer?.publishDate;
-        if (typeof pd === 'string' && /^\d{4}-\d{2}-\d{2}/.test(pd)) return pd.slice(0, 10);
+        const publishDate = typeof pd === 'string' && /^\d{4}-\d{2}-\d{2}/.test(pd) ? pd.slice(0, 10) : null;
+        const title = json?.videoDetails?.title || null;
+        const shortDescription = json?.videoDetails?.shortDescription || null;
+        return { publishDate, title, shortDescription };
       }
     } catch {
       // Fall back to watch HTML
     }
     try {
-      const html = await fetchText(`https://www.youtube.com/watch?v=${videoId}`);
+      const html = await fetchText(`https://www.youtube.com/watch?v=${videoId}&hl=en&gl=US`);
       const m =
         html.match(/"publishDate":"(\d{4}-\d{2}-\d{2})/) ||
         html.match(/itemprop="datePublished"\s+content="(\d{4}-\d{2}-\d{2})/) ||
         html.match(/"uploadDate":"(\d{4}-\d{2}-\d{2})/);
-      return m ? m[1] : null;
+      return { publishDate: m ? m[1] : null, title: null, shortDescription: null };
     } catch {
-      return null;
+      return { publishDate: null, title: null, shortDescription: null };
     }
   };
 
@@ -502,17 +516,33 @@ export async function fetchLiveEnglishSources(archiveDir) {
     // Ignore playlists error
   }
 
-  // 4. Resolve exact YouTube publishDate for any video missing a real date (or carrying legacy placeholders)
-  const needsExactDate = Array.from(videosById.values()).filter(
-    (v) => !v.publishDate || LEGACY_PLACEHOLDER_DATES.has(v.publishDate)
+  // 4. Resolve exact YouTube publishDate and English metadata (replacing any German-localized strings)
+  const needsExactMetadata = Array.from(videosById.values()).filter(
+    (v) =>
+      !v.publishDate ||
+      LEGACY_PLACEHOLDER_DATES.has(v.publishDate) ||
+      isLikelyGermanText(v.title) ||
+      isLikelyGermanText(v.shortDescription)
   );
   const CONCURRENCY = 12;
-  for (let i = 0; i < needsExactDate.length; i += CONCURRENCY) {
-    const batch = needsExactDate.slice(i, i + CONCURRENCY);
+  for (let i = 0; i < needsExactMetadata.length; i += CONCURRENCY) {
+    const batch = needsExactMetadata.slice(i, i + CONCURRENCY);
     await Promise.all(
       batch.map(async (v) => {
-        const exact = await fetchYouTubePublishDate(v.videoId);
-        v.publishDate = exact || v.publishDate || v._fallbackDate || '2026-12-01';
+        const details = await fetchYouTubeDetails(v.videoId);
+        if (!v.publishDate || LEGACY_PLACEHOLDER_DATES.has(v.publishDate)) {
+          v.publishDate = details.publishDate || v.publishDate || v._fallbackDate || '2026-12-01';
+        }
+        if (isLikelyGermanText(v.title) && details.title && !isLikelyGermanText(details.title)) {
+          v.title = details.title;
+        }
+        if (isLikelyGermanText(v.shortDescription)) {
+          if (details.shortDescription && !isLikelyGermanText(details.shortDescription)) {
+            v.shortDescription = details.shortDescription;
+          } else if (details.title && !isLikelyGermanText(details.title)) {
+            v.shortDescription = details.title;
+          }
+        }
         delete v._fallbackDate;
       })
     );

@@ -416,7 +416,7 @@ export async function fetchLiveEnglishSources(archiveDir) {
     const str = String(text);
     if (/[äöüßÄÖÜ]/.test(str)) return true;
     const hits = str.match(
-      /\b(und|der|die|das|nicht|auf|für|mit|über|dein|deine|deinem|deiner|Gott|Jesus|Vertrauen|Warum|Wenn|wie|einen|einem|einer|dich|sich|auch|noch|mehr|Leben|Freude|Hoffnung|Frieden)\b/g
+      /\b(und|der|die|das|nicht|auf|für|mit|über|dein|deine|deinem|deiner|dir|hilft|zu|werden|kann|nehmen|auch|wenn|niemand|frei|handeln|entfremden|zuschaut|Gott|Gottes|Jesus|Vertrauen|Warum|Wenn|wie|einen|einem|einer|dich|sich|noch|mehr|Leben|Freude|Hoffnung|Frieden|Christliche|Heuchelei|Andachts|Handle|richtig|Liebe|Familie|Hause)\b/g
     );
     return Array.isArray(hits) && hits.length >= 2;
   };

@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-28
 
+- `7dfc593` – Merge pull request #16 from joycemeyer-en/docs/add-locale-autocorrect-rule
+- `923b92a` – docs(agent): add EN-specific content locale and autocorrect rules
 - `eb11565` – Merge pull request #15 from joycemeyer-en/fix/en-youtube-locale-cleanup
 - `ce674cf` – fix(sync): enforce hl=en&gl=US on YouTube player API and replace German video metadata
 - `c255090` – Merge pull request #13 from joycemeyer-en/feat/css-text-justify

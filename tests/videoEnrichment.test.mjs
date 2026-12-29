@@ -44,3 +44,13 @@ test('loadVideoEnrichmentMap reads en_video_enrichment.json when ENRICHMENT_SOUR
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+import { extractBibleReferences } from '../scripts/sync/bibleParser.mjs';
+
+test('extractBibleReferences parses English multi-verse comma lists (e.g. John 17:11, 14-16)', () => {
+  const refs = extractBibleReferences('Read John 17:11, 14-16 and Proverbs 11:1.');
+  assert.deepEqual(
+    refs.map((r) => r.displayLocal),
+    ['John 17:11', 'John 17:14-16', 'Proverbs 11:1']
+  );
+});

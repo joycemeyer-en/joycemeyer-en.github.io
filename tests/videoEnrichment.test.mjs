@@ -54,3 +54,42 @@ test('extractBibleReferences parses English multi-verse comma lists (e.g. John 1
     ['John 17:11', 'John 17:14-16', 'Proverbs 11:1']
   );
 });
+
+import { updateDailyHighlights } from '../scripts/sync/dailySelector.mjs';
+
+test('updateDailyHighlights pins selection in daily_highlights_history.json even when new content is added', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'jm-en-hl-'));
+  const histPath = path.join(tmpDir, 'daily_highlights_history.json');
+  const db = openDatabase(':memory:');
+  try {
+    runMigrations(db);
+    const ins = db.prepare(`
+      INSERT INTO contents (source_id, content_type, title, slug, description, body_markdown, body_html, author, published_at, updated_at, status, source_hash, created_at)
+      VALUES (?, 'post', ?, ?, 'desc', 'body', '<p>body</p>', 'Joyce Meyer', '2026-12-28', '2026-12-28', 'published', ?, '2026-12-28')
+    `);
+    for (let i = 1; i <= 3; i += 1) ins.run(`s${i}`, `T${i}`, `slug-${i}`, `h${i}`);
+    const refDate = new Date('2026-12-29T12:00:00Z');
+    updateDailyHighlights(db, 'Europe/Berlin', refDate, { historyPath: histPath, persistHistory: true });
+    const saved = JSON.parse(fs.readFileSync(histPath, 'utf8'));
+    const pinnedSlug = saved['2026-12-29'];
+    assert.ok(pinnedSlug);
+
+    const db2 = openDatabase(':memory:');
+    try {
+      runMigrations(db2);
+      const ins2 = db2.prepare(`
+        INSERT INTO contents (source_id, content_type, title, slug, description, body_markdown, body_html, author, published_at, updated_at, status, source_hash, created_at)
+        VALUES (?, 'post', ?, ?, 'desc', 'body', '<p>body</p>', 'Joyce Meyer', '2026-12-29', '2026-12-29', 'published', ?, '2026-12-29')
+      `);
+      for (let i = 1; i <= 4; i += 1) ins2.run(`s${i}`, `T${i}`, `slug-${i}`, `h${i}`);
+      updateDailyHighlights(db2, 'Europe/Berlin', refDate, { historyPath: histPath, persistHistory: true });
+      const chosen = db2.prepare("SELECT c.slug FROM daily_highlights dh JOIN contents c ON c.id = dh.content_id WHERE dh.highlight_date = '2026-12-29'").get();
+      assert.equal(chosen?.slug, pinnedSlug);
+    } finally {
+      db2.close();
+    }
+  } finally {
+    db.close();
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});

@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-29
 
+- `12d1405` – fix(bible): parse English multi-verse comma lists (e.g. John 17:11, 14-16)
 - `002efb8` – docs: add English JSDoc comment for loadVideoEnrichmentMap
 - `ffbaecd` – Merge pull request #28 from joycemeyer-en/feat/video-enrichment-sync
 - `4aec83a` – feat: integrate JoyceMeyerAPI video summary and Bible references

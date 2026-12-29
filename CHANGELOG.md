@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-29
 
+- `f58fb14` – fix(bible): normalize Unicode thin spaces in English Bible references
 - `2221d23` – docs: update README and TESTING.md for JoyceMeyerAPI and 13/13 tests
 - `3ce63a4` – fix(sync): apply English auto-correction to AI video summaries
 - `12d1405` – fix(bible): parse English multi-verse comma lists (e.g. John 17:11, 14-16)

@@ -6,6 +6,11 @@ import { extractBibleReferences } from './bibleParser.mjs';
 import { categorizeContent } from './categorizer.mjs';
 import { renderIcon } from '../build/icons.mjs';
 
+/**
+ * Loads optional AI video enrichment metadata (summary + Bible references) from JoyceMeyerAPI.
+ * @param {string} [lang='en']
+ * @returns {Record<string, object>}
+ */
 export function loadVideoEnrichmentMap(lang = 'en') {
   const filename = `${lang}_video_enrichment.json`;
   const candidates = [

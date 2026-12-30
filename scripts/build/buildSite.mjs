@@ -2337,6 +2337,7 @@ export function buildStaticSite(options = {}) {
               ${renderMcpBlock('Client Setup · VS Code & GitHub Copilot', '.vscode/mcp.json', 'vscode', mcpVsCodeConfig)}
               ${renderMcpBlock('MCP Tool Call - Example Payload', 'search_content', ['antigravity', 'claude', 'cursor', 'gemini'], docMcpToolExample, 'json')}
               ${renderMcpBlock('Streamable HTTP - Remote Host with Bearer Token', 'mcp/src/transports/http.mjs', 'openai', docMcpHttpExample, 'bash')}
+              ${renderMcpBlock('REST Query Endpoint (MCP HTTP / Vercel / Cloudflare Workers)', 'GET /api/v1/search?from=YYYY-MM-DD&to=YYYY-MM-DD&limit=10&offset=0', 'code', 'curl -s "http://127.0.0.1:8787/api/v1/search?q=hope&from=2026-01-01&to=2026-12-31&limit=10&offset=0" | jq \'.\'\n# Note: *.github.io serves static JSON files; URL query parameters run via the MCP HTTP/Worker host.', 'bash')}
 
               <div id="schemas-caching" class="prose-card" style="margin-bottom:1.5rem;overflow-x:auto;">
                 <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">3. Data Schemas, Caching &amp; Error Handling</h2>

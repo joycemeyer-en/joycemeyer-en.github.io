@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-30
 
+- `88f79d2` – Merge pull request #108 from joycemeyer-en/style/docs-search-font-and-portal-cards
+- `66e2e94` – style: inherit font-family on docs search input and replace dense notice boxes with cards on /api/ and /mcp/
 - `caebd36` – Merge pull request #106 from joycemeyer-en/fix/full-audit-code-security-docs
 - `c6bba00` – fix: resolve full code/security audit findings and sync all markdown docs
 - `b7d61ec` – Merge pull request #104 from joycemeyer-en/feat/unified-developer-portal

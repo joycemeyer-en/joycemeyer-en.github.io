@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-30
 
+- `a6f97fb` – Merge pull request #114 from joycemeyer-en/style/custom-drp-select-dropdowns
+- `8d88909` – style: use custom-select dropdowns for month and year in Date Range Picker
 - `5b03da4` – Merge pull request #112 from joycemeyer-en/feat/sync-all-playlists-and-history
 - `1709817` – feat: sync all YouTube playlists and full devotionals/posts history
 - `7221e3d` – Merge pull request #110 from joycemeyer-en/style/full-width-portal-cards

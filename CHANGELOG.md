@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-30
 
+- `01187e3` – Merge pull request #74 from joycemeyer-en/feat/drp-top-right-and-close-btn
+- `6b40bcd` – feat(en): move date picker to top-right bar and add popover close button
 - `9f23739` – Merge pull request #72 from joycemeyer-en/feat/api-mcp-limits-and-date-docs
 - `f538fef` – feat(en): add min/max limits (1-100) and offset to MCP/API, dateRange in meta.json, and update /docs/
 - `b1859a8` – Merge pull request #70 from joycemeyer-en/fix/drp-popover-clear-ui

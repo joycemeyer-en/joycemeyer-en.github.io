@@ -4,6 +4,7 @@
 
 ## 2026-12-30
 
+- fix(en): fix jq slice on object endpoints, add stepper arrows, raise limit to 1-500, update docs (`18b3357`)
 - feat(en): add GET /api/v1/search URL query endpoint, filtered cURL/URL in explorer, and 14-lang date/limit docs (`e286580`)
 - feat(en): add min/max limits (1-100) and offset to MCP/API, dateRange in meta.json, and update /docs/ (`f538fef`)
 - docs(en): document Date Range Picker in README and MCP search_content params (`8ad9cbf`)

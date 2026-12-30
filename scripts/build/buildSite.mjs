@@ -1592,7 +1592,7 @@ export function buildStaticSite(options = {}) {
                 <pre id="api-response-output" class="api-output-pre">Loading...</pre>
               </div>
 
-              <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-bottom:1.75rem;">
+              <div class="cards-grid" style="grid-template-columns:1fr;margin-bottom:1.75rem;">
                 <div class="card" style="padding:0.95rem;">
                   <div class="card-meta"><span class="badge">Date · from / to</span></div>
                   <p class="card-excerpt" style="font-size:0.84rem;margin:0;">Filters <code>search-index.json</code>, <code>devotionals.json</code>, <code>posts.json</code> &amp; <code>videos.json</code> by <code>YYYY-MM-DD</code>.</p>
@@ -1639,7 +1639,7 @@ export function buildStaticSite(options = {}) {
 
               <div class="prose-card" style="margin-bottom:2rem;">
                 <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">Authentication, Caching &amp; Versioning</h2>
-                <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
+                <div class="cards-grid" style="grid-template-columns:1fr;">
                   <div class="card" style="padding:0.95rem;">
                     <div class="card-meta"><span class="badge">Auth &amp; Permissions</span></div>
                     <p class="card-excerpt" style="font-size:0.85rem;margin:0;"><strong>Read-Only, No API Key:</strong> All <code>/api/v1/*.json</code> endpoints are publicly readable via <code>GET</code> (<code>CORS: *</code>).</p>
@@ -1672,7 +1672,7 @@ export function buildStaticSite(options = {}) {
 
               <div class="prose-card" style="margin-bottom:1.5rem;">
                 <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">Fetching Multiple Items or Multiple Endpoints in Parallel</h2>
-                <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-bottom:1rem;">
+                <div class="cards-grid" style="grid-template-columns:1fr;margin-bottom:1rem;">
                   <div class="card" style="padding:1rem;">
                     <div class="card-meta"><span class="badge">Slice &amp; Filter</span></div>
                     <h3 class="card-title" style="font-size:1rem;margin-bottom:0.45rem;">Multiple items from one endpoint</h3>
@@ -1719,7 +1719,7 @@ export function buildStaticSite(options = {}) {
 
               <div class="prose-card" style="margin-bottom:1.5rem;">
                 <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">Client Best Practices (Search, Daily Verse &amp; Caching)</h2>
-                <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+                <div class="cards-grid" style="grid-template-columns:1fr;">
                   <div class="card" style="padding:1rem;">
                     <div class="card-meta"><span class="badge">search-index.json</span></div>
                     <h3 class="card-title" style="font-size:1rem;margin-bottom:0.45rem;">Client-side Search &amp; Filtering</h3>
@@ -2175,7 +2175,7 @@ export function buildStaticSite(options = {}) {
                     ${mcpManifest.tools.map((t) => `<tr><td><code>${escapeHtml(t.name)}</code></td><td><code>${escapeHtml(mcpToolParams[t.name] || '—')}</code></td><td>${escapeHtml(t.description)}</td></tr>`).join('')}
                   </tbody>
                 </table>
-                <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:1rem;">
+                <div class="cards-grid" style="grid-template-columns:1fr;margin-top:1rem;">
                   <div class="card" style="padding:0.95rem;">
                     <div class="card-meta"><span class="badge">Date &amp; Compare</span></div>
                     <p class="card-excerpt" style="font-size:0.84rem;margin:0;"><code>search_content</code> accepts <code>from</code>/<code>to</code> (<code>YYYY-MM-DD</code>), presets (<code>today</code>, <code>last7</code>, <code>last30</code>, …) &amp; <code>compare</code> (<code>none</code> | <code>prev</code> | <code>yoy</code>). Daily verse default: <code>Europe/Berlin</code>.</p>
@@ -2208,7 +2208,7 @@ export function buildStaticSite(options = {}) {
 
               <div class="prose-card" style="margin-bottom:1.25rem;">
                 <h2 style="margin:0 0 0.75rem;font-size:1.1rem;">macOS, Linux &amp; Windows Notes</h2>
-                <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+                <div class="cards-grid" style="grid-template-columns:1fr;">
                   <div class="card" style="padding:1rem;">
                     <div class="card-meta"><span class="badge">macOS &amp; Linux</span></div>
                     <h3 class="card-title" style="font-size:0.98rem;margin-bottom:0.45rem;">Terminal (<code>bash / zsh</code>)</h3>
@@ -2314,7 +2314,7 @@ export function buildStaticSite(options = {}) {
                     <span class="badge badge-neutral">CORS: *</span>
                   </div>
                 </div>
-                <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+                <div class="cards-grid" style="grid-template-columns:1fr;">
                   <div class="card" style="padding:0.9rem;">
                     <div class="card-meta"><span class="badge">daily.json</span></div>
                     <p class="card-excerpt" style="font-size:0.85rem;margin:0;">Verse of the Day (Bible.com) &amp; Daily Inspiration.</p>
@@ -2336,7 +2336,7 @@ export function buildStaticSite(options = {}) {
 
               <div id="date-limit-offset" data-docs-section data-docs-title="2. Date, Limit & Offset (Filtering & Pagination)" class="prose-card" style="margin-bottom:1.75rem;">
                 <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">2. Date, Limit &amp; Offset (Filtering &amp; Pagination)</h2>
-                <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-bottom:1rem;">
+                <div class="cards-grid" style="grid-template-columns:1fr;margin-bottom:1rem;">
                   <div class="card" style="padding:1rem;">
                     <div class="card-meta"><span class="badge">Date · from / to / preset</span></div>
                     <h3 class="card-title" style="font-size:1rem;margin-bottom:0.45rem;">Date Filtering &amp; Compare Mode</h3>
@@ -2393,7 +2393,7 @@ export function buildStaticSite(options = {}) {
 
               <div id="batch-parallel" data-docs-section data-docs-title="4. Batch & Parallel Requests" class="prose-card" style="margin-bottom:1.5rem;">
                 <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">Fetching Multiple Items or Multiple Endpoints in Parallel</h2>
-                <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-bottom:1rem;">
+                <div class="cards-grid" style="grid-template-columns:1fr;margin-bottom:1rem;">
                   <div class="card" style="padding:1rem;">
                     <div class="card-meta"><span class="badge">Slice &amp; Filter</span></div>
                     <h3 class="card-title" style="font-size:1rem;margin-bottom:0.45rem;">Multiple items from one endpoint</h3>
@@ -2440,7 +2440,7 @@ export function buildStaticSite(options = {}) {
 
               <div class="prose-card" style="margin-bottom:1.5rem;">
                 <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">Client Best Practices (Search, Daily Verse &amp; Caching)</h2>
-                <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+                <div class="cards-grid" style="grid-template-columns:1fr;">
                   <div class="card" style="padding:1rem;">
                     <div class="card-meta"><span class="badge">search-index.json</span></div>
                     <h3 class="card-title" style="font-size:1rem;margin-bottom:0.45rem;">Client-side Search &amp; Filtering</h3>
@@ -2462,7 +2462,7 @@ export function buildStaticSite(options = {}) {
 
               <div id="mcp-usage" data-docs-section data-docs-title="5. Using the MCP Server (joycemeyer-en-mcp)" class="prose-card" style="margin-bottom:1.5rem;">
                 <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">5. Using the MCP Server (<code>joycemeyer-en-mcp</code>)</h2>
-                <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-bottom:1rem;">
+                <div class="cards-grid" style="grid-template-columns:1fr;margin-bottom:1rem;">
                   <div class="card" style="padding:1rem;">
                     <div class="card-meta"><span class="badge">Local · stdio</span></div>
                     <h3 class="card-title" style="font-size:1rem;margin-bottom:0.45rem;">Local IDE &amp; CLI Mode</h3>
@@ -2542,7 +2542,7 @@ export function buildStaticSite(options = {}) {
 
               <div id="dev-notes" data-docs-section data-docs-title="8. Architecture, Security & FAQ" class="prose-card" style="margin-bottom:1.25rem;">
                 <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">8. Architecture, Security, Troubleshooting &amp; Contributing</h2>
-                <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-bottom:1rem;">
+                <div class="cards-grid" style="grid-template-columns:1fr;margin-bottom:1rem;">
                   <div class="card" style="padding:1rem;">
                     <h3 class="card-title" style="font-size:0.98rem;margin-bottom:0.3rem;">Node.js &gt;= 22 &amp; Architecture</h3>
                     <p class="card-excerpt" style="font-size:0.85rem;margin:0;">Zero-dependency static site generator backed by build-time SQLite (<code>node:sqlite</code> + FTS5) for EN, DE &amp; FA. Run <code>cd mcp &amp;&amp; npm install &amp;&amp; npm test</code> before starting MCP.</p>

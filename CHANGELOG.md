@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-30
 
+- `621d949` – Merge pull request #140 from joycemeyer-en/fix/swift-sendable-box
+- `21403b5` – fix(ci): use Sendable SyncBox and global URLSession replacement for Linux Swift 6
 - `b95fbcf` – Merge pull request #138 from joycemeyer-en/fix/verify-docs-swift-dart
 - `d5ff20c` – fix(ci): use FoundationNetworking dataTask on Linux Swift, close Dart HttpClient, and sync FA content in verify-docs-examples
 - `fa58fc8` – Merge pull request #136 from joycemeyer-en/fix/verify-docs-linux-swift

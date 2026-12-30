@@ -93,3 +93,9 @@ test('updateDailyHighlights pins selection in daily_highlights_history.json even
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+import { autoCorrectEnglishText } from '../scripts/sync/textNormalizer.mjs';
+
+test('autoCorrectEnglishText applies whole-word fixes from config/autocorrect-words.json', () => {
+  assert.equal(autoCorrectEnglishText('We definately belive this.'), 'We definitely believe this.');
+});

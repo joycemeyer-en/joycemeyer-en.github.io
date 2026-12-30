@@ -1740,7 +1740,7 @@ export function buildStaticSite(options = {}) {
             <strong>Independence Notice:</strong> This website is an independent, non-commercial project and has no official affiliation with <bdi dir="ltr">Joyce Meyer Ministries</bdi>.
           </div>
           <h2>1. Website Platform &amp; Source Code</h2>
-          <p>Code, technical architecture, and design belong to the open-source project <bdi dir="ltr">joycemeyer-en.github.io</bdi>.</p>
+          <p>Code, technical architecture, and design belong to the open-source project <bdi dir="ltr">joycemeyer-en.github.io</bdi>. Build-time text quality checks are supported by the open-source <a href="https://github.com/languagetool-org/languagetool" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">LanguageTool</bdi></a> project (LGPL-2.1).</p>
           <h2>2. Joyce Meyer Content</h2>
           <p>All intellectual property rights to original devotionals, articles, and teachings belong to <strong>Joyce Meyer Ministries</strong> (<bdi dir="ltr">joycemeyer.org</bdi>). Every item links directly to its original source.</p>
           <h2>3. YouTube Videos</h2>

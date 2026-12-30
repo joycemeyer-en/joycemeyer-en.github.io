@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-30
 
+- `5b03da4` – Merge pull request #112 from joycemeyer-en/feat/sync-all-playlists-and-history
+- `1709817` – feat: sync all YouTube playlists and full devotionals/posts history
 - `7221e3d` – Merge pull request #110 from joycemeyer-en/style/full-width-portal-cards
 - `9508e6f` – style: render developer portal cards full-width on /api/, /mcp/, and /docs/
 - `88f79d2` – Merge pull request #108 from joycemeyer-en/style/docs-search-font-and-portal-cards

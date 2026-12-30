@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-30
 
+- `e2a1a92` – Merge pull request #54 from joycemeyer-en/docs/agent-lt-updates
+- `f164544` – docs(en): document Bible-book LT protection and audit logging in .agent
 - `11e93ed` – Merge pull request #52 from joycemeyer-en/chore/lt-ignore-bible-names
 - `0596b4c` – chore(en): add Bible translations and biblical names to LT ignore list
 - `b466566` – Merge pull request #50 from joycemeyer-en/fix/lt-ignore-and-cache-cleanup

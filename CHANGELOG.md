@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-30
 
+- `c6e8af7` – Merge pull request #60 from joycemeyer-en/style/justify-card-excerpt
+- `f0233d5` – style(en): justify .card-excerpt text
 - `869720a` – Merge pull request #58 from joycemeyer-en/docs/votd-automation-update
 - `13d710a` – docs(en): update AUTOMATION.md for VOTD no-future-fallback
 - `a4c90fb` – Merge pull request #56 from joycemeyer-en/fix/votd-no-future-fallback

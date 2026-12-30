@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-30
 
+- `479129a` – Merge pull request #94 from joycemeyer-en/fix/docs-examples-real-language-tests
+- `94e7a56` – fix(en): fix binary QR PNG handling across all languages in docsExamples
 - `5a9b37a` – Merge pull request #92 from joycemeyer-en/fix/api-keep-clean-url
 - `0c662e6` – fix(en): keep browser URL clean on /api/ when changing endpoint or filters
 - `81f737b` – Merge pull request #90 from joycemeyer-en/style/api-single-row-actions

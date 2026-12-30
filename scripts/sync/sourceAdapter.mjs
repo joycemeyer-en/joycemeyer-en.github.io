@@ -372,14 +372,13 @@ export async function fetchLiveEnglishSources(archiveDir) {
 
     const sitemapXml = await fetchText('https://joycemeyer.org/sitemap.xml');
     const allLocs = [...sitemapXml.matchAll(/<loc>(.*?)<\/loc>/gi)].map((m) => m[1].trim());
+    const knownUrls = new Set(Array.from(postsById.values()).map((p) => p.postUrl).filter(Boolean));
     const devoUrls = allLocs
-      .filter((u) => /\/DailyDevo\/202\d\/\d{2}\//i.test(u) && !/Article-Page-Folder/i.test(u))
+      .filter((u) => /\/DailyDevo\/\d{4}\/\d{2}\//i.test(u) && !/Article-Page-Folder/i.test(u) && !knownUrls.has(u))
       .sort()
-      .reverse()
-      .slice(0, 120);
+      .reverse();
     const articleUrls = allLocs
-      .filter((u) => /\/Grow-Your-Faith\/[a-zA-Z0-9_-]+\/[a-zA-Z0-9_-]+/i.test(u))
-      .slice(0, 80);
+      .filter((u) => /\/Grow-Your-Faith\/[a-zA-Z0-9_-]+\/[a-zA-Z0-9_-]+/i.test(u) && !knownUrls.has(u));
 
     const fetchBatch = async (urls, type) => {
       for (let i = 0; i < urls.length; i += 8) {
@@ -529,7 +528,7 @@ export async function fetchLiveEnglishSources(archiveDir) {
 
   try {
     const plHtml = await fetchText('https://www.youtube.com/@joycemeyer/playlists');
-    const plIds = Array.from(new Set([...plHtml.matchAll(/"playlistId":"(PL[^"]+)"/g)].map((m) => m[1]))).slice(0, 6);
+    const plIds = Array.from(new Set([...plHtml.matchAll(/"playlistId":"(PL[^"]+)"/g)].map((m) => m[1])));
     for (const plId of plIds) {
       try {
         const html = await fetchText(`https://www.youtube.com/playlist?list=${plId}`);

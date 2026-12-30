@@ -3,7 +3,7 @@
 ## Repository & Organization Setup
 1. Create or use the GitHub Organization `joycemeyer-en` with repository `joycemeyer-en.github.io` so GitHub Pages serves directly at `https://joycemeyer-en.github.io/` (`BASE_PATH=""`).
 2. Under **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions** and enable **Enforce HTTPS**.
-3. No external `CONTENT_REPO_TOKEN` secret is required: `joycemeyer-en.github.io` fetches directly from the public official English sources (`joycemeyer.org` and `@joycemeyer`).
+3. No external `CONTENT_REPO_TOKEN` secret is required for core content (`joycemeyer.org` and `@joycemeyer` are public); an optional `CONTENT_REPO_TOKEN` enables AI video enrichment from `amirargani/JoyceMeyerAPI` (`continue-on-error: true`).
 
 ## Local Preview
 ```bash

@@ -4,6 +4,7 @@
 
 ## 2026-12-30
 
+- fix: resolve full code/security audit findings and sync all markdown docs (`c6bba00`)
 - fix(en): scope /api/ date and limit/offset filters to supporting endpoints, update docs & MCP (`f9f6d8e`)
 - fix(en): fix jq slice on object endpoints, add stepper arrows, raise limit to 1-500, update docs (`18b3357`)
 - feat(en): add GET /api/v1/search URL query endpoint, filtered cURL/URL in explorer, and 14-lang date/limit docs (`e286580`)

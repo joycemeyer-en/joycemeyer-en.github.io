@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-30
 
+- `9782778` – Merge pull request #78 from joycemeyer-en/feat/rest-search-url-and-14-lang-docs
+- `e286580` – feat(en): add GET /api/v1/search URL query endpoint, filtered cURL/URL in explorer, and 14-lang date/limit docs
 - `959a339` – Merge pull request #76 from joycemeyer-en/feat/api-custom-date-picker
 - `e9a1a9a` – feat(en): use custom Date Range Picker UI on /api/ instead of native date inputs
 - `01187e3` – Merge pull request #74 from joycemeyer-en/feat/drp-top-right-and-close-btn

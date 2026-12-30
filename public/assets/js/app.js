@@ -475,10 +475,9 @@
       }
     }
 
-    function openModal({ title, titleHtml, bodyHtml, footerHtml, onMount }) {
+    function openModal({ title, bodyHtml, footerHtml, onMount }) {
       lastFocusedElement = document.activeElement;
-      if (titleHtml) titleEl.innerHTML = titleHtml;
-      else titleEl.textContent = title || '';
+      titleEl.textContent = title || '';
       bodyEl.innerHTML = bodyHtml;
       footerEl.innerHTML = footerHtml || '';
       footerEl.hidden = !footerHtml;
@@ -718,8 +717,8 @@
           `,
           footerHtml: `
             <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
-              ${detailUrl ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(detailUrl)}">Full Video Page</a>` : ''}
-              ${sourceUrl ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>` : ''}
+              ${detailUrl ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(sanitizeUrl(detailUrl))}">Full Video Page</a>` : ''}
+              ${sourceUrl ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(sanitizeUrl(sourceUrl))}" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>` : ''}
             </div>
             <span style="font-size:0.8rem;color:var(--text-muted);">Official YouTube Player</span>
           `,
@@ -791,8 +790,8 @@
           `,
           footerHtml: `
             <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
-              ${detailUrl ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(detailUrl)}">Full Page</a>` : ''}
-              ${sourceUrl ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">Open Original Source</a>` : ''}
+              ${detailUrl ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(sanitizeUrl(detailUrl))}">Full Page</a>` : ''}
+              ${sourceUrl ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(sanitizeUrl(sourceUrl))}" target="_blank" rel="noopener noreferrer">Open Original Source</a>` : ''}
             </div>
           `,
         });

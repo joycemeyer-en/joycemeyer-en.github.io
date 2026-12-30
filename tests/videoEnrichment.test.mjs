@@ -114,9 +114,16 @@ test('applyLanguageToolMatches protects AMPC, unforgiveness, Epaphroditus, and D
   assert.equal(applyLanguageToolMatches(sample, matches), 'AMPC unforgiveness Epaphroditus Devo definitely');
 });
 
-import { resolveLanguageToolApiUrl } from '../scripts/sync/languageToolChecker.mjs';
+import { resolveLanguageToolApiUrl, loadLanguageToolIgnoreSet } from '../scripts/sync/languageToolChecker.mjs';
 
 test('resolveLanguageToolApiUrl allows only official public API or local Docker endpoint', () => {
   assert.equal(resolveLanguageToolApiUrl('http://127.0.0.1:8010/v2/check'), 'http://127.0.0.1:8010/v2/check');
   assert.equal(resolveLanguageToolApiUrl('https://evil.example.com/v2/check'), 'https://api.languagetool.org/v2/check');
+});
+
+test('loadLanguageToolIgnoreSet automatically includes Bible book names from bible-books.json', () => {
+  const ignoreSet = loadLanguageToolIgnoreSet();
+  assert.equal(ignoreSet.has('habakkuk'), true);
+  assert.equal(ignoreSet.has('zephaniah'), true);
+  assert.equal(ignoreSet.has('philemon'), true);
 });

@@ -1592,12 +1592,19 @@ export function buildStaticSite(options = {}) {
                 <pre id="api-response-output" class="api-output-pre">Loading...</pre>
               </div>
 
-              <div class="notice-box" style="margin-bottom:1.75rem;">
-                <strong>Date, Limit &amp; Offset Guide:</strong>
-                <strong>Date</strong> (<code>from</code>–<code>to</code> in <code>YYYY-MM-DD</code> or presets) filters <code>search-index.json</code>, <code>devotionals.json</code>, <code>posts.json</code>, and <code>videos.json</code>.
-                <strong>Limit</strong> (<code>1–500</code>) caps items per response; <strong>Offset</strong> (<code>0+</code>) skips that many items (e.g., Page 1: <code>limit=50, offset=0</code> · Page 2: <code>limit=50, offset=50</code>).
-                Because GitHub Pages serves static JSON files, the Live Tester filters in the browser (and generates the matching <code>jq</code> command); server-side URL params like <code>?from=...&amp;to=...&amp;limit=50&amp;offset=0</code> are supported by the MCP HTTP endpoint <code>GET /api/v1/search</code>.
-                See <a href="${withBase(basePath, '/docs/#date-limit-offset')}">Date, Limit &amp; Offset Docs</a>.
+              <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-bottom:1.75rem;">
+                <div class="card" style="padding:0.95rem;">
+                  <div class="card-meta"><span class="badge">Date · from / to</span></div>
+                  <p class="card-excerpt" style="font-size:0.84rem;margin:0;">Filters <code>search-index.json</code>, <code>devotionals.json</code>, <code>posts.json</code> &amp; <code>videos.json</code> by <code>YYYY-MM-DD</code>.</p>
+                </div>
+                <div class="card" style="padding:0.95rem;">
+                  <div class="card-meta"><span class="badge">Limit (1–500) &amp; Offset (0+)</span></div>
+                  <p class="card-excerpt" style="font-size:0.84rem;margin:0;"><strong>Limit</strong> caps items per page, <strong>Offset</strong> skips leading items (e.g., Page 2: <code>limit=50, offset=50</code>).</p>
+                </div>
+                <div class="card" style="padding:0.95rem;">
+                  <div class="card-meta"><span class="badge">Static vs. REST</span></div>
+                  <p class="card-excerpt" style="font-size:0.84rem;margin:0;">Live Tester filters in-browser &amp; builds <code>jq</code> cURL; URL query params work via <code>GET /api/v1/search</code> (<a href="${withBase(basePath, '/docs/#date-limit-offset')}">Docs</a>).</p>
+                </div>
               </div>
 
               <div class="prose-card" style="margin-bottom:2rem;overflow-x:auto;">
@@ -2168,14 +2175,15 @@ export function buildStaticSite(options = {}) {
                     ${mcpManifest.tools.map((t) => `<tr><td><code>${escapeHtml(t.name)}</code></td><td><code>${escapeHtml(mcpToolParams[t.name] || '—')}</code></td><td>${escapeHtml(t.description)}</td></tr>`).join('')}
                   </tbody>
                 </table>
-                <div class="notice-box" style="margin:1rem 0 0;">
-                  <strong>Date, Limit &amp; Offset in MCP:</strong>
-                  <code>search_content</code>, <code>get_latest_items</code>, and <code>list_categories_and_filter</code> support <code>limit</code> (<code>1–500</code>) and <code>offset</code> (<code>0+</code> for pagination).
-                  <code>search_content</code> also accepts date presets (<code>today</code>, <code>yesterday</code>, <code>last7</code>, <code>last30</code>, <code>last90</code>, <code>lastMonth</code>, <code>lastYear</code>, <code>weekToDate</code>, <code>monthToDate</code>, <code>yearToDate</code>, <code>allTime</code>), custom bounds (<code>from</code>/<code>to</code> in <code>YYYY-MM-DD</code>), and <code>compare</code> (<code>none</code> | <code>prev</code> | <code>yoy</code>).
-                  <code>get_daily_verse_and_inspiration</code> defaults to today’s date in <code>Europe/Berlin</code> when <code>date</code> is omitted.
-                  In HTTP/Vercel/Worker mode, <code>GET /api/v1/search?q=&amp;from=&amp;to=&amp;limit=1..500&amp;offset=0+</code> is also available (<a href="${withBase(basePath, '/docs/#date-limit-offset')}">see Docs</a>).
-                </div>
                 <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:1rem;">
+                  <div class="card" style="padding:0.95rem;">
+                    <div class="card-meta"><span class="badge">Date &amp; Compare</span></div>
+                    <p class="card-excerpt" style="font-size:0.84rem;margin:0;"><code>search_content</code> accepts <code>from</code>/<code>to</code> (<code>YYYY-MM-DD</code>), presets (<code>today</code>, <code>last7</code>, <code>last30</code>, …) &amp; <code>compare</code> (<code>none</code> | <code>prev</code> | <code>yoy</code>). Daily verse default: <code>Europe/Berlin</code>.</p>
+                  </div>
+                  <div class="card" style="padding:0.95rem;">
+                    <div class="card-meta"><span class="badge">Limit (1–500) &amp; Offset</span></div>
+                    <p class="card-excerpt" style="font-size:0.84rem;margin:0;"><code>search_content</code>, <code>get_latest_items</code> &amp; <code>list_categories_and_filter</code> support <code>limit</code> (<code>1–500</code>) &amp; <code>offset</code> (<code>0+</code>), as does REST <code>GET /api/v1/search</code> (<a href="${withBase(basePath, '/docs/#date-limit-offset')}">Docs</a>).</p>
+                  </div>
                   <div class="card" style="padding:0.95rem;">
                     <div class="card-meta"><span class="badge">Protocol &amp; Scope</span></div>
                     <p class="card-excerpt" style="font-size:0.84rem;margin:0;">Implements <strong>9 read-only Tools</strong> with Zod validation (no MCP Resources or Prompts). Built on <code>@modelcontextprotocol/sdk</code> using <code>stdio</code> and stateless <code>Streamable HTTP</code>.</p>

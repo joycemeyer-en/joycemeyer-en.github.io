@@ -1249,8 +1249,8 @@
     });
   }
 
-  function initCustomSelects() {
-    const selects = document.querySelectorAll('select');
+  function initCustomSelects(root = document) {
+    const selects = (root || document).querySelectorAll('select');
     if (!selects.length) return;
 
     const closeAll = (except = null) => {
@@ -1321,7 +1321,8 @@
         txt.textContent = opt.textContent;
         optBtn.appendChild(txt);
 
-        optBtn.addEventListener('click', () => {
+        optBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
           if (sel.value !== opt.value) {
             sel.value = opt.value;
             sel.dispatchEvent(new Event('change', { bubbles: true }));
@@ -1381,13 +1382,17 @@
       window.setTimeout(sync, 0);
     });
 
-    document.addEventListener('click', (e) => {
-      if (!e.target.closest('.custom-select')) closeAll();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeAll();
-    });
+    if (!window.__jmCustomSelectListenersBound) {
+      window.__jmCustomSelectListenersBound = true;
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.custom-select')) closeAll();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAll();
+      });
+    }
   }
+  window.initCustomSelects = initCustomSelects;
 
   function initDocsPortal() {
     const portal = document.querySelector('[data-docs-portal]');

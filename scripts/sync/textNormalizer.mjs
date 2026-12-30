@@ -1,6 +1,40 @@
 /**
  * English text normalization, search token preparation, and date formatting.
  */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const AUTOCORRECT_WORDS_PATH = path.resolve(__dirname, '../../config/autocorrect-words.json');
+
+function loadAutocorrectWords(filePath = AUTOCORRECT_WORDS_PATH) {
+  try {
+    if (!fs.existsSync(filePath)) return {};
+    const parsed = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+const ENGLISH_WORD_DICT = loadAutocorrectWords();
+
+/**
+ * Applies whole-word dictionary replacements from config/autocorrect-words.json.
+ * @param {string} text
+ * @param {Record<string, string>} [dict]
+ * @returns {string}
+ */
+export function applyEnglishWordDictionary(text, dict = ENGLISH_WORD_DICT) {
+  let out = String(text || '');
+  const entries = Object.entries(dict || {}).filter(([k, v]) => k && typeof v === 'string');
+  if (entries.length === 0) return out;
+  entries.sort(([a], [b]) => b.length - a.length);
+  const pattern = entries.map(([k]) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+  const re = new RegExp(`(?<![\\p{L}\\p{N}])(${pattern})(?![\\p{L}\\p{N}])`, 'gu');
+  return out.replace(re, (m) => (Object.hasOwn(dict, m) ? dict[m] : m));
+}
 
 const ENGLISH_WEEKDAYS = [
   'Sunday',
@@ -107,5 +141,6 @@ export function autoCorrectEnglishText(input) {
   for (const [pattern, replacement] of ENGLISH_SAFE_FIXES) {
     out = out.replace(pattern, replacement);
   }
+  out = applyEnglishWordDictionary(out);
   return out.trim();
 }

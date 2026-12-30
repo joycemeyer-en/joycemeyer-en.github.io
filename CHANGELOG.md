@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-30
 
+- `81f737b` – Merge pull request #90 from joycemeyer-en/style/api-single-row-actions
+- `1323820` – style(en): keep /api/ filters and action buttons on one row on desktop
 - `56c5eac` – Merge pull request #88 from joycemeyer-en/style/api-controls-36px-inline-labels
 - `8be2096` – style(en): match 36px height across /api/ controls and embed Limit/Offset labels
 - `6762ab2` – Merge pull request #86 from joycemeyer-en/style/api-console-two-row-actions

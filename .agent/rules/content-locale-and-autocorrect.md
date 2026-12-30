@@ -10,6 +10,7 @@ description: Rules for joycemeyer-en.github.io to enforce English source parity 
 
 2. **English Autocorrect Safeguards (`scripts/sync/textNormalizer.mjs`)**:
    - Run `autoCorrectEnglishText()` on all ingested English titles, devotionals, posts, and video descriptions.
+   - Maintain curated whole-word replacements in `config/autocorrect-words.json` and safe new-content checks in `scripts/sync/languageToolChecker.mjs` (`config/languagetool-ignore.json` protects `AMPC`, `unforgiveness`, `Epaphroditus`, `Devo`, etc.).
 
 3. **Verification Before Merging**:
    - After modifying `sourceAdapter.mjs` or `textNormalizer.mjs`, run `npm run sync`, `npm run build`, and `npm test`, and verify `dist/` contains no localized non-English video titles or descriptions.

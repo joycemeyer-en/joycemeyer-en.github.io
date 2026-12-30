@@ -361,7 +361,7 @@ export function buildStaticSite(options = {}) {
               <p class="hero-lead">${escapeHtml(siteConfig.siteDescription)}</p>
               <div class="hero-actions">
                 <a class="btn btn-primary" href="${withBase(basePath, '/devotionals/')}">${renderIcon('devotional', 16)} Read Daily Devotionals</a>
-                <a class="btn btn-secondary" href="${withBase(basePath, '/videos/')}">${renderIcon('video', 16)} Watch Videos (${videos.length})</a>
+                <a class="btn btn-secondary" href="${withBase(basePath, '/videos/')}">${renderIcon('video', 16)} Watch Videos</a>
                 <a class="btn btn-ghost" href="${withBase(basePath, '/bible/')}">${renderIcon('bible', 16)} Scripture Index</a>
               </div>
               <div class="hero-kpis" aria-label="Site statistics">

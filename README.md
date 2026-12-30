@@ -12,6 +12,7 @@
 [![Vercel](https://img.shields.io/badge/VERCEL-SERVERLESS%20MCP-000000?style=for-the-badge&logo=vercel&logoColor=white)](./mcp/README.md#cloud-deployment-standalone)
 [![Cloudflare Workers](https://img.shields.io/badge/CLOUDFLARE%20WORKERS-MCP-F38020?style=for-the-badge&logo=cloudflareworkers&logoColor=white)](./mcp/README.md#cloud-deployment-standalone)
 [![Cloud PaaS](https://img.shields.io/badge/CLOUD%20PAAS-HTTP%20%2F%20PROCFILE-0EA5E9?style=for-the-badge)](./mcp/README.md#cloud-deployment-standalone)
+[![LanguageTool Audit](https://img.shields.io/github/actions/workflow/status/joycemeyer-en/joycemeyer-en.github.io/quarterly-languagetool.yml?style=for-the-badge&logo=githubactions&logoColor=white&label=LANGUAGETOOL%20AUDIT)](https://github.com/joycemeyer-en/joycemeyer-en.github.io/actions/workflows/quarterly-languagetool.yml)
 
 [Live Site](https://joycemeyer-en.github.io/) · [Public API](https://joycemeyer-en.github.io/api/) · [Developer Docs](https://joycemeyer-en.github.io/docs/) · [MCP Setup Hub](https://joycemeyer-en.github.io/mcp/) · [MCP Server (`mcp/`)](./mcp/README.md) · [Changelog](./CHANGELOG.md)
 

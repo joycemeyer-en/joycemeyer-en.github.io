@@ -2,6 +2,10 @@
 
 > Automatically updated from Git commits touching `mcp/` via `.github/workflows/auto-changelog.yml`.
 
+## 2026-12-30
+
+- fix(security): harden workflows, MCP tools, modal URLs, and sync (`1cc9a91`)
+
 ## 2026-12-28
 
 - docs(mcp): update Zod badge to 4.6.7 (`0c1d263`)

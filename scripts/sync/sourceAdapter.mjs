@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { autoCorrectEnglishText, buildSearchableEnglish } from './textNormalizer.mjs';
+import { applyCachedLanguageToolFixes } from './languageToolChecker.mjs';
 import { extractBibleReferences } from './bibleParser.mjs';
 import { categorizeContent } from './categorizer.mjs';
 import { renderIcon } from '../build/icons.mjs';
@@ -725,6 +726,11 @@ export function syncFromEnArchive(db, sourceDir, options = {}) {
       });
 
       const existing = findExisting.get(sourceId);
+      const ltFixed = applyCachedLanguageToolFixes(bodyText, { lang: 'en-US' });
+      if (ltFixed && ltFixed !== bodyText) {
+        bodyText = autoCorrectEnglishText(ltFixed);
+        bodyHtml = sanitizeTextToHtml(bodyText);
+      }
       let contentId;
 
       if (!existing) {
@@ -855,6 +861,11 @@ export function syncFromEnArchive(db, sourceDir, options = {}) {
       });
 
       const existing = findExisting.get(sourceId);
+      const ltFixed = applyCachedLanguageToolFixes(bodyText, { lang: 'en-US' });
+      if (ltFixed && ltFixed !== bodyText) {
+        bodyText = autoCorrectEnglishText(ltFixed);
+        bodyHtml = sanitizeTextToHtml(bodyText);
+      }
       let contentId;
 
       if (!existing) {

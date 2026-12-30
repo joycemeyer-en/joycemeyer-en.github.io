@@ -99,3 +99,17 @@ import { autoCorrectEnglishText } from '../scripts/sync/textNormalizer.mjs';
 test('autoCorrectEnglishText applies whole-word fixes from config/autocorrect-words.json', () => {
   assert.equal(autoCorrectEnglishText('We definately belive this.'), 'We definitely believe this.');
 });
+
+import { applyLanguageToolMatches } from '../scripts/sync/languageToolChecker.mjs';
+
+test('applyLanguageToolMatches protects AMPC, unforgiveness, Epaphroditus, and Devo', () => {
+  const sample = 'AMPC unforgiveness Epaphroditus Devo definately';
+  const matches = [
+    { offset: 0, length: 4, replacements: [{ value: 'APC' }], rule: { id: 'MORFOLOGIK_RULE_EN_US', issueType: 'misspelling' } },
+    { offset: 5, length: 13, replacements: [{ value: 'forgiveness' }], rule: { id: 'MORFOLOGIK_RULE_EN_US', issueType: 'misspelling' } },
+    { offset: 19, length: 12, replacements: [{ value: 'Hermaphroditus' }], rule: { id: 'MORFOLOGIK_RULE_EN_US', issueType: 'misspelling' } },
+    { offset: 32, length: 4, replacements: [{ value: 'Demo' }], rule: { id: 'MORFOLOGIK_RULE_EN_US', issueType: 'misspelling' } },
+    { offset: 37, length: 10, replacements: [{ value: 'definitely' }], rule: { id: 'MORFOLOGIK_RULE_EN_US', issueType: 'misspelling' } },
+  ];
+  assert.equal(applyLanguageToolMatches(sample, matches), 'AMPC unforgiveness Epaphroditus Devo definitely');
+});

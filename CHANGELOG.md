@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-30
 
+- `6026ca0` – Merge pull request #34 from joycemeyer-en/feat/languagetool-new-content-check
+- `90e3ec3` – feat(en): add safe LanguageTool check for new content
 - `4a21e0f` – Merge pull request #32 from joycemeyer-en/feat/autocorrect-words-json
 - `586e7f7` – feat(en): load whole-word autocorrect fixes from config/autocorrect-words.json
 

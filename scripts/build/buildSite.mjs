@@ -1521,7 +1521,7 @@ export function buildStaticSite(options = {}) {
                   <button id="api-copy-json-btn" type="button" class="btn btn-secondary btn-sm">${renderIcon('copy', 14)} Copy JSON</button>
                 </div>
 
-                <div class="filter-bar" style="margin:0.5rem 0 0;padding:0.6rem 0.75rem;gap:0.5rem;align-items:center;">
+                <div id="api-filter-bar" class="filter-bar" style="margin:0.5rem 0 0;padding:0.6rem 0.75rem;gap:0.5rem;align-items:center;">
                   <input id="api-filter-from" type="hidden">
                   <input id="api-filter-to" type="hidden">
                   <div id="api-drp" class="drp-wrap">
@@ -1666,7 +1666,7 @@ export function buildStaticSite(options = {}) {
                     <h3 class="card-title" style="font-size:1rem;margin-bottom:0.45rem;">Client-side Search &amp; Filtering</h3>
                     <ul style="margin:0;padding-inline-start:1.15rem;display:grid;gap:0.3rem;font-size:0.85rem;color:var(--text-secondary);">
                       <li><strong>Fetch once:</strong> Load and cache <code>search-index.json</code> locally.</li>
-                      <li><strong>Date range &amp; limit:</strong> Filter via <code>x.date &gt;= from &amp;&amp; x.date &lt;= to</code> and slice <code>slice(offset, offset + limit)</code> (e.g. <code>1–500</code>).</li>
+                      <li><strong>Endpoint support:</strong> Date range (<code>from</code>–<code>to</code>) + <code>limit</code>/<code>offset</code> apply to <code>search-index.json</code>, <code>devotionals.json</code>, <code>posts.json</code>, <code>videos.json</code>; <code>limit</code>/<code>offset</code> only for <code>shortlinks.json</code>, <code>categories.json</code>, <code>bible/books.json</code>.</li>
                     </ul>
                   </div>
                   <div class="card" style="padding:1rem;">
@@ -2311,7 +2311,7 @@ export function buildStaticSite(options = {}) {
                     <h3 class="card-title" style="font-size:1rem;margin-bottom:0.45rem;">Client-side Search &amp; Filtering</h3>
                     <ul style="margin:0;padding-inline-start:1.15rem;display:grid;gap:0.3rem;font-size:0.85rem;color:var(--text-secondary);">
                       <li><strong>Fetch once:</strong> Load and cache <code>search-index.json</code> locally.</li>
-                      <li><strong>Date range &amp; limit:</strong> Filter via <code>x.date &gt;= from &amp;&amp; x.date &lt;= to</code> and slice <code>slice(offset, offset + limit)</code> (e.g. <code>1–500</code>).</li>
+                      <li><strong>Endpoint support:</strong> Date range (<code>from</code>–<code>to</code>) + <code>limit</code>/<code>offset</code> apply to <code>search-index.json</code>, <code>devotionals.json</code>, <code>posts.json</code>, <code>videos.json</code>; <code>limit</code>/<code>offset</code> only for <code>shortlinks.json</code>, <code>categories.json</code>, <code>bible/books.json</code>.</li>
                     </ul>
                   </div>
                   <div class="card" style="padding:1rem;">

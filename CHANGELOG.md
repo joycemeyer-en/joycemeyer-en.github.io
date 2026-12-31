@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-01
 
+- `5ebccd4` – Merge pull request #313 from joycemeyer-en/feat/book-popover-translation-switcher
+- `a6db8bd` – Add translation selector pills inside book popovers and sync bible-books.json aliases
 - `43d341b` – Merge pull request #311 from joycemeyer-en/feat/bible-translation-book-names
 - `bb65896` – Update /bible/ book names dynamically per selected Bible.com translation
 

@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `b01a3c7` – Merge pull request #287 from joycemeyer-en/fix/search-shorts-and-cards
+- `cd8f160` – fix(search): classify #shorts as short only and align /search/ cards with /bible/&lt;usfm&gt;/
 - `42042ad` – Merge pull request #285 from joycemeyer-en/fix/bible-search-count-and-stay
 - `c65059f` – fix(bible): include ai_summary in search-index and keep /bible/&lt;usfm&gt;/ live-search footer on page
 - `6220f16` – Merge pull request #283 from joycemeyer-en/docs/sync-agent-docs

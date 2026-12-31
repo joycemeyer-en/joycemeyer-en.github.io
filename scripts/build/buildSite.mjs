@@ -1015,7 +1015,7 @@ export function buildStaticSite(options = {}) {
                     <div class="search-compare-banner" data-bible-compare-banner hidden></div>
                     <div class="cards-grid" data-bible-grid>
                       ${matchingItems
-                        .map((m) => {
+                        .map((m, idx) => {
                           const refKeys = Array.from(
                             new Set(m.bibleRefs.filter((r) => r.book_code === book.usfm && r.ref_key).map((r) => r.ref_key))
                           );
@@ -1024,7 +1024,7 @@ export function buildStaticSite(options = {}) {
                           const searchHay = buildSearchableEnglish(
                             `${m.title || ''} ${m.description || ''} ${m.playlist_title || ''} ${(m.body_markdown || '').slice(0, 600)} ${m.ai_summary || ''} ${refTexts}`
                           );
-                          return `<div class="bible-card-slot" data-bible-card data-type="${escapeHtml(m.content_type || '')}" data-date="${escapeHtml(m.published_at || '')}" data-title="${escapeHtml((m.title || '').toLowerCase())}" data-refs="|${escapeHtml(refKeys.join('|'))}|" data-categories="|${escapeHtml(catSlugs.join('|'))}|" data-search="${escapeHtml(searchHay)}">${renderContentCard(basePath, m)}</div>`;
+                          return `<div class="bible-card-slot" data-bible-card data-type="${escapeHtml(m.content_type || '')}" data-date="${escapeHtml(m.published_at || '')}" data-title="${escapeHtml((m.title || '').toLowerCase())}" data-refs="|${escapeHtml(refKeys.join('|'))}|" data-categories="|${escapeHtml(catSlugs.join('|'))}|" data-search="${escapeHtml(searchHay)}"${idx >= 12 ? ' hidden' : ''}>${renderContentCard(basePath, m)}</div>`;
                         })
                         .join('')}
                     </div>
@@ -1032,6 +1032,7 @@ export function buildStaticSite(options = {}) {
                       <p style="margin:0 0 0.75rem;">No matching items found for these filters.</p>
                       <button type="button" class="btn btn-secondary btn-sm" data-bible-reset>Reset Filters</button>
                     </div>
+                    <nav class="pagination" data-bible-pagination aria-label="Pagination"></nav>
                   </div>
                 `;
                       })()

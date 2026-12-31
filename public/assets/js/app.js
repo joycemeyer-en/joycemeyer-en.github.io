@@ -989,6 +989,7 @@
     post: 'Article',
     video: 'Video',
     short: 'Short',
+    bible: 'Bible',
   };
 
   function normalizeLiveEnglish(input) {

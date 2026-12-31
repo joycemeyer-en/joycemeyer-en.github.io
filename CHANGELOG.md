@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `b61c63a` – Merge pull request #226 from joycemeyer-en/fix/layout-shift-stability
+- `9173586` – Prevent layout shifts on load and update design/performance docs
 - `4fc7194` – Merge pull request #224 from joycemeyer-en/feat/vazirmatn-fa-tooltip-font
 - `e3d8b88` – Use self-hosted Vazirmatn font for FA language tooltip
 - `15cb0b5` – Merge pull request #222 from joycemeyer-en/fix/tooltip-downward-position

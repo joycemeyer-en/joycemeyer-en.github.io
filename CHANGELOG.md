@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `6220f16` – Merge pull request #283 from joycemeyer-en/docs/sync-agent-docs
+- `e3a4e42` – docs: sync SECURITY_AND_PRIVACY, AUTOMATION, and DESIGN_SYSTEM with latest changes
 - `6fdceba` – Merge pull request #282 from joycemeyer-en/feat/dynamic-theme-tooltip
 - `bea0b2a` – feat(ui): show dynamic Light mode/Dark mode tooltip on theme toggle
 - `382efd6` – Merge pull request #280 from joycemeyer-en/fix/center-all-tooltips

@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `e7cf871` – Merge pull request #238 from joycemeyer-en/fix/csp-codeblock-scroll-and-api-dropdown-icons
+- `59f8f29` – Harden CSP style-src, add codeblock inner scroll, and add API/Docs dropdown icons
 - `42c8b7b` – Merge pull request #236 from joycemeyer-en/fix/security-and-error-handling
 - `55be2c6` – Harden MCP date validation, previewServer error handling, URL sanitization, and JAR checksum
 - `ec604dd` – Merge pull request #234 from joycemeyer-en/fix/chapter-button-hidden-css

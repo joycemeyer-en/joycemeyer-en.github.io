@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `86bbcef` – Merge pull request #248 from joycemeyer-en/feat/portal-braces-plugzap-and-docs-icons
+- `c84ebe9` – Use braces for API/Docs dropdowns, plugZap for API v1 tab, and match Docs sidebar icons
 - `dc1ad1a` – Merge pull request #246 from joycemeyer-en/feat/docs-lucide-sidebar-icons
 - `c9ca58d` – Use Lucide-style chapter icons in Docs sidebar
 - `1c7f314` – Merge pull request #244 from joycemeyer-en/feat/docs-sidebar-icons-and-count-tag

@@ -1371,7 +1371,7 @@
         }
         if (sel.id === 'api-endpoint-select') {
           if (optVal.includes('meta.json')) return 'info';
-          if (optVal.includes('daily.json')) return 'sparkles';
+          if (optVal.includes('daily.json')) return 'bible';
           if (optVal.includes('devotionals.json')) return 'devotional';
           if (optVal.includes('posts.json')) return 'post';
           if (optVal.includes('videos.json')) return 'video';
@@ -1565,7 +1565,12 @@
         });
         if (emptyEl) emptyEl.hidden = shown > 0;
         if (statusEl) {
-          statusEl.textContent = q ? countTpl.replace('{n}', String(shown)).replace('{total}', String(sections.length)) : '';
+          if (q) {
+            const label = countTpl.replace('{n}', String(shown)).replace('{total}', String(sections.length));
+            statusEl.innerHTML = `<span class="badge">${escapeHtml(label)}</span>`;
+          } else {
+            statusEl.textContent = '';
+          }
         }
         const firstVisible = sections.find((s) => !s.hidden);
         if (firstVisible) setActiveToc(firstVisible.id);

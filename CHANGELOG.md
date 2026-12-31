@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `a053ba9` – Merge pull request #194 from joycemeyer-en/feat/search-drp-and-title-sort
+- `b0f8f91` – Use shared date range picker on Bible pages and add Title A-Z/Z-A sort
 - `001fa10` – Merge pull request #192 from joycemeyer-en/fix/btn-css-brace-syntax
 - `331bcc9` – Fix stray closing brace inside .btn CSS rule
 - `00a1a9d` – Merge pull request #190 from joycemeyer-en/feat/bible-book-search-parity

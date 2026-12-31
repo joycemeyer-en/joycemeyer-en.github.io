@@ -1676,7 +1676,7 @@
       return toIso(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
     };
     const daysInMonth = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
-    const todayIso = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    const todayIso = new Intl.DateTimeFormat('en-CA', { timeZone: SITE_TIMEZONE, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
     const todayParsed = parseIso(todayIso);
     const contentDates = new Set(cards.map((c) => (c.dataset.date || '').slice(0, 10)).filter(Boolean));
     const cardYears = Array.from(contentDates).map((d) => Number(d.slice(0, 4))).filter(Boolean);

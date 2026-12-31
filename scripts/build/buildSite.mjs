@@ -894,27 +894,53 @@ export function buildStaticSite(options = {}) {
                         ${renderIcon('search', 16)}
                         <input type="search" data-bible-q placeholder="Filter by title or keyword..." aria-label="Filter results">
                       </div>
-                      <select data-bible-verse aria-label="Filter by Bible verse">
-                        <option value="">All Verses (${sortedRefs.length})</option>
-                        ${sortedRefs
-                          .map((r) => {
-                            const cnt = refCounts.get(r.ref_key) || 0;
-                            return `<option value="${escapeHtml(r.ref_key)}">${escapeHtml(r.display_local)}${cnt ? ` (${cnt})` : ''}</option>`;
-                          })
-                          .join('')}
-                      </select>
-                      <select data-bible-type aria-label="Filter by content type">
-                        <option value="">All Types</option>
-                        <option value="devotional">Daily Devotionals</option>
-                        <option value="video">Videos</option>
-                        <option value="short">Shorts</option>
-                        <option value="post">Articles</option>
-                      </select>
-                      <select data-bible-sort aria-label="Sort order">
-                        <option value="date_desc">Newest First</option>
-                        <option value="date_asc">Oldest First</option>
-                        <option value="title_asc">Title A–Z</option>
-                      </select>
+                      <div class="drp-wrap" data-bible-verse-picker>
+                        <button type="button" class="drp-trigger" data-verse-trigger aria-haspopup="dialog" aria-expanded="false">
+                          ${renderIcon('bible', 16)}
+                          <span class="drp-trigger-text">
+                            <span class="drp-trigger-preset" data-verse-label>All Verses (${sortedRefs.length})</span>
+                          </span>
+                          <span class="drp-trigger-chevron" aria-hidden="true">${renderIcon('chevronDown', 14)}</span>
+                        </button>
+                        <button type="button" class="drp-clear" data-verse-clear aria-label="Clear verse filter" title="Clear verse filter" hidden>${renderIcon('x', 14)}</button>
+                        <div class="drp-popover verse-popover" data-verse-popover role="dialog" aria-label="Select Bible verse" hidden>
+                          <div class="book-popover-head">
+                            <div class="book-popover-search-wrap">
+                              ${renderIcon('search', 15)}
+                              <input type="search" class="book-popover-search" data-verse-search placeholder="Search verses..." aria-label="Search verses" autocomplete="off">
+                            </div>
+                            <button type="button" class="drp-close-btn" data-verse-close aria-label="Close">${renderIcon('x', 14)}</button>
+                          </div>
+                          <div class="verse-popover-list" data-verse-list>
+                            <button type="button" class="drp-preset-btn verse-popover-item is-active" data-verse-value="" data-verse-text="All Verses (${sortedRefs.length})"><span>All Verses</span><span class="book-group-count">${sortedRefs.length}</span></button>
+                            ${sortedRefs
+                              .map((r) => {
+                                const cnt = refCounts.get(r.ref_key) || 0;
+                                return `<button type="button" class="drp-preset-btn verse-popover-item" data-verse-value="${escapeHtml(r.ref_key)}" data-verse-text="${escapeHtml(r.display_local)}${cnt ? ` (${cnt})` : ''}" data-verse-search="${escapeHtml(r.display_local.toLowerCase())}"><span>${escapeHtml(r.display_local)}</span>${cnt ? `<span class="book-group-count">${cnt}</span>` : ''}</button>`;
+                              })
+                              .join('')}
+                            <p class="book-popover-empty" data-verse-empty hidden>No verse found.</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="select-icon-wrap">
+                        ${renderIcon('layers', 15)}
+                        <select data-bible-type aria-label="Filter by content type">
+                          <option value="">All Types</option>
+                          <option value="devotional">Daily Devotionals</option>
+                          <option value="video">Videos</option>
+                          <option value="short">Shorts</option>
+                          <option value="post">Articles</option>
+                        </select>
+                      </div>
+                      <div class="select-icon-wrap">
+                        ${renderIcon('sliders', 15)}
+                        <select data-bible-sort aria-label="Sort order">
+                          <option value="date_desc">Newest First</option>
+                          <option value="date_asc">Oldest First</option>
+                          <option value="title_asc">Title A–Z</option>
+                        </select>
+                      </div>
                       <button type="button" class="btn btn-ghost btn-sm" data-bible-reset hidden>${renderIcon('close', 14)} Reset</button>
                     </div>
                     <div class="cards-grid" data-bible-grid>
@@ -1442,26 +1468,36 @@ export function buildStaticSite(options = {}) {
               <form id="global-search-form" class="filter-bar" role="search">
                 <label class="sr-only" for="search-q">Search query</label>
                 <div class="search-input-wrap">
+                  ${renderIcon('search', 16)}
                   <input id="search-q" type="search" name="q" placeholder="e.g. peace, forgiveness, John, faith..." autocomplete="off" data-live-search-input>
                   <div class="live-search-dropdown" data-live-search-dropdown role="listbox" hidden></div>
                 </div>
-                <select id="search-type" name="type" aria-label="Content type">
-                  <option value="all">All Types</option>
-                  <option value="devotional">Daily Devotionals</option>
-                  <option value="video">Videos</option>
-                  <option value="short">Shorts</option>
-                  <option value="post">Articles</option>
-                  <option value="bible">Bible</option>
-                </select>
-                <select id="search-category" name="category" aria-label="Topic">
-                  <option value="all">All Topics</option>
-                  ${categories.map((c) => `<option value="${escapeHtml(c.slug)}">${escapeHtml(c.name_local)}</option>`).join('')}
-                </select>
-                <select id="search-sort" name="sort" aria-label="Sort order">
-                  <option value="relevance">Relevance</option>
-                  <option value="date_desc">Newest First</option>
-                  <option value="date_asc">Oldest First</option>
-                </select>
+                <div class="select-icon-wrap">
+                  ${renderIcon('layers', 15)}
+                  <select id="search-type" name="type" aria-label="Content type">
+                    <option value="all">All Types</option>
+                    <option value="devotional">Daily Devotionals</option>
+                    <option value="video">Videos</option>
+                    <option value="short">Shorts</option>
+                    <option value="post">Articles</option>
+                    <option value="bible">Bible</option>
+                  </select>
+                </div>
+                <div class="select-icon-wrap">
+                  ${renderIcon('tag', 15)}
+                  <select id="search-category" name="category" aria-label="Topic">
+                    <option value="all">All Topics</option>
+                    ${categories.map((c) => `<option value="${escapeHtml(c.slug)}">${escapeHtml(c.name_local)}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="select-icon-wrap">
+                  ${renderIcon('sliders', 15)}
+                  <select id="search-sort" name="sort" aria-label="Sort order">
+                    <option value="relevance">Relevance</option>
+                    <option value="date_desc">Newest First</option>
+                    <option value="date_asc">Oldest First</option>
+                  </select>
+                </div>
                 <button type="submit" class="btn btn-primary">${renderIcon('search', 16)} Search</button>
               </form>
               <p id="search-summary" style="color:var(--text-secondary);margin-bottom:1rem;font-weight:600;"></p>

@@ -1417,7 +1417,10 @@ export function buildStaticSite(options = {}) {
                     </div>
                     <div id="book-popover-list" class="book-popover-list">
                       <button type="button" class="drp-preset-btn is-active" data-book="all" data-book-label="All Bible Books">All Bible Books</button>
-                      ${bibleBooks.map((b) => `<button type="button" class="drp-preset-btn" data-book="${escapeHtml(b.usfm)}" data-book-label="${escapeHtml(b.nameLocal)}" data-book-chapters="${escapeHtml(String(b.chapters))}" data-book-search="${escapeHtml([b.nameLocal, b.usfm, ...(b.aliases || [])].join(' ').toLowerCase())}">${escapeHtml(b.nameLocal)}</button>`).join('')}
+                      <div class="book-group-heading" data-book-group="OT">Old Testament (39 Books)</div>
+                      ${bibleBooks.filter((b) => b.testament === 'OT').map((b) => `<button type="button" class="drp-preset-btn" data-book="${escapeHtml(b.usfm)}" data-book-testament="OT" data-book-label="${escapeHtml(b.nameLocal)}" data-book-chapters="${escapeHtml(String(b.chapters))}" data-book-search="${escapeHtml([b.nameLocal, b.usfm, ...(b.aliases || [])].join(' ').toLowerCase())}">${escapeHtml(b.nameLocal)}</button>`).join('')}
+                      <div class="book-group-heading book-group-divider" data-book-group="NT">New Testament (27 Books)</div>
+                      ${bibleBooks.filter((b) => b.testament === 'NT').map((b) => `<button type="button" class="drp-preset-btn" data-book="${escapeHtml(b.usfm)}" data-book-testament="NT" data-book-label="${escapeHtml(b.nameLocal)}" data-book-chapters="${escapeHtml(String(b.chapters))}" data-book-search="${escapeHtml([b.nameLocal, b.usfm, ...(b.aliases || [])].join(' ').toLowerCase())}">${escapeHtml(b.nameLocal)}</button>`).join('')}
                       <p id="book-popover-empty" class="book-popover-empty" hidden>No Bible book found.</p>
                     </div>
                     <div id="book-popover-chapters" class="book-popover-chapters"></div>

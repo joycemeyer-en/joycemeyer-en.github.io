@@ -137,7 +137,8 @@ export function autoCorrectEnglishText(input) {
     .replace(/\([ \t]+/g, '(')
     .replace(/[ \t]+\)/g, ')')
     .replace(/«[ \t]+/g, '«')
-    .replace(/[ \t]+»/g, '»');
+    .replace(/[ \t]+»/g, '»')
+    .replace(/\bPsalms\s+(\d{1,3})/g, 'Psalm $1');
   for (const [pattern, replacement] of ENGLISH_SAFE_FIXES) {
     out = out.replace(pattern, replacement);
   }

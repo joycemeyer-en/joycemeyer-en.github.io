@@ -28,6 +28,19 @@ import {
 import { renderIcon } from './icons.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+function sanitizeSafeUrl(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return '#';
+  if (s.startsWith('/') && !s.startsWith('//')) return s;
+  try {
+    const u = new URL(s);
+    if (u.protocol === 'https:' || u.protocol === 'http:') return s;
+  } catch {
+    return '#';
+  }
+  return '#';
+}
 const ROOT_DIR = path.resolve(__dirname, '../..');
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
@@ -1139,7 +1152,7 @@ export function buildStaticSite(options = {}) {
                         </div>
                         <h2 class="card-title">${escapeHtml(r.title)}</h2>
                         <div class="card-actions">
-                          <a class="btn btn-primary btn-sm" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} Open Official Resource</a>
+                          <a class="btn btn-primary btn-sm" href="${escapeHtml(sanitizeSafeUrl(r.url))}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} Open Official Resource</a>
                         </div>
                       </article>
                     `
@@ -1396,7 +1409,7 @@ export function buildStaticSite(options = {}) {
                 <h1 class="section-title">${renderIcon('tv', 22)} TV &amp; Broadcasts</h1>
                 <p class="section-subtitle">${escapeHtml(resourcesData.tvSchedule?.intro || 'Watch Enjoying Everyday Life with Joyce Meyer online and on television.')}</p>
               </div>
-              <a class="btn btn-secondary btn-sm" href="${escapeHtml(resourcesData.tvSchedule?.url || 'https://joycemeyer.org/watch')}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} Official Source</a>
+              <a class="btn btn-secondary btn-sm" href="${escapeHtml(sanitizeSafeUrl(resourcesData.tvSchedule?.url || 'https://joycemeyer.org/watch'))}" target="_blank" rel="noopener noreferrer">${renderIcon('external', 14)} Official Source</a>
             </div>
 
             ${
@@ -1416,7 +1429,7 @@ export function buildStaticSite(options = {}) {
             }
 
             <div class="notice-box" style="margin-top:1rem;">
-              Broadcast information links directly to <a href="${escapeHtml(resourcesData.tvSchedule?.url || 'https://joycemeyer.org/watch')}" target="_blank" rel="noopener noreferrer">joycemeyer.org/watch</a>.
+              Broadcast information links directly to <a href="${escapeHtml(sanitizeSafeUrl(resourcesData.tvSchedule?.url || 'https://joycemeyer.org/watch'))}" target="_blank" rel="noopener noreferrer">joycemeyer.org/watch</a>.
             </div>
           </article>
         </div>

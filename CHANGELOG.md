@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `3e9dda5` – Merge pull request #293 from joycemeyer-en/fix/section-filter-date-popover
+- `86bb6b2` – Fix section filter date picker alignment and hidden count badge
 - `2a486a3` – Merge pull request #291 from joycemeyer-en/feat/section-collapsible-filters
 - `9545ab5` – Add collapsible section filters on /devotionals/, /videos/, and /posts/
 - `ad9486c` – Merge pull request #289 from joycemeyer-en/feat/bible-pagination

@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `e7b3338` – Merge pull request #182 from joycemeyer-en/feat/relevance-arrow-up-down-icon
+- `cf4c457` – feat(ui): use arrow-up-down icon for Relevance sort option
 - `189c872` – Merge pull request #180 from joycemeyer-en/feat/shorts-and-relevance-icons
 - `726c581` – feat(ui): use YouTube Shorts and target Relevance icons in dropdowns
 - `913a764` – Merge pull request #178 from joycemeyer-en/fix/custom-select-trigger-icon-sync

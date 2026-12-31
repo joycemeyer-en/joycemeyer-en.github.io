@@ -569,12 +569,15 @@ export function buildStaticSite(options = {}) {
                   </div>
                   <button type="button" class="drp-close-btn" data-section-book-close aria-label="Close" data-tooltip="Close">${renderIcon('x', 14)}</button>
                 </div>
+                <div class="book-popover-translations" role="group" aria-label="Select translation">
+                  ${translations.map((t) => `<button type="button" class="book-tr-btn" data-translation-code="${escapeHtml(t.code)}" aria-pressed="false">${escapeHtml(t.code)}</button>`).join('')}
+                </div>
                 <div class="book-popover-list" data-section-book-list>
                   <button type="button" class="drp-preset-btn is-active" data-book="all" data-book-label="All Bible Books">All Bible Books</button>
                   <div class="book-group-heading" data-book-group="OT"><span>Old Testament</span><span class="book-group-count">39</span></div>
-                  ${bibleBooks.filter((b) => b.testament === 'OT').map((b) => `<button type="button" class="drp-preset-btn" data-book="${escapeHtml(b.usfm)}" data-book-testament="OT" data-book-label="${escapeHtml(b.nameLocal)}" data-book-chapters="${escapeHtml(String(b.chapters))}" data-book-search="${escapeHtml([b.nameLocal, b.usfm, ...(b.aliases || [])].join(' ').toLowerCase())}">${escapeHtml(b.nameLocal)}</button>`).join('')}
+                  ${bibleBooks.filter((b) => b.testament === 'OT').map((b) => `<button type="button" class="drp-preset-btn" data-book="${escapeHtml(b.usfm)}" data-default-book-name="${escapeHtml(b.nameLocal)}" data-book-testament="OT" data-book-label="${escapeHtml(b.nameLocal)}" data-book-chapters="${escapeHtml(String(b.chapters))}" data-book-search="${escapeHtml([b.nameLocal, b.usfm, ...(b.aliases || [])].join(' ').toLowerCase())}">${escapeHtml(b.nameLocal)}</button>`).join('')}
                   <div class="book-group-heading book-group-nt" data-book-group="NT"><span>New Testament</span><span class="book-group-count">27</span></div>
-                  ${bibleBooks.filter((b) => b.testament === 'NT').map((b) => `<button type="button" class="drp-preset-btn" data-book="${escapeHtml(b.usfm)}" data-book-testament="NT" data-book-label="${escapeHtml(b.nameLocal)}" data-book-chapters="${escapeHtml(String(b.chapters))}" data-book-search="${escapeHtml([b.nameLocal, b.usfm, ...(b.aliases || [])].join(' ').toLowerCase())}">${escapeHtml(b.nameLocal)}</button>`).join('')}
+                  ${bibleBooks.filter((b) => b.testament === 'NT').map((b) => `<button type="button" class="drp-preset-btn" data-book="${escapeHtml(b.usfm)}" data-default-book-name="${escapeHtml(b.nameLocal)}" data-book-testament="NT" data-book-label="${escapeHtml(b.nameLocal)}" data-book-chapters="${escapeHtml(String(b.chapters))}" data-book-search="${escapeHtml([b.nameLocal, b.usfm, ...(b.aliases || [])].join(' ').toLowerCase())}">${escapeHtml(b.nameLocal)}</button>`).join('')}
                   <p class="book-popover-empty" data-section-book-empty hidden>No Bible book found.</p>
                 </div>
                 <div class="book-popover-chapters" data-section-book-chapters></div>
@@ -1035,15 +1038,18 @@ export function buildStaticSite(options = {}) {
                             </div>
                             <button type="button" class="drp-close-btn" data-verse-close aria-label="Close" data-tooltip="Close">${renderIcon('x', 14)}</button>
                           </div>
+                          <div class="book-popover-translations" role="group" aria-label="Select translation">
+                            ${translations.map((t) => `<button type="button" class="book-tr-btn" data-translation-code="${escapeHtml(t.code)}" aria-pressed="false">${escapeHtml(t.code)}</button>`).join('')}
+                          </div>
                           <div class="book-popover-list">
                             <div class="book-group-heading"><span>Old Testament</span><span class="book-group-count">39</span></div>
                             ${otBooks.map((b) => b.usfm === book.usfm
-                              ? `<button type="button" class="drp-preset-btn is-active" data-book-active="1">${escapeHtml(b.nameLocal)}</button>`
-                              : `<button type="button" class="drp-preset-btn is-disabled" disabled aria-disabled="true">${escapeHtml(b.nameLocal)}</button>`).join('')}
+                              ? `<button type="button" class="drp-preset-btn is-active" data-book-active="1" data-book-usfm="${escapeHtml(b.usfm)}" data-default-book-name="${escapeHtml(b.nameLocal)}">${escapeHtml(b.nameLocal)}</button>`
+                              : `<button type="button" class="drp-preset-btn is-disabled" data-book-usfm="${escapeHtml(b.usfm)}" data-default-book-name="${escapeHtml(b.nameLocal)}" disabled aria-disabled="true">${escapeHtml(b.nameLocal)}</button>`).join('')}
                             <div class="book-group-heading book-group-nt"><span>New Testament</span><span class="book-group-count">27</span></div>
                             ${ntBooks.map((b) => b.usfm === book.usfm
-                              ? `<button type="button" class="drp-preset-btn is-active" data-book-active="1">${escapeHtml(b.nameLocal)}</button>`
-                              : `<button type="button" class="drp-preset-btn is-disabled" disabled aria-disabled="true">${escapeHtml(b.nameLocal)}</button>`).join('')}
+                              ? `<button type="button" class="drp-preset-btn is-active" data-book-active="1" data-book-usfm="${escapeHtml(b.usfm)}" data-default-book-name="${escapeHtml(b.nameLocal)}">${escapeHtml(b.nameLocal)}</button>`
+                              : `<button type="button" class="drp-preset-btn is-disabled" data-book-usfm="${escapeHtml(b.usfm)}" data-default-book-name="${escapeHtml(b.nameLocal)}" disabled aria-disabled="true">${escapeHtml(b.nameLocal)}</button>`).join('')}
                           </div>
                           <div class="book-popover-chapters" data-verse-list>
                             <div class="book-chapters-head">
@@ -1616,12 +1622,15 @@ export function buildStaticSite(options = {}) {
                       </div>
                       <button type="button" id="book-popover-close" class="drp-close-btn" aria-label="Close" data-tooltip="Close">${renderIcon('x', 14)}</button>
                     </div>
+                    <div class="book-popover-translations" role="group" aria-label="Select translation">
+                      ${translations.map((t) => `<button type="button" class="book-tr-btn" data-translation-code="${escapeHtml(t.code)}" aria-pressed="false">${escapeHtml(t.code)}</button>`).join('')}
+                    </div>
                     <div id="book-popover-list" class="book-popover-list">
                       <button type="button" class="drp-preset-btn is-active" data-book="all" data-book-label="All Bible Books">All Bible Books</button>
                       <div class="book-group-heading" data-book-group="OT"><span>Old Testament</span><span class="book-group-count">39</span></div>
-                      ${bibleBooks.filter((b) => b.testament === 'OT').map((b) => `<button type="button" class="drp-preset-btn" data-book="${escapeHtml(b.usfm)}" data-book-testament="OT" data-book-label="${escapeHtml(b.nameLocal)}" data-book-chapters="${escapeHtml(String(b.chapters))}" data-book-search="${escapeHtml([b.nameLocal, b.usfm, ...(b.aliases || [])].join(' ').toLowerCase())}">${escapeHtml(b.nameLocal)}</button>`).join('')}
+                      ${bibleBooks.filter((b) => b.testament === 'OT').map((b) => `<button type="button" class="drp-preset-btn" data-book="${escapeHtml(b.usfm)}" data-default-book-name="${escapeHtml(b.nameLocal)}" data-book-testament="OT" data-book-label="${escapeHtml(b.nameLocal)}" data-book-chapters="${escapeHtml(String(b.chapters))}" data-book-search="${escapeHtml([b.nameLocal, b.usfm, ...(b.aliases || [])].join(' ').toLowerCase())}">${escapeHtml(b.nameLocal)}</button>`).join('')}
                       <div class="book-group-heading book-group-nt" data-book-group="NT"><span>New Testament</span><span class="book-group-count">27</span></div>
-                      ${bibleBooks.filter((b) => b.testament === 'NT').map((b) => `<button type="button" class="drp-preset-btn" data-book="${escapeHtml(b.usfm)}" data-book-testament="NT" data-book-label="${escapeHtml(b.nameLocal)}" data-book-chapters="${escapeHtml(String(b.chapters))}" data-book-search="${escapeHtml([b.nameLocal, b.usfm, ...(b.aliases || [])].join(' ').toLowerCase())}">${escapeHtml(b.nameLocal)}</button>`).join('')}
+                      ${bibleBooks.filter((b) => b.testament === 'NT').map((b) => `<button type="button" class="drp-preset-btn" data-book="${escapeHtml(b.usfm)}" data-default-book-name="${escapeHtml(b.nameLocal)}" data-book-testament="NT" data-book-label="${escapeHtml(b.nameLocal)}" data-book-chapters="${escapeHtml(String(b.chapters))}" data-book-search="${escapeHtml([b.nameLocal, b.usfm, ...(b.aliases || [])].join(' ').toLowerCase())}">${escapeHtml(b.nameLocal)}</button>`).join('')}
                       <p id="book-popover-empty" class="book-popover-empty" hidden>No Bible book found.</p>
                     </div>
                     <div id="book-popover-chapters" class="book-popover-chapters"></div>

@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-31T06:31:23.929Z",
+  "syncedAt": "2026-12-31T15:22:21.594Z",
   "studyLibrary": [
     {
       "title": "Make Every Day Count",
@@ -1106,11 +1106,6 @@
       "subtitle": ""
     },
     {
-      "title": "Finding Hope: When Life Takes a Painful Detour",
-      "url": "https://joycemeyer.org/shop/Books/016192",
-      "subtitle": ""
-    },
-    {
       "title": "Ephesians: The Biblical Commentary",
       "url": "https://joycemeyer.org/shop/Books/012356",
       "subtitle": ""
@@ -1218,11 +1213,6 @@
     {
       "title": "40 Things the Word of God Does for You - eBook",
       "url": "https://joycemeyer.org/shop/Books/011467",
-      "subtitle": ""
-    },
-    {
-      "title": "Good Health, Good Life",
-      "url": "https://joycemeyer.org/shop/Books/007974",
       "subtitle": ""
     },
     {
@@ -1343,6 +1333,16 @@
     {
       "title": "Building Healthy Relationships – Bible Study Guide",
       "url": "https://joycemeyer.org/shop/Books/A015994",
+      "subtitle": ""
+    },
+    {
+      "title": "Good Health, Good Life",
+      "url": "https://joycemeyer.org/shop/Books/007974",
+      "subtitle": ""
+    },
+    {
+      "title": "Finding Hope: When Life Takes a Painful Detour",
+      "url": "https://joycemeyer.org/shop/Books/016192",
       "subtitle": ""
     }
   ],
@@ -2606,13 +2606,13 @@
       "subtitle": ""
     },
     {
-      "title": "More Than Conquerors - Digital Audio Teaching",
-      "url": "https://joycemeyer.org/shop/Audio/008654",
+      "title": "Parables of Jesus – Part 2 - Digital Bundle",
+      "url": "https://joycemeyer.org/shop/Audio/013376",
       "subtitle": ""
     },
     {
-      "title": "Parables of Jesus – Part 2 - Digital Bundle",
-      "url": "https://joycemeyer.org/shop/Audio/013376",
+      "title": "More Than Conquerors - Digital Audio Teaching",
+      "url": "https://joycemeyer.org/shop/Audio/008654",
       "subtitle": ""
     }
   ],
@@ -3832,13 +3832,13 @@
       "subtitle": ""
     },
     {
-      "title": "Healing the Soul of a Woman",
-      "url": "https://joycemeyer.org/shop/Books/011537",
+      "title": "Healing the Wounds of Rejection",
+      "url": "https://joycemeyer.org/shop/Books/A015032",
       "subtitle": ""
     },
     {
-      "title": "Healing the Wounds of Rejection",
-      "url": "https://joycemeyer.org/shop/Books/A015032",
+      "title": "Healing the Soul of a Woman",
+      "url": "https://joycemeyer.org/shop/Books/011537",
       "subtitle": ""
     },
     {
@@ -3887,28 +3887,8 @@
       "subtitle": ""
     },
     {
-      "title": "Freedom Is Costly but Priceless",
-      "url": "https://joycemeyer.org/shop/America/014121",
-      "subtitle": ""
-    },
-    {
-      "title": "I See You",
-      "url": "https://joycemeyer.org/shop/Books/A014914",
-      "subtitle": ""
-    },
-    {
-      "title": "America’s Providential History – Revised and Expanded Version",
-      "url": "https://joycemeyer.org/shop/America/014714",
-      "subtitle": ""
-    },
-    {
-      "title": "Mi campo de Batalla: Una vida rota y reconstruida",
-      "url": "https://joycemeyer.org/shop/Conference/A016226",
-      "subtitle": ""
-    },
-    {
-      "title": "Enjoying Everyday Life Gift Set",
-      "url": "https://joycemeyer.org/shop/Conference/A016186",
+      "title": "Healing the Wounds of Rejection: A Guided Journal",
+      "url": "https://joycemeyer.org/shop/Books/A015125",
       "subtitle": ""
     },
     {
@@ -3937,6 +3917,11 @@
       "subtitle": ""
     },
     {
+      "title": "Enjoying Everyday Life Gift Set",
+      "url": "https://joycemeyer.org/shop/Conference/A016186",
+      "subtitle": ""
+    },
+    {
       "title": "Overcoming Every Problem",
       "url": "https://joycemeyer.org/shop/Books/015133",
       "subtitle": ""
@@ -3952,8 +3937,28 @@
       "subtitle": ""
     },
     {
-      "title": "Words of Wisdom: A Proverbs Scripture Journal",
-      "url": "https://joycemeyer.org/shop/Books/A016159",
+      "title": "Freedom Is Costly but Priceless",
+      "url": "https://joycemeyer.org/shop/America/014121",
+      "subtitle": ""
+    },
+    {
+      "title": "I See You",
+      "url": "https://joycemeyer.org/shop/Books/A014914",
+      "subtitle": ""
+    },
+    {
+      "title": "America’s Providential History – Revised and Expanded Version",
+      "url": "https://joycemeyer.org/shop/America/014714",
+      "subtitle": ""
+    },
+    {
+      "title": "Mi campo de Batalla: Una vida rota y reconstruida",
+      "url": "https://joycemeyer.org/shop/Conference/A016226",
+      "subtitle": ""
+    },
+    {
+      "title": "Kids Power Pack",
+      "url": "https://joycemeyer.org/shop/Conference/A016372",
       "subtitle": ""
     },
     {
@@ -3964,11 +3969,6 @@
     {
       "title": "Daily Wisdom Package",
       "url": "https://joycemeyer.org/shop/Conference/A016373",
-      "subtitle": ""
-    },
-    {
-      "title": "Kids Power Pack",
-      "url": "https://joycemeyer.org/shop/Conference/A016372",
       "subtitle": ""
     },
     {
@@ -3997,8 +3997,8 @@
       "subtitle": ""
     },
     {
-      "title": "Healing the Wounds of Rejection: A Guided Journal",
-      "url": "https://joycemeyer.org/shop/Books/A015125",
+      "title": "Words of Wisdom: A Proverbs Scripture Journal",
+      "url": "https://joycemeyer.org/shop/Books/A016159",
       "subtitle": ""
     },
     {
@@ -4007,13 +4007,13 @@
       "subtitle": ""
     },
     {
-      "title": "The Incredible Power of God’s Word",
-      "url": "https://joycemeyer.org/shop/Books/013905",
+      "title": "2027 Love Life Online Registration - Early Bird",
+      "url": "https://joycemeyer.org/shop/EventRegistration/A016285",
       "subtitle": ""
     },
     {
-      "title": "2027 Love Life Online Registration - Early Bird",
-      "url": "https://joycemeyer.org/shop/EventRegistration/A016285",
+      "title": "The Incredible Power of God’s Word",
+      "url": "https://joycemeyer.org/shop/Books/013905",
       "subtitle": ""
     },
     {
@@ -4027,13 +4027,18 @@
       "subtitle": ""
     },
     {
+      "title": "Hope Mountain Ranch Hoodie - Plum",
+      "url": "https://joycemeyer.org/shop/Apparel/A015988",
+      "subtitle": ""
+    },
+    {
       "title": "Ending Your Day Right Devotional - Updated",
       "url": "https://joycemeyer.org/shop/Catalog/A016379",
       "subtitle": ""
     },
     {
-      "title": "Hope Mountain Ranch Hoodie - Plum",
-      "url": "https://joycemeyer.org/shop/Apparel/A015988",
+      "title": "Battlefield of the Mind Special Bundle",
+      "url": "https://joycemeyer.org/shop/OffersFreeShipping/A016477",
       "subtitle": ""
     },
     {
@@ -4047,13 +4052,13 @@
       "subtitle": ""
     },
     {
-      "title": "Battlefield of the Mind Special Bundle",
-      "url": "https://joycemeyer.org/shop/OffersFreeShipping/A016477",
+      "title": "Secret Power of Speaking God’s Word Package",
+      "url": "https://joycemeyer.org/shop/TodaysOffers/A015560",
       "subtitle": ""
     },
     {
-      "title": "Secret Power of Speaking God’s Word Package",
-      "url": "https://joycemeyer.org/shop/TodaysOffers/A015560",
+      "title": "Finding God’s Will for Your Life",
+      "url": "https://joycemeyer.org/shop/Books/015724",
       "subtitle": ""
     },
     {
@@ -4064,11 +4069,6 @@
     {
       "title": "Walk in Love Hat",
       "url": "https://joycemeyer.org/shop/Apparel/A015352",
-      "subtitle": ""
-    },
-    {
-      "title": "Finding God’s Will for Your Life",
-      "url": "https://joycemeyer.org/shop/Books/015724",
       "subtitle": ""
     },
     {
@@ -4122,26 +4122,6 @@
       "subtitle": ""
     },
     {
-      "title": "Daily Devotions from Psalms: 365 Devotions – Leather",
-      "url": "https://joycemeyer.org/shop/Books/014688",
-      "subtitle": ""
-    },
-    {
-      "title": "Mornings with God Devotional",
-      "url": "https://joycemeyer.org/shop/Books/015729",
-      "subtitle": ""
-    },
-    {
-      "title": "Come & Behold Him",
-      "url": "https://joycemeyer.org/shop/Books/a015454",
-      "subtitle": ""
-    },
-    {
-      "title": "Dear Heavenly Father - 100 Simple Prayer Starters",
-      "url": "https://joycemeyer.org/shop/Books/A015141",
-      "subtitle": ""
-    },
-    {
       "title": "My Battlefield Journal",
       "url": "https://joycemeyer.org/shop/Catalog/A015873",
       "subtitle": ""
@@ -4164,6 +4144,26 @@
     {
       "title": "Building Healthy Relationships – Bible Study Guide",
       "url": "https://joycemeyer.org/shop/Books/A015994",
+      "subtitle": ""
+    },
+    {
+      "title": "Come & Behold Him",
+      "url": "https://joycemeyer.org/shop/Books/a015454",
+      "subtitle": ""
+    },
+    {
+      "title": "Dear Heavenly Father - 100 Simple Prayer Starters",
+      "url": "https://joycemeyer.org/shop/Books/A015141",
+      "subtitle": ""
+    },
+    {
+      "title": "Mornings with God Devotional",
+      "url": "https://joycemeyer.org/shop/Books/015729",
+      "subtitle": ""
+    },
+    {
+      "title": "Daily Devotions from Psalms: 365 Devotions – Leather",
+      "url": "https://joycemeyer.org/shop/Books/014688",
       "subtitle": ""
     }
   ],
@@ -4333,6 +4333,11 @@
     {
       "title": "Love Never Ends Wall Hanging",
       "url": "https://joycemeyer.org/shop/Gifts/012637",
+      "subtitle": ""
+    },
+    {
+      "title": "Winter 2027 Mystery Box",
+      "url": "https://joycemeyer.org/shop/Gifts/A016415",
       "subtitle": ""
     }
   ],

@@ -4,6 +4,7 @@
 
 ## 2026-12-31
 
+- fix: align EN Bible filter timezone, harden MCP validation, and sync *.md docs (`69ba60c`)
 - Harden MCP date validation, previewServer error handling, URL sanitization, and JAR checksum (`55be2c6`)
 
 ## 2026-12-30

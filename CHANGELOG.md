@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `2bb3d6a` – Merge pull request #260 from joycemeyer-en/docs/smooth-progress-bar-rule
+- `3e87d6d` – Include smooth reading progress bar transition in .agent rule
 - `f6ee4fb` – Merge pull request #258 from joycemeyer-en/docs/smooth-scroll-rule
 - `e322458` – Add smooth in-page anchor scrolling and progress sync rule to .agent
 - `46be46b` – Merge pull request #256 from joycemeyer-en/fix/smooth-anchor-scroll-and-progress

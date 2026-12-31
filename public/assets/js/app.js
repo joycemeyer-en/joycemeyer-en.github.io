@@ -423,6 +423,22 @@
     window.dispatchEvent(new CustomEvent('bibleTranslationChanged', { detail: { code } }));
   }
 
+  const TRANSLATION_BOOK_NAMES = {
+    NIV: {
+      SNG: 'Song of Songs',
+    },
+    AMPC: {
+      PSA: 'Psalm',
+    },
+    ESV: {
+      PSA: 'Psalm',
+    },
+    NLT: {
+      SNG: 'Song of Songs',
+      ACT: 'Acts of the Apostles',
+    },
+  };
+
   async function updateDynamicBibleLinks(code) {
     const translations = await loadBibleTranslations();
     const chosen = translations.find((t) => t.code === code) || translations[0];
@@ -437,6 +453,19 @@
     document.querySelectorAll('[data-active-translation-label]').forEach((el) => {
       el.textContent = `${chosen.name_local} (${chosen.code})`;
     });
+    const overrides = TRANSLATION_BOOK_NAMES[chosen.code] || {};
+    document.querySelectorAll('.book-tile[data-book-usfm]').forEach((tile) => {
+      const usfm = tile.dataset.bookUsfm || '';
+      const baseName = tile.dataset.defaultBookName || '';
+      const nextName = overrides[usfm] || baseName;
+      const labelEl = tile.querySelector('span:first-child');
+      if (labelEl && nextName) labelEl.textContent = nextName;
+      if (nextName) tile.dataset.bookName = nextName;
+    });
+    const bookFilterInput = document.querySelector('[data-bible-book-filter]');
+    if (bookFilterInput && bookFilterInput.value) {
+      bookFilterInput.dispatchEvent(new Event('input', { bubbles: false }));
+    }
   }
 
   function initTranslationSelectors() {

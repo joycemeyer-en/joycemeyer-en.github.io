@@ -24,17 +24,17 @@ All content is synchronized directly from official English Joyce Meyer Ministrie
 ---
 
 <!-- AUTO-README-SNAPSHOT-START -->
-## Current Snapshot (`2026-12-31`)
+## Current Snapshot (`2027-01-01`)
 
 | Metric | Value |
 | :--- | ---: |
-| **Static HTML Pages Generated** | **4904** |
+| **Static HTML Pages Generated** | **4909** |
 | **Daily Devotionals** | **81** |
 | **Study Articles (`/Grow-Your-Faith/`)** | **530** |
-| **YouTube Videos & Shorts (`@joycemeyer`)** | **1680** (1624 Videos + 56 Shorts) |
+| **YouTube Videos & Shorts (`@joycemeyer`)** | **1682** (1624 Videos + 58 Shorts) |
 | **Unified Thematic Categories** | **9** |
 | **English Bible Books Indexed** | **66** (`NIV`, `AMPC`, `ESV`, `NLT` via Bible.com) |
-| **Client Search Index Entries** | **2291** |
+| **Client Search Index Entries** | **2293** |
 | **Public API Endpoints (`v1`)** | **12** (`/api/v1/*.json` + OpenAPI 3.1 + Live Tester at `/api/`) |
 | **Runtime npm Dependencies** | **0** (Node.js 22.5+/24/26 native `node:sqlite` & `node:test`) |
 <!-- AUTO-README-SNAPSHOT-END -->

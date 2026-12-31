@@ -323,7 +323,11 @@
         matched.push({ item, score });
       }
 
-      if (state.sort === 'date_asc') {
+      if (state.sort === 'title_asc') {
+        matched.sort((a, b) => (a.item.title || '').localeCompare(b.item.title || '', 'en'));
+      } else if (state.sort === 'title_desc') {
+        matched.sort((a, b) => (b.item.title || '').localeCompare(a.item.title || '', 'en'));
+      } else if (state.sort === 'date_asc') {
         matched.sort((a, b) => {
           if (!a.item.date && !b.item.date) return 0;
           if (!a.item.date) return 1;

@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `4231585` – Merge pull request #152 from joycemeyer-en/feat/search-bible-book-filter-and-input-fix
+- `3a7a2ed` – feat(search,bible): add Bible book filter to /search/ and fix /bible/ filter input styling
 - `c71c394` – Merge pull request #150 from joycemeyer-en/feat/bible-book-verse-filter
 - `9619adf` – feat(bible): add verse, type, keyword filter and sort bar to /bible/&lt;book&gt;/ pages
 - `9e2d671` – Merge pull request #148 from joycemeyer-en/fix/badge-centering

@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `5322126` – Merge pull request #230 from joycemeyer-en/fix/tooltip-font-and-bible-live-search
+- `40f2d78` – Ensure tooltip font consistency and scope Bible live search to current book
 - `5766541` – Merge pull request #228 from joycemeyer-en/docs/cls-prevention-rule
 - `8f2c9e0` – Add CLS and scroll stability rule to .agent/rules
 - `b61c63a` – Merge pull request #226 from joycemeyer-en/fix/layout-shift-stability

@@ -126,12 +126,12 @@ export function renderLayout({
         <form class="header-search-form" action="${withBase(basePath, '/search/')}" method="get" role="search">
           <label class="sr-only" for="header-search-input">Search website</label>
           <input id="header-search-input" type="search" name="q" placeholder="Search..." autocomplete="off" data-live-search-input>
-          <button type="submit" aria-label="Search">${renderIcon('search', 16)}</button>
+          <button type="submit" aria-label="Search" data-tooltip="Search">${renderIcon('search', 16)}</button>
           <div class="live-search-dropdown" data-live-search-dropdown role="listbox" hidden></div>
         </form>
 
-        <a class="icon-btn" href="${withBase(basePath, '/search/')}" aria-label="Search page">${renderIcon('search', 18)}</a>
-        <button id="theme-toggle-btn" type="button" class="icon-btn" aria-label="Toggle color theme">${renderIcon('moon', 18)}</button>
+        <a class="icon-btn" href="${withBase(basePath, '/search/')}" aria-label="Search page" data-tooltip="Search">${renderIcon('search', 18)}</a>
+        <button id="theme-toggle-btn" type="button" class="icon-btn" aria-label="Toggle color theme" data-tooltip="Toggle theme">${renderIcon('moon', 18)}</button>
         <button id="mobile-menu-open" type="button" class="icon-btn mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">${renderIcon('menu', 18)}</button>
       </div>
     </div>
@@ -237,14 +237,14 @@ export function renderLayout({
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="site-modal-title">
       <div class="modal-header">
         <h2 id="site-modal-title" class="modal-title"></h2>
-        <button id="site-modal-close" type="button" class="icon-btn" aria-label="Close dialog">${renderIcon('close', 18)}</button>
+        <button id="site-modal-close" type="button" class="icon-btn" aria-label="Close dialog" data-tooltip="Close">${renderIcon('close', 18)}</button>
       </div>
       <div id="site-modal-body" class="modal-body"></div>
       <div id="site-modal-footer" class="modal-footer"></div>
     </div>
   </div>
 
-  <button id="back-to-top-btn" type="button" class="back-to-top" aria-label="Back to top">${renderIcon('arrowUp', 20)}</button>
+  <button id="back-to-top-btn" type="button" class="back-to-top" aria-label="Back to top" data-tooltip="Back to top">${renderIcon('arrowUp', 20)}</button>
 
   <section id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie and privacy settings" hidden>
     <div class="cookie-banner-inner">

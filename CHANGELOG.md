@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `0201c06` – Merge pull request #214 from joycemeyer-en/feat/reset-icon-tooltip
+- `7badd65` – Add styled hover/focus tooltip to icon-only reset buttons
 - `444ef8c` – Merge pull request #212 from joycemeyer-en/docs/no-asset-version-query-rule
 - `0760dec` – Document rule against ?v= cache-busting query strings on static assets
 - `ac4f5d4` – Merge pull request #210 from joycemeyer-en/feat/live-search-gray-clear-and-icon-reset

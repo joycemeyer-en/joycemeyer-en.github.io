@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `1e130ec` – Merge pull request #276 from joycemeyer-en/feat/modal-subtitle
+- `0e4aaab` – feat(ui): add API & MCP & DOC subtitle to developer modal header
 - `a302800` – Merge pull request #274 from joycemeyer-en/feat/developer-modal-copy
 - `4cad0e6` – feat(ui): update developer modal title, intro, and card copy
 - `4a8325c` – Merge pull request #272 from joycemeyer-en/feat/portal-labels-and-modal-layout

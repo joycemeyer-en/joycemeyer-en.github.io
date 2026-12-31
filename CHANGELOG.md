@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `c23d5d0` – Merge pull request #164 from joycemeyer-en/feat/book-popover-ot-nt-divider
+- `72c60fe` – feat(search): separate Old Testament (39) and New Testament (27) with divider line
 - `c79e506` – Merge pull request #162 from joycemeyer-en/feat/book-chapter-count-badges
 - `e46d194` – feat(search): show content count badges on Bible chapter buttons
 - `b8f1ed5` – Merge pull request #160 from joycemeyer-en/fix/book-popover-two-column-chapters

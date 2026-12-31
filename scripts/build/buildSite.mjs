@@ -247,6 +247,9 @@ export function buildStaticSite(options = {}) {
         title: item.title,
         description: item.description,
         url: contentUrl('', item),
+      durationText: item.duration_text || '',
+      youtubeId: item.youtube_video_id || '',
+      sourceUrl: item.devotional_url || item.external_url || '',
         dateDisplay: formatEnglishDate(item.published_at).formatted,
       };
     }
@@ -290,6 +293,9 @@ export function buildStaticSite(options = {}) {
       date: item.published_at,
       dateDisplay: formatEnglishDate(item.published_at).shortDate,
       url: contentUrl('', item),
+      durationText: item.duration_text || '',
+      youtubeId: item.youtube_video_id || '',
+      sourceUrl: item.devotional_url || item.external_url || '',
       categories: item.categories.map((c) => c.slug),
       categoryNames: item.categories.map((c) => c.name_local),
       tNorm: buildSearchableEnglish(item.title),

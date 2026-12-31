@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `5587201` – Merge pull request #156 from joycemeyer-en/fix/search-type-bible-linked-content
+- `4d6b4f1` – fix(search): filter verse-linked content when type=bible is selected
 - `ae220ef` – Merge pull request #154 from joycemeyer-en/feat/search-type-bible
 - `c013b02` – feat(search): include Bible books as searchable type (bible) on /search/
 - `4231585` – Merge pull request #152 from joycemeyer-en/feat/search-bible-book-filter-and-input-fix

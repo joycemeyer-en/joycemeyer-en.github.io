@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `a2f694d` – Merge pull request #188 from joycemeyer-en/fix/search-custom-select-sync-on-load
+- `10e6010` – fix(search): sync custom-select triggers and icons on page load with URL params
 - `4cba2b3` – Merge pull request #186 from joycemeyer-en/feat/bible-book-topic-filter-and-search-style
 - `cd33fce` – feat(bible): add topic filter and match /search/ filter bar style on /bible/&lt;book&gt;/
 - `5fec510` – Merge pull request #184 from joycemeyer-en/feat/lucide-list-filter-and-sort-icons

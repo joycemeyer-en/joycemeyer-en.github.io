@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `6fdceba` – Merge pull request #282 from joycemeyer-en/feat/dynamic-theme-tooltip
+- `bea0b2a` – feat(ui): show dynamic Light mode/Dark mode tooltip on theme toggle
 - `382efd6` – Merge pull request #280 from joycemeyer-en/fix/center-all-tooltips
 - `9fc4471` – fix(css): center all desktop tooltips on their trigger elements
 - `98e262d` – Merge pull request #278 from joycemeyer-en/feat/modal-intro-subtitle

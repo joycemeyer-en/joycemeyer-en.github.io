@@ -270,19 +270,31 @@ export async function syncEnResources(cachePath = CACHE_PATH) {
     // Fetch official /Shows/ URLs from sitemap.xml for Podcasts & Audio
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 12000);
-    const res = await fetch('https://joycemeyer.org/sitemap.xml', {
-      signal: controller.signal,
-      headers: { 'User-Agent': 'Mozilla/5.0' },
-    });
-    clearTimeout(timer);
+    let res;
+    try {
+      res = await fetch('https://joycemeyer.org/sitemap.xml', {
+        signal: controller.signal,
+        headers: { 'User-Agent': 'Mozilla/5.0' },
+      });
+    } finally {
+      clearTimeout(timer);
+    }
     if (res.ok) {
       const xml = await res.text();
       const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/gi)].map((m) => m[1].trim());
-      const toTitle = (url) =>
-        decodeURIComponent(url.split('/').filter(Boolean).pop() || '')
+      const toTitle = (url) => {
+        const segment = url.split('/').filter(Boolean).pop() || '';
+        let decoded = segment;
+        try {
+          decoded = decodeURIComponent(segment);
+        } catch {
+          decoded = segment;
+        }
+        return decoded
           .replace(/[-_]+/g, ' ')
           .replace(/\b\w/g, (c) => c.toUpperCase())
           .trim();
+      };
 
       const showUrls = locs
         .filter((u) => /\/Shows\//i.test(u) && !/Station-Finder/i.test(u))

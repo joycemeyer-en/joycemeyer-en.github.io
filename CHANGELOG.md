@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `422c0fa` – Merge pull request #166 from joycemeyer-en/style/book-popover-ot-nt-headers
+- `0c4090d` – style(search): redesign OT/NT group headers as sticky accent pills
 - `c23d5d0` – Merge pull request #164 from joycemeyer-en/feat/book-popover-ot-nt-divider
 - `72c60fe` – feat(search): separate Old Testament (39) and New Testament (27) with divider line
 - `c79e506` – Merge pull request #162 from joycemeyer-en/feat/book-chapter-count-badges

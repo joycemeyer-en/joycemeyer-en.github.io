@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `ad9486c` – Merge pull request #289 from joycemeyer-en/feat/bible-pagination
+- `0170549` – feat(bible): add 12-per-page pagination to /bible/&lt;usfm&gt;/ matching /videos/
 - `b01a3c7` – Merge pull request #287 from joycemeyer-en/fix/search-shorts-and-cards
 - `cd8f160` – fix(search): classify #shorts as short only and align /search/ cards with /bible/&lt;usfm&gt;/
 - `42042ad` – Merge pull request #285 from joycemeyer-en/fix/bible-search-count-and-stay

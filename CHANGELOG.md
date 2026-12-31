@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `15cb0b5` – Merge pull request #222 from joycemeyer-en/fix/tooltip-downward-position
+- `3100472` – Open close and copy button tooltips downward to avoid container clipping
 - `27d4082` – Merge pull request #220 from joycemeyer-en/feat/icon-button-desktop-tooltips
 - `70867b2` – Add desktop-only CSS tooltips to header, modal, back-to-top, and popover close buttons
 - `4191f66` – Merge pull request #218 from joycemeyer-en/fix/mobile-tablet-filter-buttons-inline

@@ -1577,6 +1577,7 @@
     const dateClear = datePicker ? datePicker.querySelector('[data-bible-date-clear]') : null;
     const datePopover = datePicker ? datePicker.querySelector('[data-bible-date-popover]') : null;
     const countEl = root.querySelector('[data-bible-count]');
+    const compareBannerEl = root.querySelector('[data-bible-compare-banner]');
     const emptyEl = root.querySelector('[data-bible-empty]');
     const resetBtns = Array.from(root.querySelectorAll('[data-bible-reset]'));
     const cards = Array.from(root.querySelectorAll('[data-bible-card]'));
@@ -1592,6 +1593,8 @@
     let datePreset = 'allTime';
     let dateFrom = '';
     let dateTo = '';
+    let dateCompare = 'none';
+    let showCompareResults = false;
     let drpActiveEndpoint = 'from';
 
     const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -1669,6 +1672,23 @@
         case 'yearToDate': return { from: toIso(p.y, 1, 1), to: todayIso };
         default: return { from: '', to: '' };
       }
+    }
+
+    function resolveCompareRange(from, to, mode) {
+      if (!from || !to || mode === 'none') return null;
+      const pf = parseIso(from);
+      const pt = parseIso(to);
+      if (!pf || !pt) return null;
+      if (mode === 'yoy') {
+        const cfD = Math.min(pf.d, daysInMonth(pf.y - 1, pf.m));
+        const ctD = Math.min(pt.d, daysInMonth(pt.y - 1, pt.m));
+        return { from: toIso(pf.y - 1, pf.m, cfD), to: toIso(pt.y - 1, pt.m, ctD) };
+      }
+      const msPerDay = 86400000;
+      const t1 = Date.UTC(pf.y, pf.m - 1, pf.d);
+      const t2 = Date.UTC(pt.y, pt.m - 1, pt.d);
+      const span = Math.max(1, Math.round((t2 - t1) / msPerDay) + 1);
+      return { from: addDaysIso(from, -span), to: addDaysIso(from, -1) };
     }
 
     function closeDatePopover() {
@@ -1768,12 +1788,22 @@
             <button type="button" class="drp-nav-btn" data-drp-nav="1" aria-label="Next month">▶</button>
           </div>
           <div class="drp-calendars">${renderDrpMonth(viewYear, viewMonth)}${renderDrpMonth(nextY, nextM)}</div>
+          <div class="drp-compare">
+            <div class="drp-section-title">Compare Mode</div>
+            <p class="drp-compare-desc">Compare result count against the previous period or year over year.</p>
+            <div class="drp-compare-btns">
+              <button type="button" class="drp-compare-btn ${dateCompare === 'prev' ? 'is-active' : ''}" data-drp-compare="prev" ${!hasRange ? 'disabled' : ''}>Previous Period</button>
+              <button type="button" class="drp-compare-btn ${dateCompare === 'yoy' ? 'is-active' : ''}" data-drp-compare="yoy" ${!hasRange ? 'disabled' : ''}>Year over Year</button>
+            </div>
+          </div>
         </div>
       `;
       datePopover.querySelectorAll('[data-drp-preset]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const id = btn.dataset.drpPreset;
           const r = resolvePresetRange(id);
+          if (id === 'allTime') dateCompare = 'none';
+          showCompareResults = false;
           setDateRange(r.from, r.to, id);
           apply(true);
           renderDatePopover();
@@ -1782,6 +1812,8 @@
       datePopover.querySelectorAll('[data-drp-clear]').forEach((btn) => {
         btn.addEventListener('click', () => {
           drpActiveEndpoint = 'from';
+          dateCompare = 'none';
+          showCompareResults = false;
           setDateRange('', '', 'allTime');
           apply(true);
           renderDatePopover();
@@ -1819,7 +1851,17 @@
             if (to < from) { const tmp = from; from = to; to = tmp; }
             drpActiveEndpoint = 'from';
           }
+          showCompareResults = false;
           setDateRange(from, to, 'custom');
+          apply(true);
+          renderDatePopover();
+        });
+      });
+      datePopover.querySelectorAll('[data-drp-compare]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.drpCompare;
+          dateCompare = dateCompare === mode ? 'none' : mode;
+          showCompareResults = false;
           apply(true);
           renderDatePopover();
         });
@@ -1873,6 +1915,9 @@
     if (params.get('from') || params.get('to')) {
       setDateRange(params.get('from') || '', params.get('to') || '');
     }
+    if (params.get('compare') === 'prev' || params.get('compare') === 'yoy') {
+      dateCompare = params.get('compare');
+    }
     if (typeSel && params.get('type') && Array.from(typeSel.options).some((o) => o.value === params.get('type'))) {
       typeSel.value = params.get('type');
     }
@@ -1902,24 +1947,73 @@
       const cat = catSel?.value || '';
       const sort = sortSel?.value || 'relevance';
 
-      const visible = [];
+      const filterCardsForRange = (fromStr, toStr) => {
+        const list = [];
+        cards.forEach((card) => {
+          const matchQ = !q || (card.dataset.search || '').includes(q);
+          const cardRefs = card.dataset.refs || '';
+          const matchV =
+            !verse ||
+            (verse.includes('.')
+              ? cardRefs.includes(`|${verse}|`)
+              : cardRefs.includes(`|${bookUsfm}.${verse}.`) || cardRefs.includes(`|${bookUsfm}.${verse}|`));
+          const cardDate = (card.dataset.date || '').slice(0, 10);
+          const matchD =
+            (!fromStr || (cardDate && cardDate >= fromStr)) &&
+            (!toStr || (cardDate && cardDate <= toStr));
+          const matchT = !type || card.dataset.type === type;
+          const matchC = !cat || (card.dataset.categories || '').includes(`|${cat}|`);
+          if (matchQ && matchV && matchD && matchT && matchC) list.push(card);
+        });
+        return list;
+      };
+
+      const primaryVisible = filterCardsForRange(dateFrom, dateTo);
+      const compRange = resolveCompareRange(dateFrom, dateTo, dateCompare);
+      const compVisible = compRange ? filterCardsForRange(compRange.from, compRange.to) : null;
+
+      if (compareBannerEl) {
+        if (compRange && compVisible) {
+          const pCount = primaryVisible.length;
+          const cCount = compVisible.length;
+          const diff = pCount - cCount;
+          const sign = diff > 0 ? '+' : '';
+          const pct = cCount > 0 ? ` (${sign}${Math.round((diff / cCount) * 100)}%)` : '';
+          const modeLabel = dateCompare === 'yoy' ? 'Year over Year' : 'Previous Period';
+          compareBannerEl.hidden = false;
+          compareBannerEl.innerHTML = `
+            <div class="search-compare-stats">
+              <strong>${modeLabel}:</strong>
+              <span>${formatShortRange(compRange.from, compRange.to)} → <strong>${fmtNum(cCount)}</strong> results</span>
+              <span class="search-compare-delta">${sign}${fmtNum(diff)}${pct}</span>
+            </div>
+            <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" data-bible-toggle-compare>
+                ${showCompareResults ? 'Show Primary Period' : 'Show Comparison Results'}
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" data-bible-clear-compare>Turn Off Compare</button>
+            </div>
+          `;
+          compareBannerEl.querySelector('[data-bible-toggle-compare]')?.addEventListener('click', () => {
+            showCompareResults = !showCompareResults;
+            apply(false);
+          });
+          compareBannerEl.querySelector('[data-bible-clear-compare]')?.addEventListener('click', () => {
+            dateCompare = 'none';
+            showCompareResults = false;
+            apply(true);
+            if (datePopover && !datePopover.hidden) renderDatePopover();
+          });
+        } else {
+          compareBannerEl.hidden = true;
+          compareBannerEl.innerHTML = '';
+        }
+      }
+
+      const visible = showCompareResults && compVisible ? compVisible : primaryVisible;
+      const visibleSet = new Set(visible);
       cards.forEach((card) => {
-        const matchQ = !q || (card.dataset.search || '').includes(q);
-        const cardRefs = card.dataset.refs || '';
-        const matchV =
-          !verse ||
-          (verse.includes('.')
-            ? cardRefs.includes(`|${verse}|`)
-            : cardRefs.includes(`|${bookUsfm}.${verse}.`) || cardRefs.includes(`|${bookUsfm}.${verse}|`));
-        const cardDate = (card.dataset.date || '').slice(0, 10);
-        const matchD =
-          (!dateFrom || (cardDate && cardDate >= dateFrom)) &&
-          (!dateTo || (cardDate && cardDate <= dateTo));
-        const matchT = !type || card.dataset.type === type;
-        const matchC = !cat || (card.dataset.categories || '').includes(`|${cat}|`);
-        const ok = matchQ && matchV && matchD && matchT && matchC;
-        card.hidden = !ok;
-        if (ok) visible.push(card);
+        card.hidden = !visibleSet.has(card);
       });
 
       visible.sort((a, b) => {
@@ -1936,7 +2030,7 @@
 
       if (countEl) countEl.textContent = tpl.replace('{n}', fmtNum(visible.length));
       if (emptyEl) emptyEl.hidden = visible.length > 0;
-      const dirty = Boolean(q || verse || dateFrom || dateTo || type || cat || sort !== 'relevance');
+      const dirty = Boolean(q || verse || dateFrom || dateTo || dateCompare !== 'none' || type || cat || sort !== 'relevance');
       resetBtns.forEach((btn) => {
         if (btn.closest('.bible-filter-bar')) btn.hidden = !dirty;
       });
@@ -1947,6 +2041,7 @@
         if (verse) next.set('verse', verse);
         if (dateFrom) next.set('from', dateFrom);
         if (dateTo) next.set('to', dateTo);
+        if (dateCompare !== 'none') next.set('compare', dateCompare);
         if (type) next.set('type', type);
         if (cat) next.set('category', cat);
         if (sort !== 'relevance') next.set('sort', sort);
@@ -2015,6 +2110,8 @@
       dateClear.addEventListener('click', (e) => {
         e.stopPropagation();
         drpActiveEndpoint = 'from';
+        dateCompare = 'none';
+        showCompareResults = false;
         setDateRange('', '', 'allTime');
         apply(true);
         if (datePopover && !datePopover.hidden) renderDatePopover();
@@ -2057,6 +2154,8 @@
         if (qInput) qInput.value = '';
         setSelectedVerse('');
         drpActiveEndpoint = 'from';
+        dateCompare = 'none';
+        showCompareResults = false;
         setDateRange('', '', 'allTime');
         if (typeSel) {
           typeSel.value = '';

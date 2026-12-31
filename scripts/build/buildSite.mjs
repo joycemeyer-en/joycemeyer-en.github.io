@@ -989,6 +989,7 @@ export function buildStaticSite(options = {}) {
                       <button type="button" class="btn btn-primary" data-bible-submit>${renderIcon('search', 16)} Search</button>
                       <button type="button" class="btn btn-ghost btn-sm" data-bible-reset hidden>${renderIcon('close', 14)} Reset</button>
                     </div>
+                    <div class="search-compare-banner" data-bible-compare-banner hidden></div>
                     <div class="cards-grid" data-bible-grid>
                       ${matchingItems
                         .map((m) => {

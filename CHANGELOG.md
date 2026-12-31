@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `c90639a` – Merge pull request #202 from joycemeyer-en/fix/mobile-popover-modal-scroll
+- `39046ea` – Improve mobile modal layout and inner scrolling for date and book popovers
 - `16c342c` – Merge pull request #200 from joycemeyer-en/feat/bible-compare-mode
 - `55ca731` – Add compare mode and compare banner to Bible book date range picker
 - `6fef2e1` – Merge pull request #198 from joycemeyer-en/feat/bible-chapter-grid-popover

@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `edfb408` – Merge pull request #305 from joycemeyer-en/fix/bible-psalm-citation-autocorrect
+- `68c6077` – Use singular Psalm for PSA citations and autocorrect
 - `da18903` – Merge pull request #303 from joycemeyer-en/feat/faceted-bible-book-availability
 - `e555f81` – Dynamically disable empty Bible books and chapters based on active filters
 - `0de3f0e` – Merge pull request #301 from joycemeyer-en/fix/sync-all-live-search-filters

@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `e8ce03f` – Merge pull request #252 from joycemeyer-en/feat/library-plugzap-icons-everywhere
+- `26c4e12` – Use library icon for Docs, plugZap for API everywhere, and widen Docs sidebar
 - `d37d43f` – Merge pull request #250 from joycemeyer-en/feat/docs-sidebar-circular-icons-subtitles
 - `94be71d` – Use circular icon badges and 2-line title/subtitle layout in Docs sidebar
 - `86bbcef` – Merge pull request #248 from joycemeyer-en/feat/portal-braces-plugzap-and-docs-icons

@@ -734,24 +734,24 @@
       if (devBtn) {
         e.preventDefault();
         openModal({
-          title: 'Developer & AI (API & MCP & DOC)',
+          title: 'Developers & AI',
           bodyHtml: `
-            <p style="margin:0 0 1rem;color:var(--text-secondary);">Choose the interface you want to open:</p>
+            <p style="margin:0 0 1rem;color:var(--text-secondary);">Choose the right interface for your use case:</p>
             <div style="display:grid;grid-template-columns:1fr;gap:0.85rem;">
               <a href="${escapeHtml(BASE_PATH)}/api/" class="card" style="text-decoration:none;color:inherit;">
                 <div class="card-meta"><span class="badge">REST JSON · v1.0</span></div>
                 <h3 class="card-title" style="font-size:1.05rem;margin-bottom:0.35rem;">Public JSON API</h3>
-                <p class="card-excerpt" style="font-size:0.85rem;">Interactive Live Tester, OpenAPI 3.1 spec, and free read-only endpoints with no API key.</p>
+                <p class="card-excerpt" style="font-size:0.85rem;">Free endpoints with no API key required, an interactive API tester, and an OpenAPI 3.1 specification.</p>
               </a>
               <a href="${escapeHtml(BASE_PATH)}/mcp/" class="card" style="text-decoration:none;color:inherit;">
                 <div class="card-meta"><span class="badge">stdio / Streamable HTTP</span></div>
                 <h3 class="card-title" style="font-size:1.05rem;margin-bottom:0.35rem;">MCP Integration</h3>
-                <p class="card-excerpt" style="font-size:0.85rem;">Ready-to-use configs for Antigravity, Claude Code, VS Code, Cursor, Gemini CLI &amp; Codex.</p>
+                <p class="card-excerpt" style="font-size:0.85rem;">Ready-to-use configurations for Antigravity, Claude Code, VS Code, Cursor, Gemini CLI, and Codex.</p>
               </a>
               <a href="${escapeHtml(BASE_PATH)}/docs/" class="card" style="text-decoration:none;color:inherit;">
                 <div class="card-meta"><span class="badge" style="white-space:nowrap;">14 Languages · Guide</span></div>
-                <h3 class="card-title" style="font-size:1.05rem;margin-bottom:0.35rem;">API &amp; MCP Docs</h3>
-                <p class="card-excerpt" style="font-size:0.85rem;">Step-by-step guide and code examples across 14 programming languages (Web, Mobile &amp; Desktop) for API v1 &amp; MCP.</p>
+                <h3 class="card-title" style="font-size:1.05rem;margin-bottom:0.35rem;">API &amp; MCP Documentation</h3>
+                <p class="card-excerpt" style="font-size:0.85rem;">Step-by-step guides and code examples in 14 programming languages for web, mobile, and desktop applications.</p>
               </a>
             </div>
           `,

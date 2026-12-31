@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `46be46b` – Merge pull request #256 from joycemeyer-en/fix/smooth-anchor-scroll-and-progress
+- `dc4fee7` – Enable smooth anchor scrolling on click and sync reading progress on Docs filter
 - `a2fd6b7` – Merge pull request #254 from joycemeyer-en/fix/docs-search-tag-spacing
 - `ba0b5ae` – Add spacing between Docs search input and count badge
 - `e8ce03f` – Merge pull request #252 from joycemeyer-en/feat/library-plugzap-icons-everywhere

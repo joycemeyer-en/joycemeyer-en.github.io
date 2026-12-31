@@ -282,6 +282,7 @@ export function buildStaticSite(options = {}) {
       dNorm: buildSearchableEnglish(`${item.description} ${item.playlist_title || ''} ${item.body_markdown}`),
       cNorm: buildSearchableEnglish(item.categories.map((c) => c.name_local).join(' ')),
       rNorm: buildSearchableEnglish(item.bibleRefs.map((r) => r.display_local).join(' ')),
+      bibleBooks: Array.from(new Set(item.bibleRefs.map((r) => r.book_code).filter(Boolean))),
     }));
     writeJson('/data/search-index.json', searchIndex);
 
@@ -887,7 +888,7 @@ export function buildStaticSite(options = {}) {
                       <h2 style="font-size:1.15rem;margin:0;">Devotionals &amp; Videos Referencing ${escapeHtml(book.nameLocal)}</h2>
                       <span class="badge" data-bible-count>${matchingItems.length} of ${matchingItems.length} items</span>
                     </div>
-                    <div class="bible-filter-bar" role="region" aria-label="Filter items by verse, type, and sort order">
+                    <div class="filter-bar bible-filter-bar" role="region" aria-label="Filter items by verse, type, and sort order">
                       <div class="search-input-wrap">
                         ${renderIcon('search', 16)}
                         <input type="search" data-bible-q placeholder="Filter by title or keyword..." aria-label="Filter results">
@@ -1425,6 +1426,10 @@ export function buildStaticSite(options = {}) {
                 <select id="search-category" name="category" aria-label="Topic">
                   <option value="all">All Topics</option>
                   ${categories.map((c) => `<option value="${escapeHtml(c.slug)}">${escapeHtml(c.name_local)}</option>`).join('')}
+                </select>
+                <select id="search-book" name="book" aria-label="Bible Book">
+                  <option value="all">All Bible Books</option>
+                  ${bibleBooks.map((b) => `<option value="${escapeHtml(b.usfm)}">${escapeHtml(b.nameLocal)}</option>`).join('')}
                 </select>
                 <select id="search-sort" name="sort" aria-label="Sort order">
                   <option value="relevance">Relevance</option>

@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `c6ca490` – Merge pull request #270 from joycemeyer-en/fix/security-and-code-quality
+- `1cc55a0` – fix: harden security, validation, and workflow reliability
 - `647cc95` – Merge pull request #268 from joycemeyer-en/fix/center-tag-badges
 - `a925046` – fix(css): center numbers inside .book-group-count badges
 - `52c388d` – Merge pull request #267 from joycemeyer-en/fix/bible-card-search-parity

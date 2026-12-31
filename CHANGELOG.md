@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `4db4e50` – Merge pull request #240 from joycemeyer-en/feat/api-docs-dropdown-option-icons
+- `68aaa74` – Add per-option icons to API endpoint and Docs example dropdowns
 - `e7cf871` – Merge pull request #238 from joycemeyer-en/fix/csp-codeblock-scroll-and-api-dropdown-icons
 - `59f8f29` – Harden CSP style-src, add codeblock inner scroll, and add API/Docs dropdown icons
 - `42c8b7b` – Merge pull request #236 from joycemeyer-en/fix/security-and-error-handling

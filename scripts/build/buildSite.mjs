@@ -874,17 +874,24 @@ export function buildStaticSite(options = {}) {
                             ((a.verse_end || 0) - (b.verse_end || 0))
                         );
                         const refCounts = new Map();
+                        const chapterCounts = new Map();
                         for (const m of matchingItems) {
                           const seen = new Set();
+                          const seenCh = new Set();
                           for (const r of m.bibleRefs) {
                             if (r.book_code === book.usfm && r.ref_key && !seen.has(r.ref_key)) {
                               seen.add(r.ref_key);
                               refCounts.set(r.ref_key, (refCounts.get(r.ref_key) || 0) + 1);
                             }
+                            if (r.book_code === book.usfm && r.chapter && !seenCh.has(r.chapter)) {
+                              seenCh.add(r.chapter);
+                              chapterCounts.set(r.chapter, (chapterCounts.get(r.chapter) || 0) + 1);
+                            }
                           }
                         }
+                        const chaptersTotal = Number(book.chapters || 0);
                         return `
-                  <div data-bible-filter-root data-total="${matchingItems.length}" data-count-tpl="{n} of ${matchingItems.length} items">
+                  <div data-bible-filter-root data-book-usfm="${escapeHtml(book.usfm)}" data-total="${matchingItems.length}" data-count-tpl="{n} of ${matchingItems.length} items">
                     <div class="bible-results-header">
                       <h2 style="font-size:1.15rem;margin:0;">Devotionals &amp; Videos Referencing ${escapeHtml(book.nameLocal)}</h2>
                       <span class="badge" data-bible-count>${matchingItems.length} of ${matchingItems.length} items</span>
@@ -894,16 +901,16 @@ export function buildStaticSite(options = {}) {
                         <button type="button" class="drp-trigger" data-verse-trigger aria-haspopup="dialog" aria-expanded="false">
                           ${renderIcon('bible', 16)}
                           <span class="drp-trigger-text">
-                            <span class="drp-trigger-preset" data-verse-label>All Verses (${sortedRefs.length})</span>
+                            <span class="drp-trigger-preset" data-verse-label>All Chapters</span>
                           </span>
                           <span class="drp-trigger-chevron" aria-hidden="true">${renderIcon('chevronDown', 14)}</span>
                         </button>
-                        <button type="button" class="drp-clear" data-verse-clear aria-label="Clear verse filter" title="Clear verse filter" hidden>${renderIcon('x', 14)}</button>
-                        <div class="drp-popover book-popover" data-verse-popover role="dialog" aria-label="Select Bible verse" hidden>
+                        <button type="button" class="drp-clear" data-verse-clear aria-label="Clear chapter filter" title="Clear chapter filter" hidden>${renderIcon('x', 14)}</button>
+                        <div class="drp-popover book-popover" data-verse-popover role="dialog" aria-label="Select chapter" hidden>
                           <div class="book-popover-head">
                             <div class="book-popover-search-wrap">
                               ${renderIcon('search', 15)}
-                              <input type="search" class="book-popover-search" data-verse-search placeholder="Search verses..." aria-label="Search verses" autocomplete="off">
+                              <input type="search" class="book-popover-search" data-verse-search placeholder="Search chapter..." aria-label="Search chapter" autocomplete="off">
                             </div>
                             <button type="button" class="drp-close-btn" data-verse-close aria-label="Close">${renderIcon('x', 14)}</button>
                           </div>
@@ -917,15 +924,20 @@ export function buildStaticSite(options = {}) {
                               ? `<button type="button" class="drp-preset-btn is-active" data-book-active="1">${escapeHtml(b.nameLocal)}</button>`
                               : `<button type="button" class="drp-preset-btn is-disabled" disabled aria-disabled="true">${escapeHtml(b.nameLocal)}</button>`).join('')}
                           </div>
-                          <div class="verse-popover-pane" data-verse-list>
-                            <button type="button" class="drp-preset-btn verse-popover-item is-active" data-verse-value="" data-verse-text="All Verses (${sortedRefs.length})"><span>All Verses</span><span class="book-group-count">${sortedRefs.length}</span></button>
-                            ${sortedRefs
-                              .map((r) => {
-                                const cnt = refCounts.get(r.ref_key) || 0;
-                                return `<button type="button" class="drp-preset-btn verse-popover-item" data-verse-value="${escapeHtml(r.ref_key)}" data-verse-text="${escapeHtml(r.display_local)}${cnt ? ` (${cnt})` : ''}" data-verse-search="${escapeHtml(r.display_local.toLowerCase())}"><span>${escapeHtml(r.display_local)}</span>${cnt ? `<span class="book-group-count">${cnt}</span>` : ''}</button>`;
-                              })
-                              .join('')}
-                            <p class="book-popover-empty" data-verse-empty hidden>No verse found.</p>
+                          <div class="book-popover-chapters" data-verse-list>
+                            <div class="book-chapters-head">
+                              <h4 class="book-chapters-title">${escapeHtml(book.nameLocal)} · ${chaptersTotal} Chapters</h4>
+                              <button type="button" class="book-chapters-all is-active" data-verse-value="" data-verse-text="All Chapters">All Chapters</button>
+                            </div>
+                            <div class="book-chapters-grid">
+                              ${Array.from({ length: chaptersTotal }, (_, i) => {
+                                const ch = i + 1;
+                                const cnt = chapterCounts.get(ch) || 0;
+                                const badgeHtml = cnt > 0 ? `<span class="book-chapter-badge">${cnt}</span>` : '';
+                                return `<button type="button" class="book-chapter-btn${cnt === 0 ? ' is-empty' : ''}" data-verse-value="${ch}" data-verse-text="${escapeHtml(book.nameLocal)} ${ch}${cnt ? ` (${cnt})` : ''}" data-verse-search="${ch}">${ch}${badgeHtml}</button>`;
+                              }).join('')}
+                            </div>
+                            <p class="book-popover-empty" data-verse-empty hidden>No chapter found.</p>
                           </div>
                         </div>
                       </div>

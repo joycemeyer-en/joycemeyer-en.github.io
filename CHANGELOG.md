@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `3949589` – Merge pull request #307 from joycemeyer-en/docs/update-section-filters-readme
+- `8881273` – Document collapsible section filters and faceted Bible picker in README.md
 - `edfb408` – Merge pull request #305 from joycemeyer-en/fix/bible-psalm-citation-autocorrect
 - `68c6077` – Use singular Psalm for PSA citations and autocorrect
 - `da18903` – Merge pull request #303 from joycemeyer-en/feat/faceted-bible-book-availability

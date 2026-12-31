@@ -889,11 +889,7 @@ export function buildStaticSite(options = {}) {
                       <h2 style="font-size:1.15rem;margin:0;">Devotionals &amp; Videos Referencing ${escapeHtml(book.nameLocal)}</h2>
                       <span class="badge" data-bible-count>${matchingItems.length} of ${matchingItems.length} items</span>
                     </div>
-                    <div class="filter-bar bible-filter-bar" role="region" aria-label="Filter items by verse, type, and sort order">
-                      <div class="search-input-wrap">
-                        ${renderIcon('search', 16)}
-                        <input type="search" data-bible-q placeholder="Filter by title or keyword..." aria-label="Filter results">
-                      </div>
+                    <div class="search-date-bar">
                       <div class="drp-wrap" data-bible-verse-picker>
                         <button type="button" class="drp-trigger" data-verse-trigger aria-haspopup="dialog" aria-expanded="false">
                           ${renderIcon('bible', 16)}
@@ -922,6 +918,12 @@ export function buildStaticSite(options = {}) {
                             <p class="book-popover-empty" data-verse-empty hidden>No verse found.</p>
                           </div>
                         </div>
+                      </div>
+                    </div>
+                    <div class="filter-bar bible-filter-bar" role="region" aria-label="Filter items by verse, type, and sort order">
+                      <div class="search-input-wrap">
+                        ${renderIcon('search', 16)}
+                        <input type="search" data-bible-q placeholder="Filter by title or keyword..." aria-label="Filter results">
                       </div>
                       <div class="select-icon-wrap">
                         ${renderIcon('layers', 15)}

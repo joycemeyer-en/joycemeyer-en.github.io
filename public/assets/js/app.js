@@ -740,9 +740,8 @@
         e.preventDefault();
         openModal({
           title: 'Developers & AI',
-          subtitle: 'API & MCP & DOC',
+          subtitle: 'Choose the right interface for your use case:',
           bodyHtml: `
-            <p style="margin:0 0 1rem;color:var(--text-secondary);">Choose the right interface for your use case:</p>
             <div style="display:grid;grid-template-columns:1fr;gap:0.85rem;">
               <a href="${escapeHtml(BASE_PATH)}/api/" class="card" style="text-decoration:none;color:inherit;">
                 <div class="card-meta"><span class="badge">REST JSON · v1.0</span></div>

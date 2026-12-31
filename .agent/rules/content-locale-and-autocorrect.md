@@ -9,8 +9,8 @@ description: Rules for joycemeyer-en.github.io to enforce English source parity 
    - Keep `isLikelyGermanText()` active in the YouTube backfill step to automatically detect and replace any localized German titles or descriptions with official English metadata.
 
 2. **English Autocorrect Safeguards (`scripts/sync/textNormalizer.mjs`)**:
-   - Run `autoCorrectEnglishText()` on all ingested English titles, devotionals, posts, and video descriptions (including `Psalms 23:1` → `Psalm 23:1`).
-   - Format `PSA` citations in `scripts/sync/bibleParser.mjs` using singular **`Psalm`** (`Psalm 23:1`, `Psalm 5`) while keeping **`Psalms`** as the book title in `/bible/` and `/bible/psa/`.
+   - Run `autoCorrectEnglishText()` on all ingested English titles, devotionals, posts, and video descriptions.
+   - Format all Bible citations in `scripts/sync/bibleParser.mjs` using the canonical `nameLocal` from `config/bible-books.json` (e.g., **`Psalms`**).
    - Maintain curated whole-word replacements in `config/autocorrect-words.json` and safe new-content checks in `scripts/sync/languageToolChecker.mjs` (`config/languagetool-ignore.json` protects `AMPC`, `AMP`, `NASB`, `unforgiveness`, `Epaphroditus`, `Mephibosheth`, `Goliath`, `Gideon`, `Devo`, etc., plus all 66 Bible books/aliases via `getBibleIgnoreWords()` in `bibleParser.mjs`).
 
 3. **Verification Before Merging**:

@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2026-12-31
 
+- `52c388d` – Merge pull request #267 from joycemeyer-en/fix/bible-card-search-parity
+- `54ed59c` – fix(bible): align /bible/&lt;usfm&gt;/ data-search index and query normalization with live search
 - `5f90207` – Merge pull request #266 from joycemeyer-en/fix/pin-languagetool-and-mcp-cors
 - `9810a3d` – fix(security): pin LanguageTool Docker digest and restrict authenticated MCP CORS
 - `3f6c895` – Merge pull request #265 from joycemeyer-en/fix/security-audit-and-docs-sync

@@ -4,6 +4,7 @@
 
 ## 2026-12-31
 
+- fix(security): pin LanguageTool Docker digest and restrict authenticated MCP CORS (`9810a3d`)
 - fix: align EN Bible filter timezone, harden MCP validation, and sync *.md docs (`69ba60c`)
 - Harden MCP date validation, previewServer error handling, URL sanitization, and JAR checksum (`55be2c6`)
 

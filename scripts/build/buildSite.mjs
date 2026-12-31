@@ -293,7 +293,7 @@ export function buildStaticSite(options = {}) {
       categories: item.categories.map((c) => c.slug),
       categoryNames: item.categories.map((c) => c.name_local),
       tNorm: buildSearchableEnglish(item.title),
-      dNorm: buildSearchableEnglish(`${item.description} ${item.playlist_title || ''} ${item.body_markdown}`),
+      dNorm: buildSearchableEnglish(`${item.description} ${item.playlist_title || ''} ${item.body_markdown} ${item.ai_summary || ''}`),
       cNorm: buildSearchableEnglish(item.categories.map((c) => c.name_local).join(' ')),
       rNorm: buildSearchableEnglish(item.bibleRefs.map((r) => r.display_local).join(' ')),
       bibleBooks: Array.from(new Set(item.bibleRefs.map((r) => r.book_code).filter(Boolean))),

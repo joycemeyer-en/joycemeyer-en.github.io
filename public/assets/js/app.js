@@ -3071,7 +3071,7 @@
       }
 
       const index = await getLiveSearchIndex();
-      syncSectionMinYear(index);
+      drpApi.syncDates(getFilteredDatesForMeta(index));
       const filterByRange = (rangeFrom, rangeTo) => {
         const list = (index || []).filter((item) => {
           const itemType =

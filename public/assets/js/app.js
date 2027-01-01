@@ -380,25 +380,27 @@
      Bible Translations & Selector Persistence
      -------------------------------------------------------------------------- */
 
+  const DEFAULT_TRANSLATION_CODE = 'AMPC';
+
   async function loadBibleTranslations() {
     if (bibleTranslationsCache) return bibleTranslationsCache;
     try {
-      const res = await fetch(`${BASE_PATH}/data/bible-translations.json`);
+      const res = await fetch(`${BASE_PATH}/data/bible-translations.json`, { cache: 'no-store' });
       if (!res.ok) throw new Error('Failed to load bible-translations.json');
       bibleTranslationsCache = await res.json();
     } catch {
       bibleTranslationsCache = [
         {
-          code: 'NIV',
-          name_local: 'New International Version',
-          publisher: 'Biblica',
-          youversion_version_id: '111',
+          code: 'AMPC',
+          name_local: 'Amplified Bible, Classic Edition',
+          publisher: 'The Lockman Foundation',
+          youversion_version_id: '8',
           status: 'permission_required',
           allow_full_text_display: 0,
           required_copyright_text:
-            'Scripture quotations taken from The Holy Bible, New International Version® NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.™',
+            'Amplified® Bible (AMPC), Copyright © 1954, 1958, 1962, 1964, 1965, 1987 by The Lockman Foundation.',
           copyright_text_local:
-            'New International Version (NIV) - full text is accessed via official Bible.com links.',
+            'Amplified Bible, Classic Edition (AMPC), © The Lockman Foundation. Scripture references link directly to Bible.com.',
         },
       ];
     }
@@ -406,13 +408,15 @@
   }
 
   function getSelectedTranslationCode() {
-    return safeStorageGet(BIBLE_PREF_KEY) || 'NIV';
+    return safeStorageGet(BIBLE_PREF_KEY) || DEFAULT_TRANSLATION_CODE;
   }
 
-  function setSelectedTranslationCode(code) {
-    const consent = getConsent();
-    if (!consent || consent.functional) {
-      safeStorageSet(BIBLE_PREF_KEY, code);
+  function setSelectedTranslationCode(code, { persist = true } = {}) {
+    if (persist) {
+      const consent = getConsent();
+      if (!consent || consent.functional) {
+        safeStorageSet(BIBLE_PREF_KEY, code);
+      }
     }
     document.querySelectorAll('[data-translation-code]').forEach((card) => {
       const active = card.dataset.translationCode === code;
@@ -439,6 +443,15 @@
     },
   };
 
+  function formatRefDisplayForTranslation(refPath, defaultDisplay, code) {
+    if (!defaultDisplay) return '';
+    const usfm = String(refPath || '').split('.')[0].toUpperCase();
+    const override = (TRANSLATION_BOOK_NAMES[code] || {})[usfm];
+    if (!override) return defaultDisplay;
+    const m = String(defaultDisplay).match(/^(.*?)(\s+\d+.*)$/);
+    return m ? `${override}${m[2]}` : defaultDisplay;
+  }
+
   async function updateDynamicBibleLinks(code) {
     const overrides = TRANSLATION_BOOK_NAMES[code] || {};
     document.querySelectorAll('.book-tile[data-book-usfm]').forEach((tile) => {
@@ -458,6 +471,30 @@
         if (btn.dataset.bookLabel !== undefined) btn.dataset.bookLabel = nextName;
       }
     });
+    document.querySelectorAll('[data-open-bible-modal][data-ref-path]').forEach((btn) => {
+      if (!btn.dataset.defaultRefDisplay && btn.dataset.refDisplay) {
+        btn.dataset.defaultRefDisplay = btn.dataset.refDisplay;
+      }
+      const baseRef = btn.dataset.defaultRefDisplay || '';
+      const refPath = btn.dataset.refPath || '';
+      if (!baseRef || !refPath) return;
+      const formatted = formatRefDisplayForTranslation(refPath, baseRef, code);
+      btn.dataset.refDisplay = formatted;
+      if (btn.classList.contains('bible-ref-chip')) {
+        const svg = btn.querySelector('svg');
+        btn.textContent = '';
+        if (svg) btn.appendChild(svg);
+        btn.append(` ${formatted}`);
+      }
+    });
+    const verseCard = document.getElementById('daily-verse-card');
+    if (verseCard && verseCard.dataset.date) {
+      const modalBtn = verseCard.querySelector('[data-open-bible-modal]');
+      const refEl = verseCard.querySelector('[data-verse-display]');
+      if (modalBtn && refEl && modalBtn.dataset.refDisplay) {
+        refEl.textContent = modalBtn.dataset.refDisplay;
+      }
+    }
     const bookFilterInput = document.querySelector('[data-bible-book-filter]');
     if (bookFilterInput && bookFilterInput.value) {
       bookFilterInput.dispatchEvent(new Event('input', { bubbles: false }));
@@ -480,13 +517,19 @@
 
   function initTranslationSelectors() {
     const initial = getSelectedTranslationCode();
-    setSelectedTranslationCode(initial);
+    setSelectedTranslationCode(initial, { persist: false });
 
     document.addEventListener('click', (e) => {
       const card = e.target.closest('[data-translation-code]');
       if (!card) return;
       setSelectedTranslationCode(card.dataset.translationCode);
     }, true);
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === BIBLE_PREF_KEY) {
+        setSelectedTranslationCode(e.newValue || DEFAULT_TRANSLATION_CODE, { persist: false });
+      }
+    });
   }
 
   /* --------------------------------------------------------------------------
@@ -846,12 +889,13 @@
       const bibleBtn = e.target.closest('[data-open-bible-modal]');
       if (bibleBtn) {
         e.preventDefault();
-        const refDisplay = bibleBtn.dataset.refDisplay || bibleBtn.dataset.refTitle || '';
         const refPath = bibleBtn.dataset.refPath || bibleBtn.dataset.passage || '';
+        const defaultRefDisplay = bibleBtn.dataset.defaultRefDisplay || bibleBtn.dataset.refDisplay || bibleBtn.dataset.refTitle || '';
         const translations = await loadBibleTranslations();
 
         const renderBibleModalBody = (selectedCode) => {
           const active = translations.find((t) => t.code === selectedCode) || translations[0];
+          const refDisplay = formatRefDisplayForTranslation(refPath, defaultRefDisplay, active.code);
           const bibleUrl = `https://www.bible.com/bible/${active.youversion_version_id}/${refPath}`;
           const cards = translations
             .map(
@@ -868,6 +912,7 @@
             .join('');
 
           return {
+            title: `Scripture: ${refDisplay}`,
             body: `
               <div>
                 <p style="margin:0 0 0.6rem;font-weight:700;">Select English Bible translation:</p>
@@ -897,6 +942,7 @@
               const code = btn.dataset.modalTranslation;
               setSelectedTranslationCode(code);
               const next = renderBibleModalBody(code);
+              titleEl.textContent = next.title;
               bodyEl.innerHTML = next.body;
               footerEl.innerHTML = next.footer;
               attachHandlers(bodyEl);
@@ -905,7 +951,7 @@
         };
 
         openModal({
-          title: `Scripture: ${refDisplay}`,
+          title: initialContent.title,
           bodyHtml: initialContent.body,
           footerHtml: initialContent.footer,
           onMount: attachHandlers,
@@ -958,34 +1004,58 @@
     }
 
     if (verseCard && verseCard.dataset.date !== todayIso) {
+      let match = null;
       try {
         const res = await fetch(`${BASE_PATH}/data/daily-verses.json`, { cache: 'no-store' });
         if (res.ok) {
           const items = await res.json();
-          const match = Array.isArray(items)
-            ? items.find((i) => i.date === todayIso)
-            : items[todayIso];
-          if (match) {
-            const refEl = verseCard.querySelector('[data-verse-display]');
-            const modalBtn = verseCard.querySelector('[data-open-bible-modal]');
-            const linkEl = verseCard.querySelector('[data-bible-path]');
-            const display = match.displayLocal || match.refKey;
-            if (refEl) refEl.textContent = display;
-            if (modalBtn) {
-              modalBtn.dataset.refDisplay = display;
-              modalBtn.dataset.refPath = match.bibleComPath;
-            }
-            if (linkEl) {
-              linkEl.dataset.biblePath = match.bibleComPath;
-              updateDynamicBibleLinks(getSelectedTranslationCode());
-            }
-            verseCard.dataset.date = todayIso;
-          }
+          match = Array.isArray(items)
+            ? items.find((i) => i.date === todayIso) || null
+            : (Object.hasOwn(items, todayIso) ? items[todayIso] : null);
         }
       } catch {
-        // Keep static fallback rendered at build time
+        // Handled below
+      }
+
+      const refEl = verseCard.querySelector('[data-verse-display]');
+      const modalBtn = verseCard.querySelector('[data-open-bible-modal]');
+      const linkEl = verseCard.querySelector('[data-bible-path]');
+      if (match) {
+        const display = match.displayLocal || match.refKey;
+        const activeCode = getSelectedTranslationCode();
+        const formatted = formatRefDisplayForTranslation(match.bibleComPath, display, activeCode);
+        if (refEl) refEl.textContent = formatted;
+        if (modalBtn) {
+          modalBtn.hidden = false;
+          modalBtn.dataset.defaultRefDisplay = display;
+          modalBtn.dataset.refDisplay = formatted;
+          modalBtn.dataset.refPath = match.bibleComPath;
+        }
+        if (linkEl) {
+          linkEl.hidden = false;
+          linkEl.dataset.biblePath = match.bibleComPath;
+          updateDynamicBibleLinks(activeCode);
+        }
+        verseCard.dataset.date = todayIso;
+      } else {
+        if (refEl) refEl.textContent = 'Currently unavailable';
+        if (modalBtn) modalBtn.hidden = true;
+        if (linkEl) linkEl.hidden = true;
+        verseCard.dataset.date = '';
       }
     }
+  }
+
+  let dailyRefreshTimer = null;
+  function initDailyAutoRefresh() {
+    syncDailyCardsForTimezone();
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        syncDailyCardsForTimezone();
+      }
+    });
+    if (dailyRefreshTimer) clearInterval(dailyRefreshTimer);
+    dailyRefreshTimer = setInterval(syncDailyCardsForTimezone, 60_000);
   }
 
   function initScrollEnhancements() {
@@ -3339,7 +3409,7 @@
     initBibleBookContentFilter();
     initSectionFilter();
     initShortLinkSharing();
-    syncDailyCardsForTimezone();
+    initDailyAutoRefresh();
     syncLiveStats();
     initCodeTabs();
     initCustomSelects();

@@ -7,7 +7,7 @@
     "rightsHolder": "Biblica, Inc.",
     "youversionVersionId": "111",
     "bibleComUrl": "https://www.bible.com/versions/111-niv-new-international-version",
-    "isDefault": true,
+    "isDefault": false,
     "isActive": true,
     "permission": {
       "licenseType": "Proprietary — Written Permission Required",
@@ -27,7 +27,7 @@
     "rightsHolder": "The Lockman Foundation",
     "youversionVersionId": "8",
     "bibleComUrl": "https://www.bible.com/versions/8-ampc-amplified-bible-classic-edition",
-    "isDefault": false,
+    "isDefault": true,
     "isActive": true,
     "permission": {
       "licenseType": "Proprietary — Written Permission Required",

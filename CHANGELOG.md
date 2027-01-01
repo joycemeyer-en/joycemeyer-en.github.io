@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-01
 
+- `f5b5b0d` – Merge pull request #341 from joycemeyer-en/docs/update-design-system-and-ui-rules
+- `a095b64` – Update DESIGN_SYSTEM.md and theme-and-ui-animations.md for Reading Mode and UI animations
 - `f73af37` – Merge pull request #340 from joycemeyer-en/feat/universal-button-press-animation
 - `a3eaaaf` – Add tactile button press and hover animations for Desktop, Tablet, and Mobile
 - `9cfbf46` – Merge pull request #339 from joycemeyer-en/fix/reset-button-default-sort-and-clear

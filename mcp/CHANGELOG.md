@@ -2,6 +2,10 @@
 
 > Automatically updated from Git commits touching `mcp/` via `.github/workflows/auto-changelog.yml`.
 
+## 2027-01-01
+
+- fix: preserve book filter, remove duplicate DRP compare handler, use SITE_TIMEZONE, clean up worker errors (`bb94b25`)
+
 ## 2026-12-31
 
 - fix: harden security, validation, and workflow reliability (`1cc55a0`)

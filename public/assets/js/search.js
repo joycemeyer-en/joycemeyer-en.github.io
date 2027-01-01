@@ -1090,6 +1090,10 @@
       e.preventDefault();
       triggerUpdate();
     });
+    queryInput.addEventListener('input', () => {
+      if (!queryInput.value.trim()) triggerUpdate();
+    });
+    queryInput.addEventListener('search', triggerUpdate);
     typeSelect.addEventListener('change', triggerUpdate);
     categorySelect.addEventListener('change', triggerUpdate);
     sortSelect.addEventListener('change', triggerUpdate);

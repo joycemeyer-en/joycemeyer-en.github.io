@@ -1254,6 +1254,23 @@
       .trim();
   }
 
+  function itemMatchesTerms(item, terms, normalizeFn) {
+    if (!terms || !terms.length) return true;
+    if (typeof item.tNorm === 'string' && typeof item.dNorm === 'string') {
+      return terms.every(
+        (t) =>
+          item.tNorm.includes(t) ||
+          (item.rNorm || '').includes(t) ||
+          (item.cNorm || '').includes(t) ||
+          item.dNorm.includes(t)
+      );
+    }
+    const hay = normalizeFn(
+      `${item.title || ''} ${item.description || ''} ${(item.categoryNames || []).join(' ')} ${(item.bibleRefs || []).join(' ')}`
+    );
+    return terms.every((t) => hay.includes(t));
+  }
+
   function getLiveSearchIndex() {
     if (!liveSearchIndexPromise) {
       liveSearchIndexPromise = fetch(`${BASE_PATH}/data/search-index.json`)
@@ -1413,13 +1430,11 @@
         const localGrid = bibleRoot?.querySelector('[data-bible-grid]') || (sectionRoot ? document.querySelector('[data-section-grid]') : null) || (searchForm ? document.getElementById('search-results') : null);
         const visibleLocalCount = bibleRoot?.dataset.matchedCount
           ? Number(bibleRoot.dataset.matchedCount)
-          : sectionRoot?.dataset.matchedCount
-            ? Number(sectionRoot.dataset.matchedCount)
-            : searchForm?.dataset.matchedCount
-              ? Number(searchForm.dataset.matchedCount)
-              : localGrid && bibleRoot
-                ? localGrid.querySelectorAll('[data-bible-card]:not([hidden])').length
-                : matches.length;
+          : sectionScope || searchForm
+            ? matches.length
+            : localGrid && bibleRoot
+              ? localGrid.querySelectorAll('[data-bible-card]:not([hidden])').length
+              : matches.length;
         const footerHtml = bookUsfm
           ? `<button type="button" data-live-search-stay>Show all ${visibleLocalCount} results here</button>`
           : sectionScope || searchForm
@@ -2872,12 +2887,7 @@
         const d = (item.date || '').slice(0, 10);
         if (fFrom && d < fFrom) return;
         if (fTo && d > fTo) return;
-        if (qTerms.length) {
-          const hay = normalizeLiveEnglish(
-            `${item.title || ''} ${item.description || ''} ${(item.categoryNames || []).join(' ')} ${(item.bibleRefs || []).join(' ')}`
-          );
-          if (!qTerms.every((t) => hay.includes(t))) return;
-        }
+        if (qTerms.length && !itemMatchesTerms(item, qTerms, normalizeLiveEnglish)) return;
         (item.bibleBooks || []).forEach((bk) => {
           bCounts.set(bk, (bCounts.get(bk) || 0) + 1);
         });
@@ -3265,10 +3275,7 @@
           if (rangeTo && d > rangeTo) return false;
           if (q) {
             const terms = q.split(' ').filter(Boolean);
-            const hay = normalizeLiveEnglish(
-              `${item.title || ''} ${item.description || ''} ${(item.categoryNames || []).join(' ')} ${(item.bibleRefs || []).join(' ')}`
-            );
-            if (!terms.every((t) => hay.includes(t))) return false;
+            if (!itemMatchesTerms(item, terms, normalizeLiveEnglish)) return false;
           }
           return true;
         });

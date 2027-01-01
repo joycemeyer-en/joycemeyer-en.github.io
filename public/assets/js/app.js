@@ -1524,11 +1524,22 @@
     const filterInput = document.getElementById('bible-book-filter');
     if (!filterInput) return;
     const tiles = Array.from(document.querySelectorAll('[data-book-name]'));
+    const grids = Array.from(document.querySelectorAll('.books-grid'));
     filterInput.addEventListener('input', () => {
       const q = normalizeLiveEnglish(filterInput.value);
       tiles.forEach((tile) => {
         const nameNorm = normalizeLiveEnglish(tile.dataset.bookName || '');
         tile.style.display = !q || nameNorm.includes(q) ? '' : 'none';
+      });
+      grids.forEach((grid) => {
+        const hasVisible = Array.from(grid.querySelectorAll('[data-book-name]')).some(
+          (t) => t.style.display !== 'none'
+        );
+        grid.style.display = hasVisible ? '' : 'none';
+        const heading = grid.previousElementSibling;
+        if (heading && heading.tagName === 'H2') {
+          heading.style.display = hasVisible ? '' : 'none';
+        }
       });
     });
   }

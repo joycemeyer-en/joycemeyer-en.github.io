@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-01
 
+- `425d7eb` – Merge pull request #344 from joycemeyer-en/fix/api-label-copy-tooltip-uniform-buttons
+- `10d019f` – Rename API v1 tab/breadcrumb to API, shorten Copy tooltip, fix .code-tab tooltip z-index, and unify button press animation
 - `147480b` – Merge pull request #343 from joycemeyer-en/feat/tab-and-panel-animations
 - `270bc78` – Add smooth tab press, icon micro-animations, and below-tab panel entrance transitions
 - `579d9b2` – Merge pull request #342 from joycemeyer-en/feat/button-icons-and-micro-animations

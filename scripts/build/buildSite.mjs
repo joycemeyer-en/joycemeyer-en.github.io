@@ -658,7 +658,7 @@ export function buildStaticSite(options = {}) {
                   }
                   <div class="empty-state" data-section-empty hidden>
                     <p style="margin:0 0 0.75rem;">No matching items found for these filters.</p>
-                    <button type="button" class="btn btn-secondary btn-sm" data-section-reset>Reset Filters</button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-section-reset>${renderIcon('trash', 14)} Reset Filters</button>
                   </div>
                   <div data-section-pagination>${renderPagination(basePath, sectionRoot, page, totalPages)}</div>
                 </div>
@@ -947,7 +947,7 @@ export function buildStaticSite(options = {}) {
                     <h1 class="section-title">${escapeHtml(book.nameLocal)}</h1>
                     <p class="section-subtitle">${book.chapters} chapters · ${bookRefs.length} referenced verses in devotionals &amp; videos</p>
                   </div>
-                  <a class="btn btn-secondary btn-sm" href="${withBase(basePath, '/bible/')}">Back to All Books</a>
+                  <a class="btn btn-secondary btn-sm" href="${withBase(basePath, '/bible/')}">${renderIcon('arrowLeft', 14)} Back to All Books</a>
                 </div>
 
                 <div style="margin-bottom:1.5rem;">
@@ -1130,7 +1130,7 @@ export function buildStaticSite(options = {}) {
                     </div>
                     <div class="empty-state" data-bible-empty hidden>
                       <p style="margin:0 0 0.75rem;">No matching items found for these filters.</p>
-                      <button type="button" class="btn btn-secondary btn-sm" data-bible-reset>Reset Filters</button>
+                      <button type="button" class="btn btn-secondary btn-sm" data-bible-reset>${renderIcon('trash', 14)} Reset Filters</button>
                     </div>
                     <nav class="pagination" data-bible-pagination aria-label="Pagination"></nav>
                   </div>
@@ -1206,7 +1206,7 @@ export function buildStaticSite(options = {}) {
                     <h1 class="section-title">${escapeHtml(cat.name_local)}</h1>
                     <p class="section-subtitle">${escapeHtml(cat.description_local)} (${catItems.length} items)</p>
                   </div>
-                  <a class="btn btn-secondary btn-sm" href="${withBase(basePath, `/search/?category=${cat.slug}`)}">Advanced Filter in Search</a>
+                  <a class="btn btn-secondary btn-sm" href="${withBase(basePath, `/search/?category=${cat.slug}`)}">${renderIcon('search', 14)} Advanced Filter in Search</a>
                 </div>
                 ${renderShareBar({ title: cat.name_local, shortUrl: catShort.shortUrl })}
                 ${
@@ -2221,7 +2221,7 @@ export function buildStaticSite(options = {}) {
             <li><strong>Browser Storage (<bdi dir="ltr">localStorage</bdi>):</strong> Your cookie consent state (necessary) and optional theme/Bible translation preferences are stored solely in your own browser.</li>
             <li><strong>Bible.com Links:</strong> Scripture links point directly to <bdi dir="ltr">Bible.com</bdi>; no data is transmitted before you click.</li>
           </ul>
-          <p style="margin-top:1.25rem;"><a class="btn btn-primary btn-sm" href="${withBase(basePath, '/cookies/')}">Manage Cookie Settings</a></p>
+          <p style="margin-top:1.25rem;"><a class="btn btn-primary btn-sm" href="${withBase(basePath, '/cookies/')}">${renderIcon('shield', 14)} Manage Cookie Settings</a></p>
         `,
       },
       {
@@ -2340,8 +2340,8 @@ export function buildStaticSite(options = {}) {
                 <h1 class="error-404-title">404 - Page Not Found</h1>
                 <p class="error-404-desc">The requested address may have moved or no longer exists.</p>
                 <div class="error-404-actions">
-                  <a class="btn btn-primary" href="${withBase(basePath, '/')}">Back to Home</a>
-                  <a class="btn btn-secondary" href="${withBase(basePath, '/search/')}">Search Website</a>
+                  <a class="btn btn-primary" href="${withBase(basePath, '/')}">${renderIcon('home', 15)} Back to Home</a>
+                  <a class="btn btn-secondary" href="${withBase(basePath, '/search/')}">${renderIcon('search', 15)} Search Website</a>
                 </div>
               </div>
             </div>

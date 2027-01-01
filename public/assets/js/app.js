@@ -459,6 +459,19 @@
     ></iframe>`;
   }
 
+  const BTN_ICON_VIDEO =
+    '<svg class="ui-icon ui-icon-video" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><polygon points="10,9 15.5,12 10,15" fill="currentColor" stroke="none"/></svg>';
+  const BTN_ICON_EXTERNAL =
+    '<svg class="ui-icon ui-icon-external" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>';
+  const BTN_ICON_BOOK =
+    '<svg class="ui-icon ui-icon-book" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>';
+  const BTN_ICON_CHECK =
+    '<svg class="ui-icon ui-icon-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+  const BTN_ICON_DOWNLOAD =
+    '<svg class="ui-icon ui-icon-download" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+  const BTN_ICON_COPY =
+    '<svg class="ui-icon ui-icon-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+
   function renderYouTubeConsentWall(container, videoId, title) {
     const consent = getConsent();
     if (consent && consent.external_media) {
@@ -473,8 +486,8 @@
           To protect your privacy, the official YouTube player (<bdi dir="ltr">youtube-nocookie.com</bdi>) is only loaded after your consent.
         </p>
         <div style="display:flex;flex-wrap:wrap;gap:0.55rem;justify-content:center;">
-          <button type="button" class="btn btn-primary btn-sm" data-yt-once>Show This Video</button>
-          <button type="button" class="btn btn-secondary btn-sm" data-yt-always>Always Allow Videos</button>
+          <button type="button" class="btn btn-primary btn-sm" data-yt-once>${BTN_ICON_VIDEO} Show This Video</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-yt-always>${BTN_ICON_CHECK} Always Allow Videos</button>
         </div>
       </div>
     `;
@@ -869,8 +882,8 @@
           </div>
         `,
         footerHtml: `
-          <button type="button" class="btn btn-primary btn-sm" data-qr-download>Download PNG</button>
-          <button type="button" class="btn btn-secondary btn-sm" data-copy-shortlink="${escapeHtml(url)}">Copy Link</button>
+          <button type="button" class="btn btn-primary btn-sm" data-qr-download>${BTN_ICON_DOWNLOAD} Download PNG</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-copy-shortlink="${escapeHtml(url)}">${BTN_ICON_COPY} Copy Link</button>
         `,
         onMount: () => {
           const dlBtn = footerEl.querySelector('[data-qr-download]');
@@ -952,8 +965,8 @@
           `,
           footerHtml: `
             <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
-              ${detailUrl ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(sanitizeUrl(detailUrl))}">Full Video Page</a>` : ''}
-              ${sourceUrl ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(sanitizeUrl(sourceUrl))}" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>` : ''}
+              ${detailUrl ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(sanitizeUrl(detailUrl))}">${BTN_ICON_VIDEO} Full Video Page</a>` : ''}
+              ${sourceUrl ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(sanitizeUrl(sourceUrl))}" target="_blank" rel="noopener noreferrer">${BTN_ICON_EXTERNAL} Watch on YouTube</a>` : ''}
             </div>
             <span style="font-size:0.8rem;color:var(--text-muted);">Official YouTube Player</span>
           `,
@@ -1025,8 +1038,8 @@
           `,
           footerHtml: `
             <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
-              ${detailUrl ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(sanitizeUrl(detailUrl))}">Full Page</a>` : ''}
-              ${sourceUrl ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(sanitizeUrl(sourceUrl))}" target="_blank" rel="noopener noreferrer">Open Original Source</a>` : ''}
+              ${detailUrl ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(sanitizeUrl(detailUrl))}">${BTN_ICON_BOOK} Full Page</a>` : ''}
+              ${sourceUrl ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(sanitizeUrl(sourceUrl))}" target="_blank" rel="noopener noreferrer">${BTN_ICON_EXTERNAL} Open Original Source</a>` : ''}
             </div>
           `,
         });
@@ -1073,7 +1086,7 @@
             `,
             footer: `
               <a class="btn btn-primary btn-sm" href="${escapeHtml(bibleUrl)}" target="_blank" rel="noopener noreferrer">
-                Read ${escapeHtml(refDisplay)} on Bible.com
+                ${BTN_ICON_EXTERNAL} Read ${escapeHtml(refDisplay)} on Bible.com
               </a>
               <span style="font-size:0.8rem;color:var(--text-muted);">Publisher: ${escapeHtml(active.publisher)}</span>
             `,

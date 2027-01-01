@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-01
 
+- `ce7a514` – Merge pull request #323 from joycemeyer-en/docs/strengthen-votd-agent-rules
+- `c704efe` – Strengthen .agent rules for Bible.com VOTD parsing and regression tests
 - `c556f83` – Merge pull request #322 from joycemeyer-en/fix/biblecom-primary-votd-parser
 - `e3287d8` – Parse primary Bible.com VOTD hero link first (fix ISA.43.18-19)
 - `453b603` – Merge pull request #321 from joycemeyer-en/fix/center-tooltips-overflow

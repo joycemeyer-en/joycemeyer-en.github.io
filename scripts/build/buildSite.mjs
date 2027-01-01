@@ -602,7 +602,6 @@ export function buildStaticSite(options = {}) {
                 <option value="">All Videos &amp; Shorts</option>
                 <option value="video" data-icon="video">Videos</option>
                 <option value="short" data-icon="short">Shorts</option>
-                <option value="bible" data-icon="bible">Bible</option>
               </select>
             </div>`
                 : ''

@@ -2298,6 +2298,7 @@
       if (monthSel) monthSel.addEventListener('change', () => { viewMonth = Number(monthSel.value); renderDatePopover(); });
       if (yearSel) yearSel.addEventListener('change', () => { viewYear = Number(yearSel.value); renderDatePopover(); });
       if (typeof window.initCustomSelects === 'function') window.initCustomSelects(datePopover);
+      if (typeof window.initCustomSelects === 'function') window.initCustomSelects(datePopover);
       datePopover.querySelectorAll('[data-drp-day]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const clicked = btn.dataset.drpDay;
@@ -2999,7 +3000,13 @@
     const daysInMonth = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
     const todayIso = new Intl.DateTimeFormat('en-CA', { timeZone: SITE_TIMEZONE, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
     const todayParsed = parseIso(todayIso);
-    const minYear = todayParsed.y - 5;
+    let minYear = todayParsed.y - 5;
+    function syncSectionMinYear(index) {
+      const idxYears = (index || [])
+        .map((it) => Number(String(it.date || '').slice(0, 4)))
+        .filter((y) => y >= 2000 && y <= todayParsed.y);
+      if (idxYears.length) minYear = Math.min(minYear, ...idxYears);
+    }
     let viewYear = todayParsed.y;
     let viewMonth = todayParsed.m;
 
@@ -3203,6 +3210,7 @@
       const yearSel = datePopover.querySelector('[data-drp-year]');
       if (monthSel) monthSel.addEventListener('change', () => { viewMonth = Number(monthSel.value); renderDatePopover(); });
       if (yearSel) yearSel.addEventListener('change', () => { viewYear = Number(yearSel.value); renderDatePopover(); });
+      if (typeof window.initCustomSelects === 'function') window.initCustomSelects(datePopover);
       datePopover.querySelectorAll('[data-drp-day]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const iso = btn.dataset.drpDay;
@@ -3614,10 +3622,12 @@
     }
 
     if (dateTrigger && datePopover) {
-      dateTrigger.addEventListener('click', (e) => {
+      dateTrigger.addEventListener('click', async (e) => {
         e.stopPropagation();
         const opening = datePopover.hidden || !datePopover.classList.contains('is-open');
         if (opening) {
+          const idx = await getLiveSearchIndex();
+          syncSectionMinYear(idx);
           renderDatePopover();
           openAnimated(datePopover);
           dateTrigger.setAttribute('aria-expanded', 'true');

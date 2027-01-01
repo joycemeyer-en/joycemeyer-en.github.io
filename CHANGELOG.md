@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-01
 
+- `5c429c6` – Merge pull request #345 from joycemeyer-en/fix/copy-btn-hover-jump-and-card-dropdown-zindex
+- `42149a3` – Prevent .code-copy-btn position jump on hover and lift .prose-card/.card with open dropdowns
 - `425d7eb` – Merge pull request #344 from joycemeyer-en/fix/api-label-copy-tooltip-uniform-buttons
 - `10d019f` – Rename API v1 tab/breadcrumb to API, shorten Copy tooltip, fix .code-tab tooltip z-index, and unify button press animation
 - `147480b` – Merge pull request #343 from joycemeyer-en/feat/tab-and-panel-animations

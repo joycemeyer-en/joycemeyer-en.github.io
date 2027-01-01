@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-01
 
+- `f73af37` – Merge pull request #340 from joycemeyer-en/feat/universal-button-press-animation
+- `a3eaaaf` – Add tactile button press and hover animations for Desktop, Tablet, and Mobile
 - `9cfbf46` – Merge pull request #339 from joycemeyer-en/fix/reset-button-default-sort-and-clear
 - `9c859c1` – Hide reset button when search input is cleared and default sort is active
 - `c1c5c11` – Merge pull request #338 from joycemeyer-en/fix/bible-hide-empty-testament-headings

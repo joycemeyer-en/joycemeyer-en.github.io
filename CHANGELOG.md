@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-01
 
+- `be99e31` – Merge pull request #320 from joycemeyer-en/docs/agent-bible-votd-tooltip-rules
+- `42e80a7` – Add .agent rules for AMPC default, VOTD integrity, and tooltip alignment
 - `52b6961` – Merge pull request #319 from joycemeyer-en/fix/tooltips-votd-default-ampc
 - `8af9355` – Fix tooltip clipping, daily verse date/cache logic, and set AMPC default
 - `4506782` – Merge pull request #317 from joycemeyer-en/fix/book-tr-btn-center

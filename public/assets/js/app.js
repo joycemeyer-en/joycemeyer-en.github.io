@@ -495,9 +495,16 @@
         refEl.textContent = modalBtn.dataset.refDisplay;
       }
     }
-    const bookFilterInput = document.querySelector('[data-bible-book-filter]');
-    if (bookFilterInput && bookFilterInput.value) {
-      bookFilterInput.dispatchEvent(new Event('input', { bubbles: false }));
+    const bookFilterInput = document.getElementById('bible-book-filter') || document.querySelector('[data-bible-book-filter]');
+    if (bookFilterInput) {
+      const exJhn = overrides.JHN || 'John';
+      const exPsa = overrides.PSA || 'Psalms';
+      const exRom = overrides.ROM || 'Romans';
+      const exPhp = overrides.PHP || 'Philippians';
+      bookFilterInput.placeholder = `Quick filter Bible book (e.g. ${exJhn}, ${exPsa}, ${exRom}, ${exPhp})...`;
+      if (bookFilterInput.value) {
+        bookFilterInput.dispatchEvent(new Event('input', { bubbles: false }));
+      }
     }
 
     const translations = await loadBibleTranslations();

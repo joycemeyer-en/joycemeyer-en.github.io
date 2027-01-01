@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-01
 
+- `c1c5c11` – Merge pull request #338 from joycemeyer-en/fix/bible-hide-empty-testament-headings
+- `ed6f139` – Hide empty Testament headings when filtering Bible books on /bible/
 - `61d1731` – Merge pull request #337 from joycemeyer-en/fix/auto-close-sibling-dropdowns
 - `9cfbcdd` – Auto-close sibling dropdowns and popovers when opening another
 - `d778a62` – Merge pull request #336 from joycemeyer-en/fix/section-filter-fulltext-and-live-count

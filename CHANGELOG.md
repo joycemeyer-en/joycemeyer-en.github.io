@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-01
 
+- `9cfbf46` – Merge pull request #339 from joycemeyer-en/fix/reset-button-default-sort-and-clear
+- `9c859c1` – Hide reset button when search input is cleared and default sort is active
 - `c1c5c11` – Merge pull request #338 from joycemeyer-en/fix/bible-hide-empty-testament-headings
 - `ed6f139` – Hide empty Testament headings when filtering Bible books on /bible/
 - `61d1731` – Merge pull request #337 from joycemeyer-en/fix/auto-close-sibling-dropdowns

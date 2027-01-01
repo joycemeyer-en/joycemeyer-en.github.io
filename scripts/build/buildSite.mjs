@@ -871,7 +871,7 @@ export function buildStaticSite(options = {}) {
 
               <div class="filter-bar" style="margin-bottom:1.75rem;">
                 <label class="sr-only" for="bible-book-filter">Quick filter Bible books</label>
-                <input id="bible-book-filter" type="search" placeholder="Quick filter Bible book (e.g. John, Psalms, Romans, Philippians)..." autocomplete="off" style="width:100%;">
+                <input id="bible-book-filter" type="search" placeholder="Quick filter Bible book (e.g. John, Psalm, Romans, Philippians)..." autocomplete="off" style="width:100%;">
               </div>
 
               <h2 style="font-size:1.2rem;margin:0 0 0.9rem;">New Testament (${ntBooks.length} Books)</h2>

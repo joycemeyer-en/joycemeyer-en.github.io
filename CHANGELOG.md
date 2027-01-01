@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-01
 
+- `61d1731` – Merge pull request #337 from joycemeyer-en/fix/auto-close-sibling-dropdowns
+- `9cfbcdd` – Auto-close sibling dropdowns and popovers when opening another
 - `d778a62` – Merge pull request #336 from joycemeyer-en/fix/section-filter-fulltext-and-live-count
 - `3bc2e26` – Fix section filter full-text matching (dNorm) and live dropdown result counts
 - `c50c3b8` – Merge pull request #335 from joycemeyer-en/feat/unify-smooth-theme-easing

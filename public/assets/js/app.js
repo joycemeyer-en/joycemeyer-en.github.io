@@ -2689,6 +2689,7 @@
     }
 
     qInput?.addEventListener('input', () => apply(true));
+    qInput?.addEventListener('search', () => apply(true));
     qInput?.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
@@ -3247,14 +3248,15 @@
       const q = normalizeLiveEnglish(qInput?.value || '');
       const selectedType = typeSel ? typeSel.value : 'all';
       const selectedCat = catSel ? catSel.value : 'all';
-      const selectedSort = sortSel ? sortSel.value : 'newest';
+      const defaultSort = sortSel?.options?.[0]?.value || 'relevance';
+      const selectedSort = sortSel ? sortSel.value : defaultSort;
       const hasActiveFilter = Boolean(
         q ||
         (selectedType && selectedType !== 'all') ||
         (selectedBook && selectedBook !== 'all') ||
         selectedChapter > 0 ||
         (selectedCat && selectedCat !== 'all') ||
-        (selectedSort && selectedSort !== 'newest') ||
+        (selectedSort && selectedSort !== defaultSort) ||
         dateFrom ||
         dateTo
       );
@@ -3314,9 +3316,9 @@
           return true;
         });
         list.sort((a, b) => {
-          if (selectedSort === 'oldest') return (a.date || '').localeCompare(b.date || '');
-          if (selectedSort === 'title-asc') return (a.title || '').localeCompare(b.title || '', 'en');
-          if (selectedSort === 'title-desc') return (b.title || '').localeCompare(a.title || '', 'en');
+          if (selectedSort === 'oldest' || selectedSort === 'date_asc') return (a.date || '').localeCompare(b.date || '');
+          if (selectedSort === 'title-asc' || selectedSort === 'title_asc') return (a.title || '').localeCompare(b.title || '', 'en');
+          if (selectedSort === 'title-desc' || selectedSort === 'title_desc') return (b.title || '').localeCompare(a.title || '', 'en');
           return (b.date || '').localeCompare(a.date || '');
         });
         return list;
@@ -3511,6 +3513,7 @@
 
     if (qInput) {
       qInput.addEventListener('input', () => apply(true));
+      qInput.addEventListener('search', () => apply(true));
       qInput.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
           e.preventDefault();
@@ -3620,7 +3623,7 @@
         if (qInput) qInput.value = '';
         if (typeSel) { typeSel.value = ''; typeSel.dispatchEvent(new Event('change', { bubbles: false })); }
         if (catSel) { catSel.value = 'all'; catSel.dispatchEvent(new Event('change', { bubbles: false })); }
-        if (sortSel) { sortSel.value = 'newest'; sortSel.dispatchEvent(new Event('change', { bubbles: false })); }
+        if (sortSel) { sortSel.value = sortSel.options?.[0]?.value || 'relevance'; sortSel.dispatchEvent(new Event('change', { bubbles: false })); }
         selectedBook = 'all';
         selectedChapter = 0;
         updateBookDisplay('all', 0);

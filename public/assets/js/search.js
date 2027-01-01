@@ -646,7 +646,7 @@
           if (ui?.openAnimated) ui.openAnimated(resetBtn);
           else resetBtn.hidden = false;
         } else if (ui?.closeAnimated) {
-          ui.closeAnimated(resetBtn, { duration: 170 });
+          ui.closeAnimated(resetBtn, { duration: 240 });
         } else {
           resetBtn.hidden = true;
         }
@@ -838,7 +838,7 @@
 
     function closeBookPopover() {
       if (!bookPopover || !bookTrigger) return;
-      if (window.JoyceMeyerUI) window.JoyceMeyerUI.closeAnimated(bookPopover, { duration: 170 });
+      if (window.JoyceMeyerUI) window.JoyceMeyerUI.closeAnimated(bookPopover, { duration: 240 });
       else bookPopover.hidden = true;
       bookTrigger.setAttribute('aria-expanded', 'false');
     }
@@ -961,7 +961,7 @@
       bookTrigger.addEventListener('click', () => {
         const opening = bookPopover.hidden || !bookPopover.classList.contains('is-open');
         if (opening && drpPopover && !drpPopover.hidden) {
-          if (window.JoyceMeyerUI) window.JoyceMeyerUI.closeAnimated(drpPopover, { duration: 170 });
+          if (window.JoyceMeyerUI) window.JoyceMeyerUI.closeAnimated(drpPopover, { duration: 240 });
           else drpPopover.hidden = true;
           if (drpTrigger) drpTrigger.setAttribute('aria-expanded', 'false');
         }
@@ -1041,7 +1041,7 @@
           if (window.JoyceMeyerUI) window.JoyceMeyerUI.openAnimated(drpPopover);
           else drpPopover.hidden = false;
         } else {
-          if (window.JoyceMeyerUI) window.JoyceMeyerUI.closeAnimated(drpPopover, { duration: 170 });
+          if (window.JoyceMeyerUI) window.JoyceMeyerUI.closeAnimated(drpPopover, { duration: 240 });
           else drpPopover.hidden = true;
         }
         drpTrigger.setAttribute('aria-expanded', String(opening));
@@ -1050,7 +1050,7 @@
 
       document.addEventListener('click', (e) => {
         if (!drpPopover.hidden && e.target.isConnected && !e.target.closest('#date-range-picker')) {
-          if (window.JoyceMeyerUI) window.JoyceMeyerUI.closeAnimated(drpPopover, { duration: 170 });
+          if (window.JoyceMeyerUI) window.JoyceMeyerUI.closeAnimated(drpPopover, { duration: 240 });
           else drpPopover.hidden = true;
           drpTrigger.setAttribute('aria-expanded', 'false');
         }
@@ -1058,7 +1058,7 @@
 
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && !drpPopover.hidden) {
-          if (window.JoyceMeyerUI) window.JoyceMeyerUI.closeAnimated(drpPopover, { duration: 170 });
+          if (window.JoyceMeyerUI) window.JoyceMeyerUI.closeAnimated(drpPopover, { duration: 240 });
           else drpPopover.hidden = true;
           drpTrigger.setAttribute('aria-expanded', 'false');
           drpTrigger.focus();

@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-01
 
+- `52b6961` – Merge pull request #319 from joycemeyer-en/fix/tooltips-votd-default-ampc
+- `8af9355` – Fix tooltip clipping, daily verse date/cache logic, and set AMPC default
 - `4506782` – Merge pull request #317 from joycemeyer-en/fix/book-tr-btn-center
 - `a34ad53` – Center text inside .book-tr-btn translation pills
 - `88f8732` – Merge pull request #315 from joycemeyer-en/fix/book-popover-translation-click

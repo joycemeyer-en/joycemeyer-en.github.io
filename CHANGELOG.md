@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-01
 
+- `38d4676` – Merge pull request #362 from joycemeyer-en/fix/live-search-and-search-drp-years
+- `1700fd9` – fix: replace stale syncSectionMinYear in section filter and destructure undatedMatched item in search.js
 - `18c6cc4` – Merge pull request #361 from joycemeyer-en/docs/sync-filterkit-and-automation
 - `f13e87c` – docs: document filterKit.js, scoped DRP years, and SHA-pinned workflows
 - `090456c` – Merge pull request #360 from joycemeyer-en/feat/shared-filter-kit-component

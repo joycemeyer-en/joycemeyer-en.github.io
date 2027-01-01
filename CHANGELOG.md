@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-01
 
+- `4de1b5f` – Merge pull request #365 from joycemeyer-en/fix/live-search-footer-wrap
+- `b0e4759` – Prevent live-search footer count from splitting across lines
 - `a35eda9` – Merge pull request #364 from joycemeyer-en/fix/en-bible-section-drpapi
 - `f3d9c3d` – Fix swapped drpApi.resolveCompareRange and drpApi.formatShortRange calls in Bible/Section filters
 - `f6c6e47` – Merge pull request #363 from joycemeyer-en/fix/search-live-filter-scope

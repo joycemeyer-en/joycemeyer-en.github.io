@@ -3,8 +3,8 @@
 ## Supported English Bible Translations (`config/bible-permissions.json`)
 | Code | Translation | Publisher | YouVersion ID | Default |
 | :--- | :--- | :--- | :--- | :--- |
-| `NIV` | New International Version | Biblica, Inc. | `111` | Yes |
-| `AMPC` | Amplified Bible, Classic Edition | The Lockman Foundation | `8` | No |
+| `NIV` | New International Version | Biblica, Inc. | `111` | No |
+| `AMPC` | Amplified Bible, Classic Edition | The Lockman Foundation | `8` | Yes |
 | `ESV` | English Standard Version | Crossway | `59` | No |
 | `NLT` | New Living Translation | Tyndale House Foundation | `116` | No |
 

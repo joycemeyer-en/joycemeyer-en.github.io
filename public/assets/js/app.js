@@ -1475,8 +1475,8 @@
         const footerHtml = bookUsfm
           ? `<button type="button" data-live-search-stay>Show all ${visibleLocalCount} results here</button>`
           : sectionScope || searchForm
-            ? `<button type="button" data-live-search-stay>View all results for “${escapeHtml(raw)}” (${visibleLocalCount} items)</button>`
-            : `<a href="${escapeHtml(`${BASE_PATH}/search/?q=${encodeURIComponent(raw)}`)}">View all results for “${escapeHtml(raw)}” (${matches.length} items)</a>`;
+            ? `<button type="button" data-live-search-stay>View all results for “${escapeHtml(raw)}” <span style="white-space:nowrap">(${visibleLocalCount} items)</span></button>`
+            : `<a href="${escapeHtml(`${BASE_PATH}/search/?q=${encodeURIComponent(raw)}`)}">View all results for “${escapeHtml(raw)}” <span style="white-space:nowrap">(${matches.length} items)</span></a>`;
         dropdown.innerHTML = `
           <div class="live-search-dropdown-inner">
             ${itemsHtml}

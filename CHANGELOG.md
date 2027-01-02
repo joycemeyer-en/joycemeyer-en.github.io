@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-02
 
+- `ec67005` – Merge pull request #368 from joycemeyer-en/feat/votd-html-hero-scraping
+- `d8dfaf3` – Add link-independent HTML hero scraping fallback for Bible.com VOTD
 - `8064221` – Merge pull request #367 from joycemeyer-en/fix/votd-chapter-link-fallback
 - `eebcdf4` – Fix VOTD HTML/Markdown verse link extraction and add 2027-01-02 entry
 

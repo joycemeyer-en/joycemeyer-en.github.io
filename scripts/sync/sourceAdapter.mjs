@@ -854,7 +854,7 @@ export function syncFromEnArchive(db, sourceDir, options = {}) {
         /#shorts?\b/i.test(`${video.title || ''} ${video.description || ''}`) ||
         /\/shorts\//i.test(video.url || '');
       const contentType = isShort ? 'short' : 'video';
-      const title = cleanVideoTitle(video.title);
+      let title = cleanVideoTitle(video.title);
       const publishedAt = String(video.publishDate || '2026-01-01').trim();
       const slug = buildSafeSlug(isShort ? 's' : 'v', publishedAt, video.videoId);
       const playlistTitle = Array.isArray(video.playlists) && video.playlists.length > 0 ? video.playlists[0] : '';
@@ -882,6 +882,15 @@ export function syncFromEnArchive(db, sourceDir, options = {}) {
           durationText,
         })
       );
+      const aiVideoFixed = contentAutocorrectMap[slug];
+      if (aiVideoFixed?.status === 'done') {
+        if (typeof aiVideoFixed.title === 'string' && aiVideoFixed.title.trim()) {
+          title = autoCorrectEnglishText(aiVideoFixed.title.trim());
+        }
+        if (typeof aiVideoFixed.body === 'string' && aiVideoFixed.body.trim()) {
+          bodyText = autoCorrectEnglishText(aiVideoFixed.body.trim());
+        }
+      }
       const description = buildExcerpt(bodyText || title, 190);
       let bodyHtml = sanitizeTextToHtml(bodyText);
       const viewCount = Number(video.viewCount || 0);
@@ -950,11 +959,6 @@ export function syncFromEnArchive(db, sourceDir, options = {}) {
         }
       }
 
-      const aiVideoFixed = contentAutocorrectMap[slug];
-      if (aiVideoFixed?.status === 'done' && typeof aiVideoFixed.body === 'string' && aiVideoFixed.body.trim()) {
-        bodyText = autoCorrectEnglishText(aiVideoFixed.body.trim());
-        bodyHtml = sanitizeTextToHtml(bodyText);
-      }
       const videoEnrichment = videoEnrichmentMap[video.videoId];
       const aiSummary =
         videoEnrichment?.status === 'done' && typeof videoEnrichment.summary === 'string'

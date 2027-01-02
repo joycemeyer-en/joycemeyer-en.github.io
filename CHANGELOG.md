@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-02
 
+- `1973597` – Merge pull request #375 from joycemeyer-en/docs/database-ai-autocorrect-hash
+- `04d5f0d` – docs: document AI autocorrect hash integration in DATABASE.md
 - `3032944` – Merge pull request #374 from joycemeyer-en/fix/video-autocorrect-before-db-write
 - `61adbc2` – Apply AI video autocorrect before SQLite hash and insert/update
 - `3c00ac4` – Merge pull request #373 from joycemeyer-en/docs/english-only-comments-rule

@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-02
 
+- `df45006` – Merge pull request #372 from joycemeyer-en/fix/audit-yoy-duplicates-and-bibleparser
+- `5667023` – Fix YoY comparison year, remove duplicate code, and align bibleParser keys
 - `a707478` – Merge pull request #371 from joycemeyer-en/docs/ai-autocorrect-readme-and-ops
 - `07fddab` – docs: document AI content autocorrect cache and word fixes in README and ops docs
 - `ad6ca29` – Merge pull request #370 from joycemeyer-en/feat/ai-autocorrect-sync

@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-02
 
+- `ad6ca29` – Merge pull request #370 from joycemeyer-en/feat/ai-autocorrect-sync
+- `ce0473a` – Integrate JoyceMeyerAPI AI content autocorrect cache and word fixes
 - `0f7ed23` – Merge pull request #369 from joycemeyer-en/docs/votd-scraping-and-cron-update
 - `e74e8b5` – docs: document VOTD HTML hero scraping fallback and updated cron schedule
 - `ec67005` – Merge pull request #368 from joycemeyer-en/feat/votd-html-hero-scraping

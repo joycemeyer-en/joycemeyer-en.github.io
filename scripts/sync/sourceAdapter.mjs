@@ -36,6 +36,35 @@ export function loadVideoEnrichmentMap(lang = 'en') {
   return {};
 }
 
+/**
+ * Loads optional AI content autocorrect cache from JoyceMeyerAPI.
+ * @param {string} [lang='en']
+ * @returns {Record<string, { title?: string, body?: string, status?: string }>}
+ */
+export function loadContentAutocorrectMap(lang = 'en') {
+  const filename = `${lang}_content_autocorrect.json`;
+  const candidates = [
+    process.env.ENRICHMENT_SOURCE_DIR
+      ? path.join(process.env.ENRICHMENT_SOURCE_DIR, 'data', filename)
+      : null,
+    new URL(`../../.enrichment-source/data/${filename}`, import.meta.url),
+    new URL(`../../../JoyceMeyerAPI/data/${filename}`, import.meta.url),
+  ].filter(Boolean);
+
+  for (const candidate of candidates) {
+    try {
+      const raw = fs.readFileSync(candidate, 'utf8');
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        return parsed;
+      }
+    } catch {
+      // Optional autocorrect source; continue to next candidate
+    }
+  }
+  return {};
+}
+
 export function escapeHtml(input) {
   if (!input) return '';
   return String(input)
@@ -668,6 +697,7 @@ export function syncFromEnArchive(db, sourceDir, options = {}) {
     `);
 
     const videoEnrichmentMap = loadVideoEnrichmentMap('en');
+    const contentAutocorrectMap = loadContentAutocorrectMap('en');
 
     const clearContentCats = db.prepare('DELETE FROM content_categories WHERE content_id = ?');
     const insertContentCat = db.prepare(`
@@ -708,12 +738,17 @@ export function syncFromEnArchive(db, sourceDir, options = {}) {
 
       const hasVerifiedDevotional = Boolean(entry.devotionalUrl && entry.devotionalStatus === 'ok');
       const contentType = entry.type === 'Andacht' || hasVerifiedDevotional ? 'devotional' : 'post';
-      const title = autoCorrectEnglishText(decodeBasicEntities(entry.title).replace(/\s+/g, ' ').trim());
+      let title = autoCorrectEnglishText(decodeBasicEntities(entry.title).replace(/\s+/g, ' ').trim());
       let bodyText = autoCorrectEnglishText(decodeBasicEntities(entry.contentText || '').trim());
-      const description = buildExcerpt(bodyText, 190);
-      let bodyHtml = sanitizeTextToHtml(bodyText);
       const publishedAt = String(entry.date || '2026-01-01').trim();
       const slug = buildSafeSlug(contentType === 'devotional' ? 'd' : 'p', publishedAt, entry.postId);
+      const aiFixed = contentAutocorrectMap[slug];
+      if (aiFixed?.status === 'done') {
+        if (typeof aiFixed.title === 'string' && aiFixed.title.trim()) title = autoCorrectEnglishText(aiFixed.title.trim());
+        if (typeof aiFixed.body === 'string' && aiFixed.body.trim()) bodyText = autoCorrectEnglishText(aiFixed.body.trim());
+      }
+      const description = buildExcerpt(bodyText, 190);
+      let bodyHtml = sanitizeTextToHtml(bodyText);
       const isFeatured = idx < 6 && contentType === 'devotional' ? 1 : 0;
       const hash = sha256({
         contentType,
@@ -728,6 +763,11 @@ export function syncFromEnArchive(db, sourceDir, options = {}) {
       const ltFixed = applyCachedLanguageToolFixes(bodyText, { lang: 'en-US' });
       if (ltFixed && ltFixed !== bodyText) {
         bodyText = autoCorrectEnglishText(ltFixed);
+        bodyHtml = sanitizeTextToHtml(bodyText);
+      }
+      const aiVideoFixed = contentAutocorrectMap[slug];
+      if (aiVideoFixed?.status === 'done' && typeof aiVideoFixed.body === 'string' && aiVideoFixed.body.trim()) {
+        bodyText = autoCorrectEnglishText(aiVideoFixed.body.trim());
         bodyHtml = sanitizeTextToHtml(bodyText);
       }
       let contentId;
@@ -866,6 +906,11 @@ export function syncFromEnArchive(db, sourceDir, options = {}) {
       const ltFixed = applyCachedLanguageToolFixes(bodyText, { lang: 'en-US' });
       if (ltFixed && ltFixed !== bodyText) {
         bodyText = autoCorrectEnglishText(ltFixed);
+        bodyHtml = sanitizeTextToHtml(bodyText);
+      }
+      const aiVideoFixed = contentAutocorrectMap[slug];
+      if (aiVideoFixed?.status === 'done' && typeof aiVideoFixed.body === 'string' && aiVideoFixed.body.trim()) {
+        bodyText = autoCorrectEnglishText(aiVideoFixed.body.trim());
         bodyHtml = sanitizeTextToHtml(bodyText);
       }
       let contentId;

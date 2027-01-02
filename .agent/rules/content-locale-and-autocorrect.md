@@ -11,7 +11,7 @@ description: Rules for joycemeyer-en.github.io to enforce English source parity 
 2. **English Autocorrect Safeguards (`scripts/sync/textNormalizer.mjs`)**:
    - Run `autoCorrectEnglishText()` on all ingested English titles, devotionals, posts, and video descriptions.
    - Format all Bible citations in `scripts/sync/bibleParser.mjs` using the canonical `nameLocal` from `config/bible-books.json` (e.g., **`Psalms`**).
-   - Maintain curated whole-word replacements in `config/autocorrect-words.json` and safe new-content checks in `scripts/sync/languageToolChecker.mjs` (`config/languagetool-ignore.json` protects `AMPC`, `AMP`, `NASB`, `unforgiveness`, `Epaphroditus`, `Mephibosheth`, `Goliath`, `Gideon`, `Devo`, etc., plus all 66 Bible books/aliases via `getBibleIgnoreWords()` in `bibleParser.mjs`).
+   - Maintain curated whole-word replacements in `config/autocorrect-words.json` (merged with optional AI-learned `data/en_autocorrect_words.json` from `JoyceMeyerAPI`, keeping local entries in priority), optional AI content autocorrect (`loadContentAutocorrectMap('en')` in `sourceAdapter.mjs`), and safe new-content checks in `scripts/sync/languageToolChecker.mjs` (`config/languagetool-ignore.json` protects `AMPC`, `AMP`, `NASB`, `unforgiveness`, `Epaphroditus`, `Mephibosheth`, `Goliath`, `Gideon`, `Devo`, etc., plus all 66 Bible books/aliases via `getBibleIgnoreWords()` in `bibleParser.mjs`).
 
 3. **Verification Before Merging**:
    - After modifying `sourceAdapter.mjs` or `textNormalizer.mjs`, run `npm run sync`, `npm run build`, and `npm test`, and verify `dist/` contains no localized non-English video titles or descriptions.

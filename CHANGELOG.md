@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 <!-- AUTO-CHANGELOG-ABOVE -->
 ## [Commits] - 2027-01-02
 
+- `3032944` – Merge pull request #374 from joycemeyer-en/fix/video-autocorrect-before-db-write
+- `61adbc2` – Apply AI video autocorrect before SQLite hash and insert/update
 - `3c00ac4` – Merge pull request #373 from joycemeyer-en/docs/english-only-comments-rule
 - `14e2de2` – docs: add English-only code comments rule
 - `df45006` – Merge pull request #372 from joycemeyer-en/fix/audit-yoy-duplicates-and-bibleparser
